@@ -30,6 +30,9 @@ window.resolveBysImageUrl = function (raw, fallback) {
   if (candidate.length > 100 && !/\s/.test(candidate) && !candidate.includes('/') && !candidate.includes('.')) {
     return 'data:image/jpeg;base64,' + candidate;
   }
+  if (/^[a-zA-Z0-9_\-]+\.(jpg|jpeg|png|webp|gif)$/i.test(candidate)) {
+    return fb;
+  }
   return candidate;
 };
 
