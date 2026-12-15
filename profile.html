@@ -1,0 +1,748 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Account Profile • Bharat Yatra Sathi</title>
+  <link rel="icon" type="image/png" href="assets/app_launcher_icon.png?v=3">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0d9488">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-900 pb-24 md:pb-12">
+
+  <!-- TOP HEADER matching Android activity_profile.xml -->
+  <header class="sticky top-0 z-40 bg-white border-b border-slate-100 shadow-sm">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="explore.html" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+        <div>
+          <h1 class="text-base font-extrabold text-slate-900 leading-none">Account Profile</h1>
+          <p class="text-[11px] text-slate-500 font-medium mt-0.5">Settings & Preferences</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span class="bg-teal-50 text-teal-800 font-extrabold text-xs px-3 py-1 rounded-full border border-teal-200">
+          ✓ Verified
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-2xl mx-auto px-4 sm:px-6 pt-4 space-y-4">
+
+    <!-- 1. User Profile Hero Card with Photo Upload/Remove -->
+    <div class="bg-white rounded-3xl p-6 border border-slate-100 shadow-sm space-y-4">
+      <div class="flex items-center gap-4">
+        <div class="relative flex-shrink-0">
+          <div id="profileAvatar" onclick="triggerProfilePhotoPicker()" title="Change Profile Photo" class="w-16 h-16 rounded-full bg-gradient-to-tr from-teal-800 to-teal-600 text-white font-black text-2xl flex items-center justify-center shadow-md overflow-hidden cursor-pointer ring-2 ring-teal-100">
+            U
+          </div>
+          <button type="button" onclick="triggerProfilePhotoPicker()" title="Upload Photo" class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-teal-700 hover:bg-teal-800 text-white text-[11px] flex items-center justify-center shadow border-2 border-white">
+            📷
+          </button>
+          <input type="file" id="profilePhotoInput" accept="image/*" class="hidden" onchange="handleProfilePhotoSelected(event)">
+        </div>
+
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2">
+            <h2 id="profileName" class="text-lg font-black text-slate-900 truncate">Loading...</h2>
+            <span class="bg-emerald-100 text-emerald-800 text-[10px] font-black px-2 py-0.5 rounded-full">KYC OK</span>
+          </div>
+          <p id="profileMobile" class="text-xs text-slate-500 font-semibold mt-0.5">—</p>
+          <div class="flex items-center gap-3 mt-1.5">
+            <button type="button" onclick="triggerProfilePhotoPicker()" class="text-[11px] font-bold text-teal-700 hover:text-teal-900">Change Photo</button>
+            <button type="button" id="btnRemoveProfilePhoto" onclick="removeProfilePhoto()" class="hidden text-[11px] font-bold text-rose-600 hover:text-rose-800">Remove Photo</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats matching Android ProfileFragment -->
+      <div class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-100 text-center">
+        <div class="bg-slate-50 rounded-2xl py-2.5 px-2">
+          <div id="statTotalBookings" class="text-base font-black text-slate-900">0</div>
+          <div class="text-[10px] font-bold text-slate-400 uppercase">Bookings</div>
+        </div>
+        <a href="wishlist.html" class="block bg-rose-50/70 hover:bg-rose-100/70 rounded-2xl py-2.5 px-2 transition cursor-pointer">
+          <div id="statWishlistCount" class="text-base font-black text-rose-600">0</div>
+          <div class="text-[10px] font-bold text-rose-600/80 uppercase">Wishlist</div>
+        </a>
+        <div class="bg-sky-50/70 rounded-2xl py-2.5 px-2">
+          <div id="statCompletedBookings" class="text-base font-black text-sky-700">0</div>
+          <div class="text-[10px] font-bold text-sky-700/80 uppercase">Completed</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Account Details Section -->
+    <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-sm space-y-3">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+        <h3 class="text-sm font-extrabold text-slate-900">Personal Information</h3>
+        <button onclick="editProfileModal()" class="text-xs font-bold text-sky-600 hover:text-sky-800">Edit</button>
+      </div>
+
+      <div class="space-y-2 text-xs">
+        <div class="flex justify-between py-1 border-b border-slate-50">
+          <span class="text-slate-400 font-semibold">Full Legal Name</span>
+          <span class="font-bold text-slate-800" id="infoName">—</span>
+        </div>
+        <div class="flex justify-between py-1 border-b border-slate-50">
+          <span class="text-slate-400 font-semibold">Registered Phone</span>
+          <span class="font-bold text-slate-800" id="infoPhone">—</span>
+        </div>
+        <div class="flex justify-between py-1 border-b border-slate-50">
+          <span class="text-slate-400 font-semibold">Email ID</span>
+          <span class="font-bold text-slate-800" id="infoEmail">—</span>
+        </div>
+        <div class="flex justify-between py-1">
+          <span class="text-slate-400 font-semibold">Default Address</span>
+          <span class="font-bold text-slate-600 text-right max-w-xs truncate" id="infoAddress">No address set</span>
+        </div>
+      </div>
+    </div>
+
+        <!-- 2.5 Saved Addresses Section (Multiple Addresses) -->
+    <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-sm space-y-3">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-900">Saved Billing Addresses</h3>
+          <p class="text-[11px] text-slate-500 font-medium">Manage multiple billing addresses for quick hotel &amp; tour booking</p>
+        </div>
+        <button onclick="openAddAddressModal()" class="text-xs font-bold bg-teal-50 text-teal-800 hover:bg-teal-100 border border-teal-200 px-3 py-1.5 rounded-xl transition">
+          + Add Address
+        </button>
+      </div>
+
+      <div id="profileSavedAddressesList" class="space-y-2.5 pt-1">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+
+    <!-- 3. Navigation Links List matching Android layout -->
+    <div class="bg-white rounded-3xl p-2 border border-slate-100 shadow-sm divide-y divide-slate-100">
+      
+      <!-- My Bookings Link -->
+      <a href="bookings.html" class="flex items-center justify-between p-3.5 hover:bg-slate-50 rounded-2xl transition">
+        <div class="flex items-center gap-3">
+          <span class="text-lg">🧳</span>
+          <span class="text-xs font-extrabold text-slate-800">My Bookings & Reservations</span>
+        </div>
+        <span class="text-slate-400 text-sm font-bold">›</span>
+      </a>
+
+      <!-- Notifications Link -->
+      <a href="notifications.html" class="flex items-center justify-between p-3.5 hover:bg-slate-50 rounded-2xl transition">
+        <div class="flex items-center gap-3">
+          <span class="text-lg">🔔</span>
+          <span class="text-xs font-extrabold text-slate-800">Notification Center</span>
+        </div>
+        <span class="text-slate-400 text-sm font-bold">›</span>
+      </a>
+
+      <!-- Support & Help -->
+      <a href="tel:+919876543210" class="flex items-center justify-between p-3.5 hover:bg-slate-50 rounded-2xl transition">
+        <div class="flex items-center gap-3">
+          <span class="text-lg">📞</span>
+          <div>
+            <span class="text-xs font-extrabold text-slate-800 block">24/7 Traveller Helpline</span>
+            <span class="text-[10px] text-slate-400 font-medium">+91 98765 43210 (Toll-Free)</span>
+          </div>
+        </div>
+        <span class="text-slate-400 text-sm font-bold">›</span>
+      </a>
+
+      <!-- Privacy & Govt Compliance -->
+      <div class="p-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span class="text-lg">🛡️</span>
+          <div>
+            <span class="text-xs font-extrabold text-slate-800 block">Security & Privacy Protection</span>
+            <span class="text-[10px] text-slate-400 font-medium">Encrypted SSL • RBI Compliant</span>
+          </div>
+        </div>
+        <span class="text-emerald-600 text-xs font-bold">Active</span>
+      </div>
+
+    </div>
+
+    <!-- 4. Logout Button -->
+    <div class="pt-2">
+      <button onclick="confirmLogout()" class="w-full bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-xs py-3.5 rounded-2xl border border-rose-200 transition flex items-center justify-center gap-2">
+        <span>🚪</span> <span>Log Out of Account</span>
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Edit Profile Modal -->
+  <div id="profileModal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b pb-3">
+        <h3 class="text-base font-black text-slate-900">Update Profile</h3>
+        <button onclick="closeProfileModal()" class="text-slate-400 hover:text-slate-600 text-lg font-bold">✕</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Full Legal Name</label>
+          <input type="text" id="editModalName" class="w-full bg-slate-50 text-xs font-bold text-slate-800 p-3 rounded-2xl border">
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Email Address</label>
+          <input type="email" id="editModalEmail" class="w-full bg-slate-50 text-xs font-bold text-slate-800 p-3 rounded-2xl border">
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Street / Billing Address</label>
+          <input type="text" id="editModalAddress" class="w-full bg-slate-50 text-xs font-bold text-slate-800 p-3 rounded-2xl border">
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">City</label>
+            <input type="text" id="editModalCity" class="w-full bg-slate-50 text-xs font-bold text-slate-800 p-2.5 rounded-2xl border">
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">State</label>
+            <input type="text" id="editModalState" class="w-full bg-slate-50 text-xs font-bold text-slate-800 p-2.5 rounded-2xl border">
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Pincode</label>
+            <input type="text" id="editModalPincode" maxlength="6" class="w-full bg-slate-50 text-xs font-bold text-slate-800 p-2.5 rounded-2xl border">
+          </div>
+        </div>
+      </div>
+      <button onclick="saveProfileChanges()" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-xs py-3.5 rounded-2xl shadow-md">
+        Save Profile
+      </button>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    function renderAvatar(avatarEl, photoUrl, displayName) {
+      if (!avatarEl) return;
+      const initial = (displayName || 'U').trim().charAt(0).toUpperCase() || 'U';
+      const cleanUrl = (photoUrl || '').trim();
+      const btnRemove = document.getElementById('btnRemoveProfilePhoto');
+      if (/^(https?:\/\/|data:image\/)/i.test(cleanUrl)) {
+        avatarEl.innerHTML = '';
+        const img = document.createElement('img');
+        img.src = cleanUrl;
+        img.alt = displayName || 'Profile Photo';
+        img.className = 'w-full h-full object-cover rounded-full';
+        img.onerror = function () {
+          avatarEl.textContent = initial;
+          if (btnRemove) btnRemove.classList.add('hidden');
+        };
+        avatarEl.appendChild(img);
+        if (btnRemove) btnRemove.classList.remove('hidden');
+      } else {
+        avatarEl.textContent = initial;
+        if (btnRemove) btnRemove.classList.add('hidden');
+      }
+    }
+
+    function triggerProfilePhotoPicker() {
+      const inp = document.getElementById('profilePhotoInput');
+      if (inp) inp.click();
+    }
+
+    async function handleProfilePhotoSelected(e) {
+      const file = e.target && e.target.files && e.target.files[0];
+      if (!file) return;
+      const user = app.getUser();
+      if (!user || !user.id || !window.api) return;
+      if (file.size > 5 * 1024 * 1024) {
+        app.showToast('Please select an image smaller than 5 MB.', 'error');
+        return;
+      }
+
+      app.showToast('Uploading profile photo...', 'info');
+      try {
+        const upRes = await window.api.uploadImage(file, 'avatars', `avatar_${user.id}.jpg`);
+        const publicUrl = (upRes && typeof upRes.data === 'string')
+          ? upRes.data
+          : (upRes && upRes.data && (upRes.data.url || upRes.data.publicUrl)) || '';
+        if (!upRes || !upRes.success || !publicUrl) {
+          throw new Error((upRes && upRes.message) || 'Photo upload failed.');
+        }
+
+        const profRes = await window.api.updateUserProfile(user.id, { avatarName: publicUrl });
+        if (profRes && profRes.success && profRes.data) {
+          const updated = { ...user, ...profRes.data };
+          app.setUser(updated);
+          applyUserToProfileUI(updated);
+          app.showToast('Profile photo updated!', 'success');
+        } else {
+          user.avatarName = publicUrl;
+          app.setUser(user);
+          applyUserToProfileUI(user);
+          app.showToast('Profile photo uploaded!', 'success');
+        }
+      } catch (err) {
+        app.showToast(err.message || 'Could not upload photo.', 'error');
+      } finally {
+        e.target.value = '';
+      }
+    }
+
+    async function removeProfilePhoto() {
+      const user = app.getUser();
+      if (!user || !user.id || !window.api) return;
+      if (!confirm('Remove your profile photo?')) return;
+      try {
+        const res = await window.api.updateUserProfile(user.id, { avatarName: '' });
+        const updated = (res && res.success && res.data) ? { ...user, ...res.data, avatarName: '' } : { ...user, avatarName: '' };
+        app.setUser(updated);
+        applyUserToProfileUI(updated);
+        app.showToast('Profile photo removed.', 'info');
+      } catch (err) {
+        app.showToast('Could not remove photo. Please try again.', 'error');
+      }
+    }
+
+    function getWishlistCount() {
+      const keys = [
+        'bys_wishlist_v3',
+        'bys_hotels_wishlist_v1',
+        'bys_rooms_clean_wishlist_v1',
+        'bys_tours_wishlist_v1',
+        'bys_hce_wishlist_v2'
+      ];
+      const ids = new Set();
+      keys.forEach(k => {
+        try {
+          const raw = localStorage.getItem(k);
+          if (!raw) return;
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) {
+            arr.forEach(v => {
+              if (v !== null && v !== undefined && String(v).trim() !== '') {
+                ids.add(String(v).trim());
+              }
+            });
+          }
+        } catch (e) {}
+      });
+      return ids.size;
+    }
+
+    async function loadQuickStats(userId) {
+      const wishlistEl = document.getElementById('statWishlistCount');
+      if (wishlistEl) wishlistEl.textContent = String(getWishlistCount());
+
+      if (!userId || !window.api) return;
+      try {
+        const res = await window.api.getUserBookings(userId);
+        if (res && res.success && Array.isArray(res.data)) {
+          const valid = res.data.filter(b => (b.status || '').toUpperCase() !== 'LOCKED_PAYMENT');
+          const completed = valid.filter(b => (b.status || '').toUpperCase() === 'COMPLETED').length;
+          document.getElementById('statTotalBookings').textContent = String(valid.length);
+          document.getElementById('statCompletedBookings').textContent = String(completed);
+        }
+      } catch (e) {}
+    }
+
+    function applyUserToProfileUI(user) {
+      if (!user) return;
+      const name = (user.fullName || user.name || 'Traveller').trim();
+      const mobile = (user.mobile || user.phone || '').trim();
+      const email = (user.email || '').trim();
+
+      const avatarSrc = user.avatarName || user.profileImage || user.photoUrl || user.imageUrl || '';
+
+      let parsedSaved = [];
+      if (user.savedAddressesJson) {
+        try {
+          const parsed = typeof user.savedAddressesJson === 'string'
+            ? JSON.parse(user.savedAddressesJson)
+            : user.savedAddressesJson;
+          if (Array.isArray(parsed)) {
+            parsedSaved = parsed.filter(a => a && (a.street || a.address || a.city));
+          }
+        } catch (e) {}
+      }
+      if (parsedSaved.length === 0 && (user.address || user.city || user.state || user.pincode)) {
+        parsedSaved = [{
+          id: 'addr_primary_db',
+          label: 'Home',
+          street: (user.address || '').trim(),
+          address: (user.address || '').trim(),
+          city: (user.city || '').trim(),
+          state: (user.state || '').trim(),
+          pincode: (user.pincode || '').trim(),
+          isDefault: true
+        }];
+      }
+      const defSaved = parsedSaved.find(a => a && (a.isDefault || a.default)) || parsedSaved[0] || null;
+      const addrParts = [
+        user.address || (defSaved && (defSaved.street || defSaved.address)) || '',
+        user.city || (defSaved && defSaved.city) || '',
+        user.state || (defSaved && defSaved.state) || '',
+        user.pincode || (defSaved && defSaved.pincode) || ''
+      ].map(v => (v || '').trim()).filter(Boolean);
+      const fullAddress = addrParts.length > 0 ? addrParts.join(', ') : 'No address set';
+
+      document.getElementById('profileName').textContent = name;
+      document.getElementById('infoName').textContent = name;
+      document.getElementById('profileMobile').textContent = mobile ? `+91 ${mobile}` : 'Not set';
+      document.getElementById('infoPhone').textContent = mobile ? `+91 ${mobile}` : 'Not set';
+      document.getElementById('infoEmail').textContent = email || 'Not set';
+      document.getElementById('infoAddress').textContent = fullAddress;
+      renderAvatar(document.getElementById('profileAvatar'), avatarSrc, name);
+
+      liveProfileUser = user;
+      liveSavedAddresses = parsedSaved;
+      renderProfileAddresses();
+    }
+
+    async function initProfile() {
+      // Clear any legacy non-login caches from localStorage & unregister stale Service Workers
+      try {
+        localStorage.removeItem('bys_saved_addresses');
+        localStorage.removeItem('bys_bookings');
+        localStorage.removeItem('bys_bookings_v3');
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => {});
+        }
+        if (window.caches && caches.keys) {
+          caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
+        }
+      } catch (e) {}
+
+      const loginUser = app.getUser();
+      const jwtUserId = (window.api && typeof window.api.getJwtUserId === 'function') ? window.api.getJwtUserId() : null;
+      const effectiveId = Number(jwtUserId || (loginUser && loginUser.id) || 0);
+      if (!window.api || !window.api.isAuthenticated() || effectiveId <= 0) {
+        if (window.api && typeof window.api.requireLoginOrRedirect === 'function') {
+          window.api.requireLoginOrRedirect();
+        } else {
+          window.location.href = 'login.html?redirect=' + encodeURIComponent(window.location.href);
+        }
+        return;
+      }
+
+      loadQuickStats(effectiveId);
+
+      try {
+        const res = await window.api.getUserProfile(effectiveId);
+        if (res && res.success && res.data) {
+          // Keep ONLY minimal login identity in localStorage
+          const minimalLogin = {
+            id: res.data.id || loginUser.id,
+            mobile: res.data.mobile || loginUser.mobile || '',
+            fullName: res.data.fullName || loginUser.fullName || ''
+          };
+          app.setUser(minimalLogin);
+          localStorage.setItem('bys_user_name', minimalLogin.fullName || 'Traveller');
+          if (minimalLogin.mobile) localStorage.setItem('bys_user_phone', minimalLogin.mobile);
+          applyUserToProfileUI(res.data);
+          return;
+        }
+      } catch (e) {
+        console.warn('Live profile fetch error:', e);
+      }
+      app.showToast('Could not load live profile from database. Please refresh.', 'error');
+    }
+
+    function editProfileModal() {
+      const user = liveProfileUser || app.getUser() || {};
+      const nameVal = document.getElementById('infoName').textContent;
+      const emailVal = document.getElementById('infoEmail').textContent;
+      document.getElementById('editModalName').value = user.fullName || (nameVal === '—' ? '' : nameVal);
+      document.getElementById('editModalEmail').value = user.email || ((emailVal === '—' || emailVal === 'Not set') ? '' : emailVal);
+      document.getElementById('editModalAddress').value = user.address || '';
+      document.getElementById('editModalCity').value = user.city || '';
+      document.getElementById('editModalState').value = user.state || '';
+      document.getElementById('editModalPincode').value = user.pincode || '';
+      document.getElementById('profileModal').classList.remove('hidden');
+    }
+
+    function closeProfileModal() {
+      document.getElementById('profileModal').classList.add('hidden');
+    }
+
+    async function saveProfileChanges() {
+      const user = app.getUser() || {};
+      const name = document.getElementById('editModalName').value.trim();
+      const email = document.getElementById('editModalEmail').value.trim();
+      const addr = document.getElementById('editModalAddress').value.trim();
+      const city = document.getElementById('editModalCity').value.trim();
+      const stateVal = document.getElementById('editModalState').value.trim();
+      const pincode = document.getElementById('editModalPincode').value.trim();
+
+      if (!name) {
+        app.showToast('Please enter your name.', 'error');
+        return;
+      }
+
+      try {
+        if (window.api && user.id) {
+          const res = await window.api.updateUserProfile(user.id, {
+            fullName: name,
+            email: email,
+            address: addr,
+            city: city,
+            state: stateVal,
+            pincode: pincode
+          });
+          if (res && res.success && res.data) {
+            const updated = { ...user, ...res.data };
+            app.setUser(updated);
+            localStorage.setItem('bys_user_name', updated.fullName || name);
+            applyUserToProfileUI(updated);
+            closeProfileModal();
+            app.showToast('Profile synced & saved to database!', 'success');
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn('Profile update error:', e);
+      }
+
+      user.fullName = name;
+      user.email = email;
+      user.address = addr;
+      user.city = city;
+      user.state = stateVal;
+      user.pincode = pincode;
+      app.setUser(user);
+      applyUserToProfileUI(user);
+      closeProfileModal();
+      app.showToast('Profile updated!', 'success');
+    }
+
+    function confirmLogout() {
+      if (confirm('Are you sure you want to log out from Bharat Yatra Sathi?')) {
+        app.logout();
+      }
+    }
+
+    app.injectBottomNav('profile');
+    
+    let liveProfileUser = null;
+    let liveSavedAddresses = [];
+    let editingAddressId = null;
+
+    function getSavedAddresses() {
+      return Array.isArray(liveSavedAddresses) ? liveSavedAddresses : [];
+    }
+
+    async function syncAddressBookToDatabase(list) {
+      liveSavedAddresses = Array.isArray(list) ? list : [];
+      const user = liveProfileUser || app.getUser();
+      if (!user || !user.id || !window.api) return;
+      const def = liveSavedAddresses.find(a => a.isDefault || a.default) || liveSavedAddresses[0] || null;
+      const payload = {
+        savedAddressesJson: JSON.stringify(liveSavedAddresses),
+        address: def ? (def.street || def.address || '') : '',
+        city: def ? (def.city || '') : '',
+        state: def ? (def.state || '') : '',
+        pincode: def ? (def.pincode || '') : ''
+      };
+      try {
+        const res = await window.api.updateUserProfile(user.id, payload);
+        if (res && res.success && res.data) {
+          applyUserToProfileUI(res.data);
+        } else {
+          app.showToast((res && res.message) || 'Failed to sync address with database.', 'error');
+        }
+      } catch (e) {
+        app.showToast('Failed to sync address with database.', 'error');
+      }
+    }
+
+    function renderProfileAddresses() {
+      const container = document.getElementById('profileSavedAddressesList');
+      if (!container) return;
+      const list = getSavedAddresses();
+      container.innerHTML = '';
+
+      if (!list || list.length === 0) {
+        container.innerHTML = `
+          <div class="p-4 rounded-2xl border border-dashed border-slate-200 bg-slate-50/50 text-center">
+            <p class="text-xs font-bold text-slate-500">No saved addresses yet</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Click "+ Add Address" above to save addresses for quick reservation checkout.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      list.forEach(addr => {
+        const safeId = esc(addr.id);
+        const div = document.createElement('div');
+        div.className = 'p-3 rounded-2xl border border-slate-100 bg-slate-50/70 flex items-start justify-between gap-3';
+        div.innerHTML = `
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-2 py-0.5 rounded text-[10px] font-black ${addr.isDefault ? 'bg-teal-700 text-white' : 'bg-slate-200 text-slate-700'}">${esc(addr.label || 'Home')}</span>
+              ${addr.isDefault ? '<span class="text-[10px] font-bold text-amber-600">★ Primary Default</span>' : ''}
+            </div>
+            <p class="text-xs font-bold text-slate-800 leading-snug">${esc(addr.street || addr.address)}</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">${esc(addr.city)}, ${esc(addr.state)} - ${esc(addr.pincode)}</p>
+          </div>
+          <div class="flex items-center gap-1.5 pt-0.5">
+            ${!addr.isDefault ? `<button type="button" onclick="setDefaultAddress('${safeId}')" class="text-[11px] font-bold text-teal-700 hover:text-teal-900 bg-white border border-teal-200 px-2.5 py-1 rounded-xl">Set Default</button>` : ''}
+            <button type="button" onclick="openEditAddressModal('${safeId}')" title="Edit Address" class="text-[11px] font-bold text-sky-700 hover:text-sky-900 bg-white border border-sky-200 px-2 py-1 rounded-xl">Edit</button>
+            <button type="button" onclick="deleteAddress('${safeId}')" title="Delete Address" class="text-[11px] font-bold text-rose-600 hover:text-rose-800 p-1">🗑</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function openAddAddressModal() {
+      editingAddressId = null;
+      const form = document.getElementById('profileAddressForm');
+      if (form) form.reset();
+      const titleEl = document.getElementById('addressModalTitle');
+      if (titleEl) titleEl.textContent = 'Add New Saved Address';
+      const btnEl = document.getElementById('btnSaveAddressSubmit');
+      if (btnEl) btnEl.textContent = 'Save Address';
+      document.getElementById('profileAddAddressModal').classList.remove('hidden');
+    }
+
+    function openEditAddressModal(id) {
+      const list = getSavedAddresses();
+      const addr = list.find(a => a.id === id);
+      if (!addr) return;
+      editingAddressId = id;
+      const titleEl = document.getElementById('addressModalTitle');
+      if (titleEl) titleEl.textContent = 'Edit Saved Address';
+      const btnEl = document.getElementById('btnSaveAddressSubmit');
+      if (btnEl) btnEl.textContent = 'Update Address';
+      const form = document.getElementById('profileAddressForm');
+      const lblRadio = form.querySelector(`input[name="pAddrLabel"][value="${addr.label || 'Home'}"]`);
+      if (lblRadio) lblRadio.checked = true;
+      document.getElementById('pAddrStreet').value = addr.street || addr.address || '';
+      document.getElementById('pAddrCity').value = addr.city || '';
+      document.getElementById('pAddrState').value = addr.state || '';
+      document.getElementById('pAddrPin').value = addr.pincode || '';
+      document.getElementById('pAddrDefault').checked = !!addr.isDefault;
+      document.getElementById('profileAddAddressModal').classList.remove('hidden');
+    }
+
+    function closeAddAddressModal() {
+      editingAddressId = null;
+      document.getElementById('profileAddAddressModal').classList.add('hidden');
+    }
+
+    async function saveNewProfileAddress(e) {
+      e.preventDefault();
+      const form = document.getElementById('profileAddressForm');
+      const labelEl = form.querySelector('input[name="pAddrLabel"]:checked');
+      const label = labelEl ? labelEl.value : 'Home';
+      const street = document.getElementById('pAddrStreet').value.trim();
+      const city = document.getElementById('pAddrCity').value.trim();
+      const stateVal = document.getElementById('pAddrState').value.trim();
+      const pincode = document.getElementById('pAddrPin').value.trim();
+      const isDefault = document.getElementById('pAddrDefault').checked || getSavedAddresses().length === 0;
+
+      const list = getSavedAddresses();
+      if (isDefault) {
+        list.forEach(a => { a.isDefault = false; });
+      }
+      if (editingAddressId) {
+        const idx = list.findIndex(a => a.id === editingAddressId);
+        if (idx !== -1) {
+          list[idx] = { ...list[idx], label, street, city, state: stateVal, pincode, isDefault };
+        }
+      } else {
+        list.push({
+          id: 'addr_' + Date.now(),
+          label,
+          street,
+          city,
+          state: stateVal,
+          pincode,
+          isDefault
+        });
+      }
+      await syncAddressBookToDatabase(list);
+      closeAddAddressModal();
+      form.reset();
+      renderProfileAddresses();
+      app.showToast(editingAddressId ? 'Address updated & synced!' : 'New address saved & synced!', 'success');
+    }
+
+    async function setDefaultAddress(id) {
+      const list = getSavedAddresses();
+      list.forEach(a => {
+        a.isDefault = (a.id === id);
+      });
+      await syncAddressBookToDatabase(list);
+      renderProfileAddresses();
+      app.showToast('Default address updated & synced!', 'success');
+    }
+
+    async function deleteAddress(id) {
+      let list = getSavedAddresses();
+      const item = list.find(a => a.id === id);
+      list = list.filter(a => a.id !== id);
+      if (item && item.isDefault && list.length > 0) {
+        list[0].isDefault = true;
+      }
+      await syncAddressBookToDatabase(list);
+      renderProfileAddresses();
+      app.showToast('Address removed & synced', 'info');
+    }
+
+    initProfile();
+  </script>
+  <!-- Add Address Modal for Profile -->
+  <div id="profileAddAddressModal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b pb-3">
+        <h3 id="addressModalTitle" class="text-base font-black text-slate-900">Add New Saved Address</h3>
+        <button onclick="closeAddAddressModal()" class="text-slate-400 hover:text-slate-600 text-lg font-bold">✕</button>
+      </div>
+      <form id="profileAddressForm" onsubmit="saveNewProfileAddress(event)" class="space-y-3">
+        <div>
+          <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Label</label>
+          <div class="flex gap-2">
+            <label class="flex-1 text-center py-1.5 text-xs font-bold rounded-xl border border-slate-200 cursor-pointer bg-slate-50 has-[:checked]:bg-teal-700 has-[:checked]:text-white transition">
+              <input type="radio" name="pAddrLabel" value="Home" checked class="hidden"> Home
+            </label>
+            <label class="flex-1 text-center py-1.5 text-xs font-bold rounded-xl border border-slate-200 cursor-pointer bg-slate-50 has-[:checked]:bg-teal-700 has-[:checked]:text-white transition">
+              <input type="radio" name="pAddrLabel" value="Office" class="hidden"> Office
+            </label>
+            <label class="flex-1 text-center py-1.5 text-xs font-bold rounded-xl border border-slate-200 cursor-pointer bg-slate-50 has-[:checked]:bg-teal-700 has-[:checked]:text-white transition">
+              <input type="radio" name="pAddrLabel" value="Other" class="hidden"> Other
+            </label>
+          </div>
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Street Address</label>
+          <input type="text" id="pAddrStreet" required placeholder="e.g. House No., Street, Area" class="w-full bg-slate-50 text-xs font-bold text-slate-800 p-2.5 rounded-xl border">
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">City</label>
+            <input type="text" id="pAddrCity" required placeholder="e.g. Kalna" class="w-full bg-slate-50 text-xs font-bold text-slate-800 p-2.5 rounded-xl border">
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">State</label>
+            <input type="text" id="pAddrState" required placeholder="e.g. West Bengal" class="w-full bg-slate-50 text-xs font-bold text-slate-800 p-2.5 rounded-xl border">
+          </div>
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Pincode</label>
+          <input type="text" id="pAddrPin" required maxlength="6" placeholder="e.g. 713409" class="w-full bg-slate-50 text-xs font-bold text-slate-800 p-2.5 rounded-xl border">
+        </div>
+        <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+          <input type="checkbox" id="pAddrDefault" checked class="rounded text-teal-700"> Set as default address
+        </label>
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="closeAddAddressModal()" class="flex-1 py-2.5 rounded-xl border text-xs font-bold text-slate-600">Cancel</button>
+          <button type="submit" id="btnSaveAddressSubmit" class="flex-1 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold shadow-md">Save Address</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,2969 @@
+<USER_REQUEST>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="assets/app_launcher_icon.png?v=3">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Review &amp; Booking — Hotel Bharat | Bharat Yatra Sathi</title>
+
+  <!-- Google Fonts: Playfair Display (Editorial Serif) + Plus Jakarta Sans (Clean Modern UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            pine: {
+              DEFAULT: '#16382B',
+              hover: '#0F291F',
+              light: '#214E3D',
+            },
+            gold: {
+              DEFAULT: '#C8A252',
+              dark: '#947028',
+              tint: '#FBF6EA',
+              border: '#EAD9B2',
+            },
+            sage: {
+              bg: '#F8FAF9',
+              border: '#E2E8E5',
+              ink: '#12211B',
+              secondary: '#4B5E56',
+              muted: '#71857C',
+            },
+            emeraldBrand: {
+              DEFAULT: '#059669',
+              tint: '#ECFDF5',
+              border: '#A7F3D0',
+            },
+          },
+          boxShadow: {
+            luxury: '0 4px 24px -4px rgba(22, 56, 43, 0.06), 0 1px 3px rgba(22, 56, 43, 0.03)',
+            elevated: '0 16px 40px -12px rgba(22, 56, 43, 0.14), 0 4px 12px -2px rgba(22, 56, 43, 0.05)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base Typography & Smooth Rendering */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: #F8FAF9;
+      color: #12211B;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Generous Widescreen Container (92vw up to 1440px on 19:9 & 16:9 monitors) */
+    .luxury-container {
+      width: 100%;
+      max-width: 1440px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .luxury-container {
+        padding-left: 1.75rem;
+        padding-right: 1.75rem;
+      }
+    }
+
+    @media (min-width: 1280px) {
+      .luxury-container {
+        width: min(92vw, 1440px);
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+      }
+    }
+
+    /* True 60% / 40% Two-Column Checkout Grid starting at 860px */
+    .checkout-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .checkout-sidebar {
+      position: static;
+    }
+
+    .mobile-sticky-bar {
+      display: flex;
+    }
+
+    .desktop-nav-crumbs {
+      display: none;
+    }
+
+    .mobile-nav-crumbs {
+      display: flex;
+    }
+
+    @media (min-width: 860px) {
+      .checkout-layout {
+        grid-template-columns: minmax(0, 60fr) minmax(0, 40fr);
+        gap: 1.75rem;
+      }
+
+      .checkout-sidebar {
+        position: sticky;
+        top: 88px;
+      }
+
+      .mobile-sticky-bar {
+        display: none;
+      }
+
+      .desktop-nav-crumbs {
+        display: flex;
+      }
+
+      .mobile-nav-crumbs {
+        display: none;
+      }
+    }
+
+    @media (min-width: 1280px) {
+      .checkout-layout {
+        gap: 2.25rem;
+      }
+    }
+
+    /* Editorial Luxury Card Base */
+    .luxury-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8E5;
+      border-radius: 20px;
+      box-shadow: 0 4px 24px -4px rgba(22, 56, 43, 0.06), 0 1px 3px rgba(22, 56, 43, 0.03);
+    }
+
+    /* Gold Shimmer Hairline Accent */
+    .gold-shimmer-line {
+      height: 2px;
+      background: linear-gradient(90deg, rgba(200, 162, 82, 0.15) 0%, #C8A252 50%, rgba(200, 162, 82, 0.15) 100%);
+    }
+
+    /* Multi-Day Saver Tier Cards */
+    .saver-card {
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .saver-card:hover:not(.is-active) {
+      border-color: #C8A252;
+      background-color: #FBF6EA;
+      transform: translateY(-2px);
+    }
+
+    .saver-card.is-active {
+      background-color: #16382B;
+      border-color: #C8A252;
+      color: #FFFFFF;
+      box-shadow: 0 10px 26px -8px rgba(22, 56, 43, 0.42), 0 0 0 1px rgba(200, 162, 82, 0.45);
+    }
+
+    .saver-card.is-active .saver-sub {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .saver-card.is-active .saver-badge {
+      background-color: rgba(200, 162, 82, 0.22);
+      color: #FBF6EA;
+      border-color: rgba(200, 162, 82, 0.55);
+    }
+
+    /* Payment Method Radio Cards */
+    .payment-card {
+      transition: all 0.2s ease;
+    }
+
+    .payment-card:hover:not(.is-selected) {
+      border-color: #B7C9C1;
+      background-color: #FAFCFB;
+    }
+
+    .payment-card.is-selected {
+      border-color: #16382B;
+      background-color: #F4F9F6;
+      box-shadow: 0 0 0 1px #16382B;
+    }
+
+    .payment-card .radio-ring {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      border: 2px solid #B6C5BE;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .payment-card.is-selected .radio-ring {
+      border-color: #16382B;
+      background-color: #16382B;
+    }
+
+    .payment-card .radio-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background-color: #FFFFFF;
+      transform: scale(0);
+      transition: transform 0.18s ease;
+    }
+
+    .payment-card.is-selected .radio-dot {
+      transform: scale(1);
+    }
+
+    /* Primary Luxury CTA Button with Subtle Gold Sheen */
+    .btn-luxury-pine {
+      position: relative;
+      overflow: hidden;
+      background-color: #16382B;
+      transition: background-color 0.25s ease, transform 0.18s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-luxury-pine::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(200, 162, 82, 0.22) 50%, transparent 75%);
+      transform: translateX(-100%);
+      transition: transform 0.65s ease;
+    }
+
+    .btn-luxury-pine:hover::after {
+      transform: translateX(100%);
+    }
+
+    .btn-luxury-pine:hover {
+      background-color: #0F291F;
+      box-shadow: 0 12px 28px -8px rgba(22, 56, 43, 0.45);
+    }
+
+    .btn-luxury-pine:active {
+      transform: translateY(1px);
+    }
+
+    /* Pulsing Live Hold Dot */
+    @keyframes pulseDot {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.45;
+        transform: scale(0.8);
+      }
+    }
+
+    .live-pulse {
+      animation: pulseDot 1.6s ease-in-out infinite;
+    }
+
+    /* Coupon Chip Hover Lift */
+    .coupon-chip {
+      transition: all 0.2s ease;
+    }
+
+    .coupon-chip:hover {
+      transform: translateY(-1px);
+      border-color: #16382B;
+      background-color: #FBF6EA;
+    }
+
+    .coupon-chip.is-applied {
+      border-style: solid;
+      border-color: #059669;
+      background-color: #ECFDF5;
+    }
+
+    /* Custom Date Input Clean Styling */
+    input[type='date']::-webkit-calendar-picker-indicator {
+      cursor: pointer;
+      opacity: 0.65;
+      transition: opacity 0.2s ease;
+    }
+
+    input[type='date']::-webkit-calendar-picker-indicator:hover {
+      opacity: 1;
+    }
+
+    /* Print Styles for Instant E-Voucher */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #voucherModal,
+      #voucherModal * {
+        visibility: visible;
+      }
+      #voucherModal {
+        position: fixed;
+        inset: 0;
+        background: #FFFFFF !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+  <script src="js/api.js"></script>
+  <script src="js/gst-client.js"></script>
+</head>
+
+<body class="bg-sage-bg text-sage-ink min-h-screen overflow-x-hidden pb-24 md:pb-12">
+
+  <!-- ===================================================================== -->
+  <!-- 1. TOP STICKY NAVBAR (Full-Width Translucent White Backdrop-Blur)     -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md border-b border-sage-border">
+    <div class="luxury-container h-[72px] flex items-center justify-between gap-4">
+      <!-- Left: Transparent Geometric Brand Mark + Playfair Wordmark -->
+      <a href="index.html" class="inline-flex items-center shrink-0 focus:outline-none no-underline group" aria-label="Bharat Yatra Sathi Home">
+        <img
+          src="assets/logo.png"
+          alt="Bharat Yatra Sathi"
+          class="h-10 sm:h-11 w-auto max-w-[280px] object-contain bg-transparent border-none shadow-none"
+          onerror="this.src='assets/taskbar_icon_48.png'"
+        />
+      </a>
+
+      <!-- Center: Breadcrumb Stepper (Visible >= 860px) -->
+      <nav aria-label="Checkout Breadcrumb" class="desktop-nav-crumbs items-center gap-2 text-[13px] font-medium text-sage-muted">
+        <span class="hover:text-pine cursor-pointer transition-colors">Home</span>
+        <span class="text-sage-border" aria-hidden="true">&rsaquo;</span>
+        <span class="hover:text-pine cursor-pointer transition-colors">Hotel Bharat</span>
+        <span class="text-sage-border" aria-hidden="true">&rsaquo;</span>
+        <span class="hover:text-pine cursor-pointer transition-colors">Room 4</span>
+        <span class="text-sage-border" aria-hidden="true">&rsaquo;</span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pine text-white text-xs font-semibold tracking-wide">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+          Review &amp; Booking
+        </span>
+      </nav>
+
+      <!-- Right: Verified Partner Trust Pill -->
+      <div class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full bg-emeraldBrand-tint border border-emeraldBrand-border text-emeraldBrand text-[11px] sm:text-xs font-semibold shrink-0">
+        <span class="font-bold text-emeraldBrand" aria-hidden="true">✓</span>
+        <span class="hidden sm:inline">100% Verified Partner Property <span class="mx-1 text-gold">•</span> Instant E-Voucher</span>
+        <span class="sm:hidden">Verified • E-Voucher</span>
+      </div>
+    </div>
+
+    <!-- Mobile Breadcrumb Strip (< 860px) -->
+    <div class="mobile-nav-crumbs px-4 py-2 bg-sage-bg/90 border-t border-sage-border/80 items-center gap-1.5 text-[11.5px] text-sage-muted overflow-x-auto whitespace-nowrap">
+      <span>Home</span>
+      <span class="text-sage-border">&rsaquo;</span>
+      <span>Hotel Bharat</span>
+      <span class="text-sage-border">&rsaquo;</span>
+      <span>Room 4</span>
+      <span class="text-sage-border">&rsaquo;</span>
+      <span class="font-semibold text-pine">Review &amp; Booking</span>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT WRAPPER                                                  -->
+  <!-- ===================================================================== -->
+  <main class="luxury-container pt-6 sm:pt-8 pb-8">
+
+    <!-- =================================================================== -->
+    <!-- 2. EDITORIAL PAGE INTRO BAR                                         -->
+    <!-- =================================================================== -->
+    <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6 sm:mb-7">
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-gold-dark mb-1.5">
+          Reservation Checkout
+        </p>
+        <h1 class="font-serif text-[26px] sm:text-[32px] font-bold text-pine tracking-tight leading-tight">
+          Review &amp; Complete Your Stay
+        </h1>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 2-COLUMN CHECKOUT GRID (60% LEFT / 40% RIGHT >= 860px)              -->
+    <!-- =================================================================== -->
+    <div class="checkout-layout">
+
+      <!-- ================================================================= -->
+      <!-- 3. LEFT COLUMN (60%) — 5 CLEAN, WELL-SPACED EDITORIAL CARDS       -->
+      <!-- ================================================================= -->
+      <div class="space-y-6 min-w-0">
+
+        <!-- CARD A — HOTEL & ROOM IDENTITY CARD -->
+        <section class="luxury-card overflow-hidden">
+          <div class="p-6 sm:p-7 flex flex-col sm:flex-row gap-5 sm:gap-6 items-start sm:items-center">
+            <!-- Bespoke Editorial Hotel Room Architectural Artwork Card -->
+            <div class="relative w-full sm:w-[220px] h-[155px] sm:h-[145px] rounded-2xl overflow-hidden shrink-0 border border-sage-border bg-pine shadow-md group">
+              <img
+                id="cardRoomImage"
+                src="assets/hotel_card_room.jpg"
+                alt="Hotel Bharat Room 4"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                onerror="this.src='assets/hotel_card_room.jpg'"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"></div>
+              <!-- Overlaid Glass Badges -->
+              <span id="cardRoomPill" class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-pine/90 backdrop-blur-md border border-gold/50 text-gold-tint text-[11px] font-bold tracking-wide shadow-xs">
+                Room 4
+              </span>
+              <span id="cardRoomCategoryPill" class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-md bg-white/95 text-pine text-[10.5px] font-bold shadow-xs">
+                Verified Room
+              </span>
+            </div>
+
+            <!-- Hotel & Room Details -->
+            <div class="flex-1 min-w-0">
+              <!-- Top Meta Row -->
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-gold-tint border border-gold-border text-gold-dark text-xs font-bold">
+                  Room 4
+                </span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emeraldBrand-tint border border-emeraldBrand-border text-emeraldBrand text-xs font-bold">
+                  <span>★</span> 4.8 Verified
+                </span>
+                <span class="inline-flex items-center gap-1 text-xs font-medium text-sage-muted">
+                  <svg class="w-3.5 h-3.5 text-gold" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+                  </svg>
+                  Berhampore, West Bengal
+                </span>
+              </div>
+
+              <!-- Editorial Serif Room Title -->
+              <h2 id="cardRoomTitle" class="font-serif text-[22px] sm:text-[25px] font-bold text-pine leading-snug">
+                Standard Non-AC Room
+              </h2>
+
+              <!-- Clean Icon Amenity Strip -->
+              <div class="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-sage-secondary">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                  Double Bed
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                  Attached Bath
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                  High-Speed Wi-Fi
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                  24/7 Power Backup
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Full-Width Emerald Cancellation Policy Strip -->
+          <div class="px-6 sm:px-7 py-3 bg-emeraldBrand-tint border-t border-emeraldBrand-border flex items-start sm:items-center gap-2.5 text-xs sm:text-[13px] font-medium text-emeraldBrand">
+            <span class="w-4 h-4 mt-0.5 sm:mt-0 rounded-full bg-emeraldBrand text-white text-[10px] font-bold inline-flex items-center justify-center shrink-0">✓</span>
+            <span>Free cancellation within 24 hours during booking with 100% instant refund</span>
+          </div>
+        </section>
+
+        <!-- CARD B — STAY DATES, TIMING & GUESTS CARD -->
+        <section class="luxury-card p-6 sm:p-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-serif text-xl sm:text-[22px] font-bold text-pine">Stay Dates &amp; Guests</h2>
+            <span class="text-xs font-semibold text-sage-secondary bg-sage-bg border border-sage-border px-3 py-1 rounded-full">
+              Standard Check-in/out: 10:00 AM
+            </span>
+          </div>
+
+          <!-- 2-Column Date Picker Row -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Check-In Card -->
+            <div class="rounded-2xl border border-sage-border bg-sage-bg/60 p-4 focus-within:bg-white focus-within:border-pine focus-within:ring-2 focus-within:ring-pine/10 transition-all">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <label for="checkInDate" class="text-[11px] font-bold uppercase tracking-wider text-sage-muted">Check-In Date</label>
+                <span class="px-2 py-0.5 rounded-md bg-pine/10 text-pine text-[11px] font-bold">10:00 AM</span>
+              </div>
+              <input
+                type="date"
+                id="checkInDate"
+                class="w-full h-9 bg-transparent text-[15px] font-bold text-pine focus:outline-none cursor-pointer tabular-nums"
+              />
+              <p id="checkInReadable" class="text-xs font-medium text-sage-secondary mt-1">—</p>
+            </div>
+
+            <!-- Check-Out Card -->
+            <div class="rounded-2xl border border-sage-border bg-sage-bg/60 p-4 focus-within:bg-white focus-within:border-pine focus-within:ring-2 focus-within:ring-pine/10 transition-all">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <label for="checkOutDate" class="text-[11px] font-bold uppercase tracking-wider text-sage-muted">Check-Out Date</label>
+                <span class="px-2 py-0.5 rounded-md bg-pine/10 text-pine text-[11px] font-bold">10:00 AM</span>
+              </div>
+              <input
+                type="date"
+                id="checkOutDate"
+                class="w-full h-9 bg-transparent text-[15px] font-bold text-pine focus:outline-none cursor-pointer tabular-nums"
+              />
+              <p id="checkOutReadable" class="text-xs font-medium text-sage-secondary mt-1">—</p>
+            </div>
+          </div>
+
+          <!-- 2-Column Stepper Row -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Room Duration Stepper -->
+            <div class="rounded-2xl border border-sage-border bg-sage-bg/60 p-4 flex items-center justify-between gap-3">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-sage-muted">Room Duration</p>
+                <p id="nightsDisplay" class="text-[15px] font-bold text-pine mt-1 tabular-nums">1 Day / 1 Night</p>
+              </div>
+              <div class="flex items-center gap-2.5 shrink-0">
+                <button
+                  type="button"
+                  id="decreaseNights"
+                  aria-label="Decrease stay duration"
+                  class="w-10 h-10 rounded-full border border-sage-border bg-white hover:bg-pine hover:text-white hover:border-pine text-pine font-bold text-lg flex items-center justify-center transition-colors disabled:opacity-35 disabled:pointer-events-none"
+                >
+                  &minus;
+                </button>
+                <button
+                  type="button"
+                  id="increaseNights"
+                  aria-label="Increase stay duration"
+                  class="w-10 h-10 rounded-full border border-sage-border bg-white hover:bg-pine hover:text-white hover:border-pine text-pine font-bold text-lg flex items-center justify-center transition-colors disabled:opacity-35 disabled:pointer-events-none"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
+            <!-- Guests Stepper -->
+            <div class="rounded-2xl border border-sage-border bg-sage-bg/60 p-4 flex items-center justify-between gap-3">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-sage-muted">Guests (1–4 Max)</p>
+                <p id="guestsDisplay" class="text-[15px] font-bold text-pine mt-1 tabular-nums">1 Adult</p>
+              </div>
+              <div class="flex items-center gap-2.5 shrink-0">
+                <button
+                  type="button"
+                  id="decreaseGuests"
+                  aria-label="Decrease guests"
+                  class="w-10 h-10 rounded-full border border-sage-border bg-white hover:bg-pine hover:text-white hover:border-pine text-pine font-bold text-lg flex items-center justify-center transition-colors disabled:opacity-35 disabled:pointer-events-none"
+                >
+                  &minus;
+                </button>
+                <button
+                  type="button"
+                  id="increaseGuests"
+                  aria-label="Increase guests"
+                  class="w-10 h-10 rounded-full border border-sage-border bg-white hover:bg-pine hover:text-white hover:border-pine text-pine font-bold text-lg flex items-center justify-center transition-colors disabled:opacity-35 disabled:pointer-events-none"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Date Availability Status Card (Strict Mobile App Parity: BookingCheckoutActivity.java) -->
+          <div id="availabilityCard" class="rounded-2xl p-4 border transition-all bg-emerald-50/90 border-emerald-200 mt-4">
+            <div class="flex items-start gap-3">
+              <div id="availabilityIconWrap" class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 font-bold">
+                <svg id="availabilityIconCheck" class="w-5 h-5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                </svg>
+                <svg id="availabilityIconAlert" class="w-5 h-5 text-red-600 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h3 id="availabilityTitle" class="text-sm font-bold text-emerald-900 leading-snug">Room Available for Selected Dates</h3>
+                <p id="availabilityRange" class="text-xs text-emerald-700 mt-1 leading-relaxed whitespace-pre-line font-medium">Checking live date availability...</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CARD C — MULTI-DAY SAVER PACKAGE SELECTOR -->
+        <section class="luxury-card p-6 sm:p-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-serif text-xl sm:text-[22px] font-bold text-pine">Multi-Day Saver Packages</h2>
+              <p class="text-xs text-sage-muted mt-0.5">Select a curated stay pack to unlock instant nightly savings</p>
+            </div>
+            <span id="saverMaxBadge" class="hidden px-3 py-1 rounded-full bg-gold-tint border border-gold-border text-gold-dark text-xs font-bold">
+              Save up to ₹0
+            </span>
+          </div>
+
+          <!-- 4-Column Grid on Desktop, 2x2 on Mobile -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5" role="group" aria-label="Multi-Day Saver Packages">
+            <!-- Tier 1: 1 Day -->
+            <button
+              type="button"
+              data-days="1"
+              class="saver-card is-active text-left rounded-2xl border border-sage-border bg-white p-4 flex flex-col justify-between min-h-[112px] focus:outline-none"
+            >
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-xs font-bold tracking-wide">1 Day</span>
+              </div>
+              <div class="my-2">
+                <p class="font-serif text-[22px] font-bold leading-none tabular-nums">—</p>
+                <p class="saver-sub text-[11px] text-sage-muted mt-1 tabular-nums">— / day</p>
+              </div>
+              <span class="saver-badge self-start px-2 py-0.5 rounded-md border border-sage-border bg-sage-bg text-sage-secondary text-[10px] font-bold">
+                Standard Rate
+              </span>
+            </button>
+
+            <!-- Tier 2: 2 Days -->
+            <button
+              type="button"
+              data-days="2"
+              class="saver-card text-left rounded-2xl border border-sage-border bg-white p-4 flex flex-col justify-between min-h-[112px] focus:outline-none"
+            >
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-xs font-bold tracking-wide">2 Days</span>
+              </div>
+              <div class="my-2">
+                <p class="font-serif text-[22px] font-bold leading-none tabular-nums">—</p>
+                <p class="saver-sub text-[11px] text-sage-muted mt-1 tabular-nums">— / day</p>
+              </div>
+              <span class="saver-badge self-start px-2 py-0.5 rounded-md border border-emeraldBrand-border bg-emeraldBrand-tint text-emeraldBrand text-[10px] font-bold">
+                Save ₹20
+              </span>
+            </button>
+
+            <!-- Tier 3: 3 Days -->
+            <button
+              type="button"
+              data-days="3"
+              class="saver-card text-left rounded-2xl border border-sage-border bg-white p-4 flex flex-col justify-between min-h-[112px] focus:outline-none"
+            >
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-xs font-bold tracking-wide">3 Days</span>
+              </div>
+              <div class="my-2">
+                <p class="font-serif text-[22px] font-bold leading-none tabular-nums">—</p>
+                <p class="saver-sub text-[11px] text-sage-muted mt-1 tabular-nums">— / day</p>
+              </div>
+              <span class="saver-badge self-start px-2 py-0.5 rounded-md border border-emeraldBrand-border bg-emeraldBrand-tint text-emeraldBrand text-[10px] font-bold">
+                Save ₹130
+              </span>
+            </button>
+
+            <!-- Tier 4: 7 Days -->
+            <button
+              type="button"
+              data-days="7"
+              class="saver-card text-left rounded-2xl border border-sage-border bg-white p-4 flex flex-col justify-between min-h-[112px] focus:outline-none"
+            >
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-xs font-bold tracking-wide">7 Days</span>
+              </div>
+              <div class="my-2">
+                <p class="font-serif text-[22px] font-bold leading-none tabular-nums">—</p>
+                <p class="saver-sub text-[11px] text-sage-muted mt-1 tabular-nums">— / day</p>
+              </div>
+              <span class="saver-badge self-start px-2 py-0.5 rounded-md border border-gold-border bg-gold-tint text-gold-dark text-[10px] font-bold">
+                Save ₹630 • Best Value
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <!-- CARD D — GUEST MANIFEST DETAILS (Strict Mobile App Parity: BookingCheckoutActivity.java) -->
+        <section class="luxury-card p-6 sm:p-7">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h2 class="font-serif text-xl sm:text-[22px] font-bold text-pine">Guest Details (Manifest)</h2>
+              <span id="manifestGuestCountBadge" class="px-2.5 py-0.5 rounded-full bg-pine/10 text-pine text-xs font-bold">1 Guest</span>
+              <button
+                type="button"
+                id="clearSavedBtn"
+                class="hidden text-xs font-semibold text-emeraldBrand hover:text-pine underline underline-offset-2 ml-2"
+              >
+                Clear Details
+              </button>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gold-tint border border-gold-border text-gold-dark text-xs font-semibold self-start sm:self-auto">
+              <span aria-hidden="true">🪪</span>
+              Govt. photo ID required during check-in
+            </span>
+          </div>
+
+          <form id="guestForm" novalidate class="space-y-5">
+            <!-- Dynamic Guest Inputs Container -->
+            <div id="layoutGuestsContainer" class="space-y-3.5">
+              <!-- Dynamically populated via renderGuestManifest(guests) -->
+            </div>
+
+            <!-- Primary Contact & Special Requests -->
+            <div class="pt-4 border-t border-sage-border grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+              <!-- Mobile Number (+91 Prefix) -->
+              <div>
+                <label for="guestMobile" class="block text-xs font-bold text-pine mb-1.5">
+                  Primary Mobile Number <span class="text-red-500">*</span>
+                </label>
+                <div
+                  id="mobileGroup"
+                  class="flex h-12 rounded-xl border border-sage-border bg-sage-bg overflow-hidden focus-within:bg-white focus-within:border-pine focus-within:ring-2 focus-within:ring-pine/15 transition-all"
+                >
+                  <span class="inline-flex items-center px-3.5 bg-sage-bg/90 border-r border-sage-border text-sm font-bold text-pine select-none">
+                    +91
+                  </span>
+                  <input
+                    type="tel"
+                    id="guestMobile"
+                    inputmode="numeric"
+                    maxlength="10"
+                    autocomplete="tel-national"
+                    placeholder="10-digit mobile number"
+                    class="w-full bg-transparent px-3.5 text-sm font-medium text-pine placeholder:text-sage-muted/65 focus:outline-none tabular-nums"
+                    required
+                  />
+                </div>
+                <p id="guestMobileHelper" class="text-[11.5px] text-sage-muted mt-1.5">For instant WhatsApp &amp; SMS booking voucher</p>
+                <p id="guestMobileError" class="hidden text-xs text-red-600 font-medium mt-1.5"></p>
+              </div>
+
+              <!-- Email Address -->
+              <div>
+                <label for="guestEmail" class="block text-xs font-bold text-pine mb-1.5">
+                  Email Address <span class="text-sage-muted font-normal">(Optional)</span>
+                </label>
+                <input
+                  type="email"
+                  id="guestEmail"
+                  autocomplete="email"
+                  placeholder="name@example.com"
+                  class="w-full h-12 rounded-xl border border-sage-border bg-sage-bg px-4 text-sm font-medium text-pine placeholder:text-sage-muted/65 focus:bg-white focus:border-pine focus:ring-2 focus:ring-pine/15 focus:outline-none transition-all"
+                />
+                <p id="guestEmailHelper" class="text-[11.5px] text-sage-muted mt-1.5">For PDF invoice &amp; tax confirmation</p>
+                <p id="guestEmailError" class="hidden text-xs text-red-600 font-medium mt-1.5"></p>
+              </div>
+
+              <!-- Special Requests / Notes (Full Width) -->
+              <div class="sm:col-span-2">
+                <label for="guestNotes" class="block text-xs font-bold text-pine mb-1.5">
+                  Special Requests / Notes <span class="text-sage-muted font-normal">(Optional)</span>
+                </label>
+                <textarea
+                  id="guestNotes"
+                  rows="2"
+                  placeholder="Early check-in, ground floor, quiet room, extra pillow..."
+                  class="w-full rounded-xl border border-sage-border bg-sage-bg px-4 py-2.5 text-sm font-medium text-pine placeholder:text-sage-muted/65 focus:bg-white focus:border-pine focus:ring-2 focus:ring-pine/15 focus:outline-none transition-all resize-none"
+                ></textarea>
+              </div>
+            </div>
+          </form>
+        </section>
+
+                <!-- CARD D.5 — BILLING & RESIDENTIAL ADDRESS CARD -->
+        <section class="luxury-card p-6 sm:p-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-full bg-pine/10 text-pine flex items-center justify-center font-serif font-bold text-sm">📍</span>
+              <div>
+                <h2 class="font-serif text-xl sm:text-[22px] font-bold text-pine">Billing &amp; Residential Address</h2>
+                <p class="text-xs text-sage-muted mt-0.5">Required for official GST invoice and partner hotel registration</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              id="btnOpenAddressModal"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-pine/25 hover:border-pine bg-pine/5 text-pine text-xs font-bold transition hover:bg-pine/10"
+            >
+              + Add New Address
+            </button>
+          </div>
+
+          <!-- Saved Addresses Grid -->
+          <div id="savedAddressesContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <!-- Dynamic address cards injected here -->
+          </div>
+        </section>
+
+        <!-- CARD E — OFFERS & PROMO CODE CARD -->
+        <section class="luxury-card p-6 sm:p-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-serif text-xl sm:text-[22px] font-bold text-pine">Offers &amp; Promo Codes</h2>
+              <p class="text-xs text-sage-muted mt-0.5">Apply an exclusive Bharat Yatra Sathi coupon for instant savings</p>
+            </div>
+            <span id="activePromoBadge" class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emeraldBrand-tint border border-emeraldBrand-border text-emeraldBrand text-xs font-bold">
+              ✓ <span id="activePromoBadgeText">SAVE20 Applied</span>
+            </span>
+          </div>
+
+          <!-- Input + Apply/Remove Button -->
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input
+              type="text"
+              id="promoInput"
+              placeholder="Enter promo code (e.g., SAVE20)"
+              class="flex-1 h-12 uppercase tracking-wider rounded-xl border border-sage-border bg-sage-bg px-4 text-sm font-bold text-pine placeholder:normal-case placeholder:tracking-normal placeholder:font-normal placeholder:text-sage-muted/65 focus:bg-white focus:border-pine focus:ring-2 focus:ring-pine/15 focus:outline-none transition-all"
+            />
+            <button
+              type="button"
+              id="applyPromoBtn"
+              class="h-12 px-7 rounded-xl bg-pine hover:bg-pine-hover text-white text-sm font-semibold transition-colors shrink-0"
+            >
+              Apply
+            </button>
+          </div>
+
+          <!-- Real Database Coupons for Hotel Bharat -->
+          <div id="availableCouponsList" class="flex flex-wrap gap-2.5 pt-1">
+            <!-- Real Database Coupon from hotel_coupons table -->
+            <button
+              type="button"
+              data-coupon="SAVE20"
+              class="coupon-chip inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-dashed border-emeraldBrand bg-emeraldBrand-tint text-xs hover:border-pine hover:bg-emeraldBrand-tint/90 transition-all shadow-xs"
+            >
+              <span class="font-sans font-bold text-emeraldBrand tracking-wide text-xs">SAVE20</span>
+              <span class="text-sage-secondary font-medium">20% OFF Hotel Bharat Special (Save up to ₹200)</span>
+            </button>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- 4. RIGHT COLUMN (40% STICKY) — FARE SUMMARY & PAYMENT GATEWAY     -->
+      <!-- ================================================================= -->
+      <aside class="checkout-sidebar min-w-0">
+        <div class="bg-white rounded-[20px] border border-sage-border shadow-elevated overflow-hidden">
+
+          <!-- Top Luxury Pine Green Header Band -->
+          <div class="bg-pine px-6 sm:px-7 py-5 text-white">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-serif text-xl sm:text-[22px] font-bold tracking-tight">Fare Summary</h2>
+              <span class="px-2.5 py-0.5 rounded-full bg-white/10 border border-gold/40 text-gold-tint text-[11px] font-semibold">
+                No Hidden Fees
+              </span>
+            </div>
+            <p id="summarySubtitle" class="text-xs text-white/75 font-medium mt-1 tabular-nums">
+              Room • 1 Day • 1 Adult
+            </p>
+          </div>
+          <!-- Gold Shimmer Accent Line -->
+          <div class="gold-shimmer-line"></div>
+
+          <!-- Transparent Bill Breakdown -->
+          <div class="p-6 sm:p-7 border-b border-sage-border space-y-3.5 text-sm">
+            <!-- Room Charges -->
+            <div class="flex items-center justify-between gap-3">
+              <span id="roomChargeLabel" class="text-sage-secondary font-medium">Room Charges (1 Day Saver)</span>
+              <span id="roomChargeVal" class="font-bold text-pine tabular-nums">₹510</span>
+            </div>
+
+            <!-- Multi-Day Saver Savings Info (shown when 2/3/7 day pack selected) -->
+            <div id="packSavingsRow" class="hidden items-center justify-between gap-3 text-xs">
+              <span class="text-emeraldBrand font-medium">Multi-Day Package Savings</span>
+              <span id="packSavingsVal" class="font-bold text-emeraldBrand tabular-nums">Saved ₹20</span>
+            </div>
+
+            <!-- Accommodation GST (Live Backend) -->
+            <div id="gstTaxRow" class="flex items-center justify-between gap-3">
+              <span id="gstTaxLabel" class="text-sage-secondary font-medium">Hotel GST</span>
+              <span id="gstTaxVal" class="font-semibold text-pine tabular-nums">Calculating...</span>
+            </div>
+
+            <!-- Platform Service Charge (Live Backend) -->
+            <div id="platformFeeRow" class="flex items-center justify-between gap-3">
+              <span id="platformFeeLabel" class="text-sage-secondary font-medium">Platform Service Charge</span>
+              <span id="platformFeeVal" class="font-semibold text-pine tabular-nums">Calculating...</span>
+            </div>
+
+            <!-- Platform Service GST (Live Backend) -->
+            <div id="platformGstRow" class="hidden items-center justify-between gap-3">
+              <span id="platformGstLabel" class="text-sage-secondary font-medium">Platform Service GST</span>
+              <span id="platformGstVal" class="font-semibold text-pine tabular-nums">₹0.00</span>
+            </div>
+
+            <!-- Coupon Savings Row (Dynamic) -->
+            <div id="couponRow" class="hidden items-center justify-between gap-3 pt-1">
+              <span id="couponLabel" class="text-emeraldBrand font-semibold">Coupon Savings (SAVE20)</span>
+              <span id="couponVal" class="font-bold text-emeraldBrand tabular-nums">- ₹102</span>
+            </div>
+
+            <!-- Grand Total Row -->
+            <div class="pt-4 mt-2 border-t border-dashed border-sage-border flex items-end justify-between gap-3">
+              <div>
+                <p class="text-sm font-bold text-pine">Total Payable</p>
+                <p class="text-[11.5px] text-sage-muted mt-0.5">(including all taxes &amp; GST)</p>
+              </div>
+              <p id="grandTotalDisplay" class="font-serif text-[32px] font-bold text-pine leading-none tabular-nums">
+                ₹538
+              </p>
+            </div>
+          </div>
+
+          <!-- Payment Method Selector & CTA -->
+          <div class="p-6 sm:p-7 bg-sage-bg/50 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-pine">Select Payment Method</h3>
+              <span class="text-[11px] font-semibold text-emeraldBrand">100% Encrypted</span>
+            </div>
+
+            <div class="space-y-2.5" role="radiogroup" aria-label="Payment Methods">
+              <!-- Option 1: UPI -->
+              <label
+                data-payment="UPI"
+                class="payment-card is-selected flex items-start gap-3 p-3.5 rounded-2xl border border-sage-border bg-white cursor-pointer"
+              >
+                <input type="radio" name="paymentMethod" value="UPI" checked class="sr-only" />
+                <span class="radio-ring mt-0.5"><span class="radio-dot"></span></span>
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <span class="text-sm font-bold text-pine">UPI</span>
+                    <span class="px-2 py-0.5 rounded-full bg-emeraldBrand-tint border border-emeraldBrand-border text-emeraldBrand text-[10px] font-bold">
+                      Instant • Zero Fee
+                    </span>
+                  </div>
+                  <p class="text-xs text-sage-muted mt-0.5">Google Pay, PhonePe, Paytm, BHIM</p>
+                </div>
+              </label>
+
+              <!-- Option 2: Credit / Debit Cards -->
+              <label
+                data-payment="CARD"
+                class="payment-card flex items-start gap-3 p-3.5 rounded-2xl border border-sage-border bg-white cursor-pointer"
+              >
+                <input type="radio" name="paymentMethod" value="CARD" class="sr-only" />
+                <span class="radio-ring mt-0.5"><span class="radio-dot"></span></span>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-bold text-pine">Credit / Debit Cards</span>
+                    <span class="text-[10px] font-bold text-sage-muted tracking-wider uppercase">Visa • MC • RuPay</span>
+                  </div>
+                  <p class="text-xs text-sage-muted mt-0.5">All major Indian &amp; international cards</p>
+                </div>
+              </label>
+
+              <!-- Option 3: Pay on Spot / Pay at Check-in -->
+              <label
+                data-payment="SPOT"
+                class="payment-card flex items-start gap-3 p-3.5 rounded-2xl border border-sage-border bg-white cursor-pointer"
+              >
+                <input type="radio" name="paymentMethod" value="SPOT" class="sr-only" />
+                <span class="radio-ring mt-0.5"><span class="radio-dot"></span></span>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-bold text-pine">Pay on Spot / Pay at Check-in</span>
+                    <span class="px-2 py-0.5 rounded-full bg-gold-tint border border-gold-border text-gold-dark text-[10px] font-bold">
+                      Flexible
+                    </span>
+                  </div>
+                  <p class="text-xs text-sage-muted mt-0.5">Pay balance upon arrival at hotel reception</p>
+                </div>
+              </label>
+            </div>
+
+            <!-- DYNAMIC INTERACTIVE PAYMENT INPUT CONTAINER -->
+            <div id="dynamicPaymentDetails" class="rounded-2xl border border-sage-border bg-white p-4 space-y-3 shadow-xs">
+              <!-- UPI Details (Active by default) -->
+              <div id="upiPaymentBox" class="space-y-3">
+                <div class="flex items-center justify-between text-xs font-bold text-pine">
+                  <span>Enter UPI ID / VPA</span>
+                  <span class="text-emeraldBrand text-[11px]">✓ Instant 0% Fee</span>
+                </div>
+                <div class="relative">
+                  <input
+                    type="text"
+                    id="upiIdInput"
+                    placeholder="e.g. mobile@upi / yourname@okaxis"
+                    class="w-full h-11 rounded-xl border border-sage-border bg-sage-bg px-3.5 text-xs sm:text-sm font-medium text-pine focus:bg-white focus:border-pine focus:outline-none"
+                  />
+                  <span class="absolute right-3 top-2.5 text-xs font-bold text-sage-muted">@upi</span>
+                </div>
+                <!-- Popular UPI App Quick Chips -->
+                <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                  <button type="button" class="upi-app-chip px-2.5 py-1 rounded-lg border border-sage-border bg-sage-bg text-[11px] font-semibold text-pine hover:border-pine hover:bg-white transition-all" onclick="selectUpiApp('Google Pay')">Google Pay</button>
+                  <button type="button" class="upi-app-chip px-2.5 py-1 rounded-lg border border-sage-border bg-sage-bg text-[11px] font-semibold text-pine hover:border-pine hover:bg-white transition-all" onclick="selectUpiApp('PhonePe')">PhonePe</button>
+                  <button type="button" class="upi-app-chip px-2.5 py-1 rounded-lg border border-sage-border bg-sage-bg text-[11px] font-semibold text-pine hover:border-pine hover:bg-white transition-all" onclick="selectUpiApp('Paytm')">Paytm</button>
+                  <button type="button" class="upi-app-chip px-2.5 py-1 rounded-lg border border-sage-border bg-sage-bg text-[11px] font-semibold text-pine hover:border-pine hover:bg-white transition-all" onclick="selectUpiApp('BHIM')">BHIM</button>
+                </div>
+              </div>
+
+              <!-- Card Details (Hidden by default) -->
+              <div id="cardPaymentBox" class="hidden space-y-3">
+                <div class="flex items-center justify-between text-xs font-bold text-pine">
+                  <span>Card Information</span>
+                  <span class="text-sage-muted text-[10px] tracking-wider uppercase">Visa • MC • RuPay</span>
+                </div>
+                <input
+                  type="text"
+                  id="cardNumberInput"
+                  maxlength="19"
+                  placeholder="Card Number (#### #### #### ####)"
+                  class="w-full h-11 rounded-xl border border-sage-border bg-sage-bg px-3.5 text-xs sm:text-sm font-medium text-pine focus:bg-white focus:border-pine focus:outline-none tabular-nums"
+                />
+                <div class="grid grid-cols-2 gap-2">
+                  <input
+                    type="text"
+                    id="cardExpiryInput"
+                    maxlength="5"
+                    placeholder="MM / YY"
+                    class="h-11 rounded-xl border border-sage-border bg-sage-bg px-3.5 text-xs sm:text-sm font-medium text-pine focus:bg-white focus:border-pine focus:outline-none tabular-nums text-center"
+                  />
+                  <input
+                    type="password"
+                    id="cardCvvInput"
+                    maxlength="3"
+                    placeholder="CVV"
+                    class="h-11 rounded-xl border border-sage-border bg-sage-bg px-3.5 text-xs sm:text-sm font-medium text-pine focus:bg-white focus:border-pine focus:outline-none tabular-nums text-center"
+                  />
+                </div>
+              </div>
+
+              <!-- Pay on Spot Notice (Hidden by default) -->
+              <div id="spotPaymentBox" class="hidden text-xs text-pine space-y-2">
+                <div class="p-3 rounded-xl bg-gold-tint border border-gold-border text-gold-dark font-medium leading-relaxed">
+                  <strong>Pay at Reception:</strong> No card or UPI required today. You can pay the total amount upon physical arrival at hotel check-in.
+                </div>
+              </div>
+            </div>
+
+            <!-- Security Assurance Strip -->
+            <div class="flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-white border border-sage-border text-[11.5px] font-medium text-sage-secondary">
+              <span aria-hidden="true">🔒</span>
+              <span>256-bit Bank-Grade SSL Encryption via <strong class="text-pine">Razorpay</strong></span>
+            </div>
+
+            <!-- Primary Confirmation CTA Button -->
+            <button
+              type="button"
+              id="confirmBookingBtn"
+              class="btn-luxury-pine w-full h-[54px] rounded-2xl text-white font-bold text-[15px] tracking-wide flex items-center justify-center gap-2 focus:outline-none focus:ring-4 focus:ring-pine/20"
+            >
+              <span id="confirmBtnText">Proceed to Pay ₹538</span>
+              <span id="confirmBtnArrow" aria-hidden="true">&rarr;</span>
+            </button>
+
+            <!-- Fine Print Agreement -->
+            <p class="text-[11px] text-center text-sage-muted leading-relaxed">
+              By proceeding, you agree to <span class="text-pine font-semibold">Bharat Yatra Sathi's</span> Guest Policies &amp; <span class="text-pine font-semibold">Hotel Bharat's</span> House Rules.
+            </p>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 5. MOBILE STICKY BOTTOM CHECKOUT BAR (< 860px)                        -->
+  <!-- ===================================================================== -->
+  <div class="mobile-sticky-bar fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-sage-border px-4 py-3 shadow-[0_-8px_30px_rgba(22,56,43,0.1)] items-center justify-between gap-4">
+    <div>
+      <p class="text-[10.5px] font-bold uppercase tracking-wider text-sage-muted">Total Payable</p>
+      <p id="mobileGrandTotal" class="font-serif text-2xl font-bold text-pine leading-none mt-0.5 tabular-nums">₹538</p>
+    </div>
+    <button
+      type="button"
+      id="mobileConfirmBtn"
+      class="btn-luxury-pine flex-1 max-w-[230px] h-12 rounded-xl text-white font-bold text-sm flex items-center justify-center gap-1.5 px-4"
+    >
+      <span id="mobileConfirmText">Proceed to Pay</span>
+      <span aria-hidden="true">&rarr;</span>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FLOATING TOAST NOTIFICATION                                           -->
+  <!-- ===================================================================== -->
+  <div
+    id="toastContainer"
+    role="status"
+    aria-live="polite"
+    class="fixed top-20 right-4 sm:right-6 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300"
+  >
+    <div id="toastBox" class="pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-elevated border text-xs sm:text-sm font-semibold max-w-sm">
+      <span id="toastIcon" class="text-base leading-none">✓</span>
+      <span id="toastMessage">Coupon applied successfully!</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 6. INSTANT E-VOUCHER CONFIRMATION MODAL                               -->
+  <!-- ===================================================================== -->
+  <div
+    id="voucherModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="voucherTitle"
+    class="hidden fixed inset-0 z-50 bg-pine/70 backdrop-blur-sm p-4 sm:p-6 overflow-y-auto flex items-center justify-center"
+  >
+    <div class="w-full max-w-lg bg-white rounded-[24px] border border-sage-border shadow-2xl overflow-hidden my-auto">
+      <!-- Luxury Pine Header -->
+      <div class="bg-pine px-6 sm:px-7 py-6 text-white relative">
+        <div class="flex items-center justify-between gap-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emeraldBrand/25 border border-emeraldBrand-border/40 text-emeraldBrand-tint text-xs font-bold">
+            ✓ Booking Confirmed
+          </span>
+          <span class="font-serif italic text-gold text-sm font-semibold">Bharat Yatra Sathi</span>
+        </div>
+        <h3 id="voucherTitle" class="font-serif text-2xl sm:text-[26px] font-bold mt-3 leading-tight">
+          Instant E-Voucher Ready
+        </h3>
+        <p id="voucherRoomSubtitle" class="text-xs text-white/75 mt-1">
+          Hotel Bharat • Standard Non-AC Room (Room 4)
+        </p>
+      </div>
+      <div class="gold-shimmer-line"></div>
+
+      <!-- Voucher Body -->
+      <div class="p-6 sm:p-7 space-y-5">
+        <!-- Booking ID Bar with One-Click Copy -->
+        <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-gold-tint border border-gold-border">
+          <div>
+            <p class="text-[10.5px] font-bold uppercase tracking-wider text-gold-dark">Booking Reference ID</p>
+            <p id="voucherBookingId" class="font-mono text-base sm:text-lg font-bold text-pine tracking-wider mt-0.5">
+              BYS-HB-20264829
+            </p>
+          </div>
+          <button
+            type="button"
+            id="copyBookingIdBtn"
+            class="no-print px-3.5 py-2 rounded-xl bg-pine hover:bg-pine-hover text-white text-xs font-bold transition-colors shrink-0"
+          >
+            Copy ID
+          </button>
+        </div>
+
+        <!-- Structured Summary Grid -->
+        <div class="grid grid-cols-2 gap-4 text-xs sm:text-[13px] bg-sage-bg/70 p-4 rounded-2xl border border-sage-border">
+          <div>
+            <p class="text-sage-muted font-medium">Primary Guest</p>
+            <p id="voucherGuestName" class="font-bold text-pine mt-0.5 truncate">—</p>
+          </div>
+          <div>
+            <p class="text-sage-muted font-medium">Mobile (WhatsApp)</p>
+            <p id="voucherGuestMobile" class="font-bold text-pine mt-0.5 tabular-nums">—</p>
+          </div>
+          <div>
+            <p class="text-sage-muted font-medium">Check-In (10:00 AM)</p>
+            <p id="voucherCheckIn" class="font-bold text-pine mt-0.5">—</p>
+          </div>
+          <div>
+            <p class="text-sage-muted font-medium">Check-Out (10:00 AM)</p>
+            <p id="voucherCheckOut" class="font-bold text-pine mt-0.5">—</p>
+          </div>
+          <div>
+            <p class="text-sage-muted font-medium">Stay &amp; Guests</p>
+            <p id="voucherStayMeta" class="font-bold text-pine mt-0.5">—</p>
+          </div>
+          <div>
+            <p class="text-sage-muted font-medium">Payment Mode</p>
+            <p id="voucherPaymentMode" class="font-bold text-pine mt-0.5">—</p>
+          </div>
+        </div>
+
+        <!-- Final Amount Strip -->
+        <div class="flex items-center justify-between pt-3 border-t border-dashed border-sage-border">
+          <span id="voucherAmountLabel" class="text-sm font-bold text-sage-secondary">Amount Paid (incl. GST)</span>
+          <span id="voucherAmountValue" class="font-serif text-2xl font-bold text-pine tabular-nums">₹538</span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="no-print grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+          <button
+            type="button"
+            id="printVoucherBtn"
+            class="h-12 rounded-xl border border-pine text-pine hover:bg-pine hover:text-white font-bold text-xs sm:text-sm transition-colors"
+          >
+            Print / Save PDF
+          </button>
+          <a
+            href="bookings.html"
+            id="viewBookingsBtn"
+            class="h-12 rounded-xl border border-gold-border bg-gold-tint text-gold-dark hover:bg-gold hover:text-white flex items-center justify-center font-bold text-xs sm:text-sm transition-colors"
+          >
+            View in My Bookings
+          </a>
+          <button
+            type="button"
+            id="closeVoucherBtn"
+            class="h-12 rounded-xl bg-pine hover:bg-pine-hover text-white font-bold text-xs sm:text-sm transition-colors"
+          >
+            Book Another Room
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE CHECKOUT ENGINE (ZERO EXTERNAL DEPENDENCIES)              -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+       * 0. DYNAMIC URL PARAMETERS & LIVE DATA BINDING
+       * ------------------------------------------------------------------- */
+      const urlParams = new URLSearchParams(window.location.search);
+      const paramHotelId = urlParams.get('hotelId') || 'hotel-live-3';
+      const paramHotelName = urlParams.get('hotelName') || 'Hotel Bharat';
+      const paramCity = urlParams.get('city') || 'Kalna, West Bengal';
+      const paramRoomId = urlParams.get('roomId') || 'room-4';
+      const paramRoomName = urlParams.get('roomName') || 'Room 4 — Standard Non-AC Room';
+      const paramRoomType = urlParams.get('roomType') || (paramRoomName.includes('—') ? paramRoomName.split('—')[1].trim() : (paramRoomName.includes('-') ? paramRoomName.split('-')[1].trim() : 'Standard Non-AC Room'));
+      const paramCheckin = urlParams.get('checkin');
+      const paramCheckout = urlParams.get('checkout');
+      const paramGuests = parseInt(urlParams.get('guests'), 10) || 1;
+      const paramNights = parseInt(urlParams.get('nights'), 10) || 1;
+
+      /* -------------------------------------------------------------------
+       * 1. DYNAMIC PRICING & PROMO CONFIGURATION (Matches Android Checkout Logic)
+       * ------------------------------------------------------------------- */
+      const paramImage = urlParams.get('image') || 'assets/hotel_card_room.jpg';
+      const p1 = parseInt(urlParams.get('p1') || urlParams.get('basePrice') || '510', 10);
+      const p2 = parseInt(urlParams.get('p2'), 10) || Math.round(p1 * 1.95);
+      const p3 = parseInt(urlParams.get('p3'), 10) || Math.round(p1 * 2.75);
+      const p7 = parseInt(urlParams.get('p7'), 10) || Math.round(p1 * 5.75);
+
+      const BASE_RATE_PER_DAY = p1;
+      const CONVENIENCE_FEE = 28;
+      const STORAGE_KEY = 'bys_guest_profile';
+
+      const SAVER_PACKAGES = {
+        1: { price: p1, savings: 0, label: '1 Day Saver' },
+        2: { price: p2, savings: Math.max(0, (p1 * 2) - p2), label: '2 Days Saver' },
+        3: { price: p3, savings: Math.max(0, (p1 * 3) - p3), label: '3 Days Saver' },
+        7: { price: p7, savings: Math.max(0, (p1 * 7) - p7), label: '7 Days Saver' },
+      };
+
+      // Real Database Promo Codes for Hotel Bharat (Partner 3)
+      const PROMO_CODES = {
+        SAVE20: {
+          code: 'SAVE20',
+          validate: (roomCharge) =>
+            roomCharge >= 499
+              ? { valid: true }
+              : { valid: false, reason: 'SAVE20 requires minimum room charge of ₹499.' },
+          compute: (roomCharge) => Math.min(Math.round(roomCharge * 0.20), 200),
+          desc: '20% OFF Hotel Bharat Special (Save up to ₹200)',
+        }
+      };
+
+      let activeLoadedCoupons = [];
+
+      /* -------------------------------------------------------------------
+       * 2. APPLICATION STATE
+       * ------------------------------------------------------------------- */
+      const state = {
+        hotelId: paramHotelId,
+        hotelName: paramHotelName,
+        city: paramCity,
+        roomId: paramRoomId,
+        roomName: paramRoomName,
+        roomType: paramRoomType,
+        checkIn: paramCheckin ? parseISODate(paramCheckin) : getTomorrowDate(),
+        days: paramNights >= 1 ? paramNights : 1,
+        guests: 1,
+        promoCode: null,
+        customDiscount: null,
+        paymentMethod: 'UPI',
+        isProcessing: false,
+      };
+
+      if (paramCheckin && paramCheckout) {
+        const cin = parseISODate(paramCheckin);
+        const cout = parseISODate(paramCheckout);
+        const diff = Math.round((cout - cin) / 86400000);
+        if (diff >= 1) {
+          state.days = diff;
+        }
+      }
+
+      let cachedActiveBookings = [];
+      let isDatesAvailable = true;
+
+      /* -------------------------------------------------------------------
+       * 3. DOM REFERENCES
+       * ------------------------------------------------------------------- */
+      const els = {
+        checkInDate: document.getElementById('checkInDate'),
+        checkOutDate: document.getElementById('checkOutDate'),
+        checkInReadable: document.getElementById('checkInReadable'),
+        checkOutReadable: document.getElementById('checkOutReadable'),
+        nightsDisplay: document.getElementById('nightsDisplay'),
+        guestsDisplay: document.getElementById('guestsDisplay'),
+        decreaseNights: document.getElementById('decreaseNights'),
+        increaseNights: document.getElementById('increaseNights'),
+        decreaseGuests: document.getElementById('decreaseGuests'),
+        increaseGuests: document.getElementById('increaseGuests'),
+        saverCards: document.querySelectorAll('.saver-card'),
+
+        availabilityCard: document.getElementById('availabilityCard'),
+        availabilityIconWrap: document.getElementById('availabilityIconWrap'),
+        availabilityIconCheck: document.getElementById('availabilityIconCheck'),
+        availabilityIconAlert: document.getElementById('availabilityIconAlert'),
+        availabilityTitle: document.getElementById('availabilityTitle'),
+        availabilityRange: document.getElementById('availabilityRange'),
+
+        layoutGuestsContainer: document.getElementById('layoutGuestsContainer'),
+        manifestGuestCountBadge: document.getElementById('manifestGuestCountBadge'),
+        guestMobile: document.getElementById('guestMobile'),
+        guestEmail: document.getElementById('guestEmail'),
+        guestNotes: document.getElementById('guestNotes'),
+        mobileGroup: document.getElementById('mobileGroup'),
+        guestMobileHelper: document.getElementById('guestMobileHelper'),
+        guestMobileError: document.getElementById('guestMobileError'),
+        guestEmailHelper: document.getElementById('guestEmailHelper'),
+        guestEmailError: document.getElementById('guestEmailError'),
+        clearSavedBtn: document.getElementById('clearSavedBtn'),
+
+        promoInput: document.getElementById('promoInput'),
+        applyPromoBtn: document.getElementById('applyPromoBtn'),
+        activePromoBadge: document.getElementById('activePromoBadge'),
+        activePromoBadgeText: document.getElementById('activePromoBadgeText'),
+        couponChips: document.querySelectorAll('.coupon-chip'),
+
+        summarySubtitle: document.getElementById('summarySubtitle'),
+        roomChargeLabel: document.getElementById('roomChargeLabel'),
+        roomChargeVal: document.getElementById('roomChargeVal'),
+        packSavingsRow: document.getElementById('packSavingsRow'),
+        packSavingsVal: document.getElementById('packSavingsVal'),
+        couponRow: document.getElementById('couponRow'),
+        couponLabel: document.getElementById('couponLabel'),
+        couponVal: document.getElementById('couponVal'),
+        grandTotalDisplay: document.getElementById('grandTotalDisplay'),
+        mobileGrandTotal: document.getElementById('mobileGrandTotal'),
+
+        paymentCards: document.querySelectorAll('.payment-card'),
+        confirmBookingBtn: document.getElementById('confirmBookingBtn'),
+        confirmBtnText: document.getElementById('confirmBtnText'),
+        confirmBtnArrow: document.getElementById('confirmBtnArrow'),
+        mobileConfirmBtn: document.getElementById('mobileConfirmBtn'),
+        mobileConfirmText: document.getElementById('mobileConfirmText'),
+
+        toastContainer: document.getElementById('toastContainer'),
+        toastBox: document.getElementById('toastBox'),
+        toastIcon: document.getElementById('toastIcon'),
+        toastMessage: document.getElementById('toastMessage'),
+
+        voucherModal: document.getElementById('voucherModal'),
+        voucherBookingId: document.getElementById('voucherBookingId'),
+        copyBookingIdBtn: document.getElementById('copyBookingIdBtn'),
+        voucherGuestName: document.getElementById('voucherGuestName'),
+        voucherGuestMobile: document.getElementById('voucherGuestMobile'),
+        voucherCheckIn: document.getElementById('voucherCheckIn'),
+        voucherCheckOut: document.getElementById('voucherCheckOut'),
+        voucherStayMeta: document.getElementById('voucherStayMeta'),
+        voucherPaymentMode: document.getElementById('voucherPaymentMode'),
+        voucherAmountLabel: document.getElementById('voucherAmountLabel'),
+        voucherAmountValue: document.getElementById('voucherAmountValue'),
+        printVoucherBtn: document.getElementById('printVoucherBtn'),
+        closeVoucherBtn: document.getElementById('closeVoucherBtn'),
+      };
+
+      /* -------------------------------------------------------------------
+       * 4. DATE & CURRENCY UTILITIES
+       * ------------------------------------------------------------------- */
+      function getTomorrowDate() {
+        const d = new Date();
+        d.setHours(0, 0, 0, 0);
+        d.setDate(d.getDate() + 1);
+        return d;
+      }
+
+      function addDays(dateObj, days) {
+        const result = new Date(dateObj);
+        result.setDate(result.getDate() + days);
+        return result;
+      }
+
+      function toISODate(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function parseISODate(str) {
+        const [y, m, d] = str.split('-').map(Number);
+        return new Date(y, m - 1, d);
+      }
+
+      function formatReadableDate(dateObj) {
+        return dateObj.toLocaleDateString('en-IN', {
+          weekday: 'short',
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+        });
+      }
+
+      function formatINR(amount) {
+        return '₹' + Math.round(amount).toLocaleString('en-IN');
+      }
+
+      function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function parseDateToMidnight(d) {
+        if (!d) return null;
+        if (d instanceof Date) {
+          const res = new Date(d);
+          res.setHours(0, 0, 0, 0);
+          return res;
+        }
+        const s = String(d).trim();
+        const parts = s.includes('-') ? s.split('-') : (s.includes('/') ? s.split('/') : null);
+        if (parts && parts.length === 3) {
+          if (parts[0].length === 4) {
+            const res = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+            res.setHours(0, 0, 0, 0);
+            return res;
+          } else {
+            const res = new Date(Number(parts[2]), Number(parts[1]) - 1, Number(parts[0]));
+            res.setHours(0, 0, 0, 0);
+            return res;
+          }
+        }
+        const parsed = new Date(s);
+        if (!isNaN(parsed.getTime())) {
+          parsed.setHours(0, 0, 0, 0);
+          return parsed;
+        }
+        return null;
+      }
+
+      /* -------------------------------------------------------------------
+       * LIVE DATE AVAILABILITY CHECKER (Strict Android Parity: BookingCheckoutActivity.java)
+       * ------------------------------------------------------------------- */
+      async function fetchActiveBookingsAndCheck() {
+        const cleanRoomId = (state.roomId + '').replace(/\D/g, '') || '4';
+        try {
+          if (window.api && typeof window.api.getActiveBookingsForRoom === 'function') {
+            const res = await window.api.getActiveBookingsForRoom(cleanRoomId);
+            if (res && res.data && Array.isArray(res.data)) {
+              cachedActiveBookings = res.data;
+            } else if (Array.isArray(res)) {
+              cachedActiveBookings = res;
+            }
+          }
+        } catch (e) {
+          console.warn('[BYS Checkout] Notice fetching active bookings:', e);
+        }
+        updateDateAvailabilityCheck();
+      }
+
+      function updateDateAvailabilityCheck() {
+        const inMidnight = parseDateToMidnight(state.checkIn);
+        if (!inMidnight) return;
+
+        const outMidnight = new Date(inMidnight.getTime() + state.days * 86400000);
+        const inMs = inMidnight.getTime();
+        const outMs = outMidnight.getTime();
+
+        const inDisplay = formatReadableDate(inMidnight);
+        const outDisplay = formatReadableDate(outMidnight);
+
+        let conflictInfo = null;
+        const allBookedList = [];
+
+        for (const b of cachedActiveBookings) {
+          if (!b.checkInDate || !b.checkOutDate) continue;
+          const bIn = parseDateToMidnight(b.checkInDate);
+          let bOut = parseDateToMidnight(b.checkOutDate);
+          if (!bIn) continue;
+          if (!bOut || bOut.getTime() <= bIn.getTime()) {
+            bOut = new Date(bIn.getTime() + 86400000);
+          }
+          const bInMs = bIn.getTime();
+          const bOutMs = bOut.getTime();
+
+          const rangeStr = formatReadableDate(bIn) + ' to ' + formatReadableDate(bOut);
+          allBookedList.push(rangeStr);
+
+          // Overlap condition: start < otherEnd AND end > otherStart
+          if (inMs < bOutMs && outMs > bInMs) {
+            if (!conflictInfo) {
+              conflictInfo = rangeStr;
+            }
+          }
+        }
+
+        const elCard = els.availabilityCard || document.getElementById('availabilityCard');
+        const elIconWrap = els.availabilityIconWrap || document.getElementById('availabilityIconWrap');
+        const elIconCheck = els.availabilityIconCheck || document.getElementById('availabilityIconCheck');
+        const elIconAlert = els.availabilityIconAlert || document.getElementById('availabilityIconAlert');
+        const elTitle = els.availabilityTitle || document.getElementById('availabilityTitle');
+        const elRange = els.availabilityRange || document.getElementById('availabilityRange');
+
+        if (!elCard || !elTitle || !elRange) return;
+
+        if (conflictInfo) {
+          isDatesAvailable = false;
+          elCard.className = 'rounded-2xl p-4 border transition-all bg-red-50/90 border-red-200 mt-4';
+          if (elIconWrap) elIconWrap.className = 'w-8 h-8 rounded-xl bg-red-100 text-red-700 flex items-center justify-center shrink-0 mt-0.5 font-bold';
+          if (elIconCheck) elIconCheck.classList.add('hidden');
+          if (elIconAlert) elIconAlert.classList.remove('hidden');
+          elTitle.textContent = 'Dates Conflict with Existing Reservation';
+          elTitle.className = 'text-sm font-bold text-red-900 leading-snug';
+          elRange.className = 'text-xs text-red-700 mt-1 leading-relaxed whitespace-pre-line font-medium';
+          elRange.textContent = 'Conflict: Room reserved for ' + conflictInfo + '.\nTiming: Check-in 10:00 AM & Check-out 10:00 AM.\nPlease pick other check-in / check-out dates.';
+
+          if (els.confirmBookingBtn) {
+            els.confirmBookingBtn.disabled = true;
+            els.confirmBookingBtn.style.opacity = '0.5';
+          }
+          if (els.mobileConfirmBtn) {
+            els.mobileConfirmBtn.disabled = true;
+            els.mobileConfirmBtn.style.opacity = '0.5';
+          }
+        } else {
+          isDatesAvailable = true;
+          elCard.className = 'rounded-2xl p-4 border transition-all bg-emerald-50/90 border-emerald-200 mt-4';
+          if (elIconWrap) elIconWrap.className = 'w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 font-bold';
+          if (elIconCheck) elIconCheck.classList.remove('hidden');
+          if (elIconAlert) elIconAlert.classList.add('hidden');
+          elTitle.textContent = 'Room Available for Selected Dates';
+          elTitle.className = 'text-sm font-bold text-emerald-900 leading-snug';
+          elRange.className = 'text-xs text-emerald-700 mt-1 leading-relaxed whitespace-pre-line font-medium';
+
+          if (allBookedList.length > 0) {
+            elRange.textContent = 'Check-in: ' + inDisplay + ' (10:00 AM) ➔ Check-out: ' + outDisplay + ' (10:00 AM) (' + state.days + ' ' + (state.days === 1 ? 'Day' : 'Days') + ')\nOther Reserved Dates: ' + allBookedList.join(', ');
+          } else {
+            elRange.textContent = 'Check-in: ' + inDisplay + ' (10:00 AM) ➔ Check-out: ' + outDisplay + ' (10:00 AM) (' + state.days + ' ' + (state.days === 1 ? 'Day' : 'Days') + ')\n● All dates open for instant reservation (10 AM to 10 AM)';
+          }
+
+          if (els.confirmBookingBtn && !state.isProcessing) {
+            els.confirmBookingBtn.disabled = false;
+            els.confirmBookingBtn.style.opacity = '1.0';
+          }
+          if (els.mobileConfirmBtn && !state.isProcessing) {
+            els.mobileConfirmBtn.disabled = false;
+            els.mobileConfirmBtn.style.opacity = '1.0';
+          }
+        }
+      }
+
+      /* -------------------------------------------------------------------
+       * DYNAMIC GUEST MANIFEST ENGINE (Strict Android Parity: BookingCheckoutActivity.java)
+       * ------------------------------------------------------------------- */
+      function renderGuestManifest(count) {
+        const container = els.layoutGuestsContainer || document.getElementById('layoutGuestsContainer');
+        if (!container) return;
+
+        // Save existing input values before re-rendering
+        const savedData = [];
+        const existingCards = container.querySelectorAll('.guest-manifest-card');
+        existingCards.forEach((card) => {
+          const nameInput = card.querySelector('.manifest-guest-name');
+          const ageInput = card.querySelector('.manifest-guest-age');
+          const checkedRadio = card.querySelector('input[type="radio"]:checked');
+          savedData.push({
+            name: nameInput ? nameInput.value.trim() : '',
+            age: ageInput ? ageInput.value.trim() : '',
+            gender: checkedRadio ? checkedRadio.value : 'Male'
+          });
+        });
+
+        // Clear container
+        container.innerHTML = '';
+
+        // Check saved profile or session user for default values
+        let sessionUser = null;
+        try {
+          const uRaw = localStorage.getItem('bys_user') || sessionStorage.getItem('bys_user');
+          if (uRaw) sessionUser = JSON.parse(uRaw);
+        } catch(e) {}
+
+        for (let i = 1; i <= count; i++) {
+          const isPrimary = (i === 1);
+          let defaultName = '';
+          let defaultAge = '';
+          let defaultGender = 'Male';
+
+          if (savedData[i - 1]) {
+            defaultName = savedData[i - 1].name || '';
+            defaultAge = savedData[i - 1].age || '';
+            defaultGender = savedData[i - 1].gender || 'Male';
+          }
+
+          const card = document.createElement('div');
+          card.className = 'guest-manifest-card p-4 rounded-2xl border border-sage-border bg-sage-bg/40 space-y-3';
+          card.dataset.index = i;
+
+          card.innerHTML = `
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-pine flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full ${isPrimary ? 'bg-pine text-white' : 'bg-sage-border text-pine'} text-[10px] font-bold flex items-center justify-center">
+                  ${i}
+                </span>
+                ${isPrimary ? 'Guest #1 (Primary Traveler)' : `Guest #${i}`}
+              </h3>
+              <span class="text-[11px] text-sage-muted font-medium">${isPrimary ? 'Primary Contact &amp; Voucher Recipient' : 'Govt ID verified at check-in'}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-start">
+              <div class="sm:col-span-6">
+                <label class="block text-[11px] font-bold text-pine mb-1">
+                  Full Name <span class="text-red-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  class="manifest-guest-name w-full h-10 rounded-xl border border-sage-border bg-white px-3 text-sm font-medium text-pine placeholder:text-sage-muted/65 focus:border-pine focus:ring-1 focus:ring-pine/20 focus:outline-none"
+                  placeholder="e.g., Aarav Sharma"
+                  value="${escapeHtml(defaultName)}"
+                  required
+                />
+                <p class="manifest-name-error hidden text-[11px] text-red-600 font-medium mt-1"></p>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-bold text-pine mb-1">
+                  Age <span class="text-red-500">*</span>
+                </label>
+                <input
+                  type="number"
+                  min="1"
+                  max="120"
+                  class="manifest-guest-age w-full h-10 rounded-xl border border-sage-border bg-white px-3 text-sm font-medium text-pine placeholder:text-sage-muted/65 focus:border-pine focus:ring-1 focus:ring-pine/20 focus:outline-none tabular-nums"
+                  placeholder="25"
+                  value="${escapeHtml(defaultAge)}"
+                  required
+                />
+                <p class="manifest-age-error hidden text-[11px] text-red-600 font-medium mt-1"></p>
+              </div>
+              <div class="sm:col-span-4">
+                <label class="block text-[11px] font-bold text-pine mb-1">Gender</label>
+                <div class="flex items-center gap-3 h-10 text-xs font-medium text-pine">
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input type="radio" name="manifest_gender_${i}" value="Male" ${defaultGender === 'Male' ? 'checked' : ''} class="text-pine focus:ring-pine cursor-pointer" />
+                    <span>Male</span>
+                  </label>
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input type="radio" name="manifest_gender_${i}" value="Female" ${defaultGender === 'Female' ? 'checked' : ''} class="text-pine focus:ring-pine cursor-pointer" />
+                    <span>Female</span>
+                  </label>
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input type="radio" name="manifest_gender_${i}" value="Other" ${defaultGender === 'Other' ? 'checked' : ''} class="text-pine focus:ring-pine cursor-pointer" />
+                    <span>Other</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          `;
+
+          const nameInp = card.querySelector('.manifest-guest-name');
+          const ageInp = card.querySelector('.manifest-guest-age');
+          if (nameInp) {
+            nameInp.addEventListener('input', () => {
+              const nameErr = card.querySelector('.manifest-name-error');
+              if (nameErr) nameErr.classList.add('hidden');
+              nameInp.classList.remove('border-red-500');
+              if (isPrimary) saveGuestProfile();
+            });
+          }
+          if (ageInp) {
+            ageInp.addEventListener('input', () => {
+              const ageErr = card.querySelector('.manifest-age-error');
+              if (ageErr) ageErr.classList.add('hidden');
+              ageInp.classList.remove('border-red-500');
+            });
+          }
+
+          container.appendChild(card);
+        }
+
+        const badge = els.manifestGuestCountBadge || document.getElementById('manifestGuestCountBadge');
+        if (badge) {
+          badge.textContent = `${count} ${count === 1 ? 'Guest' : 'Guests'}`;
+        }
+      }
+
+      function getGuestManifestList() {
+        const container = els.layoutGuestsContainer || document.getElementById('layoutGuestsContainer');
+        const list = [];
+        if (!container) return list;
+
+        const cards = container.querySelectorAll('.guest-manifest-card');
+        cards.forEach((card) => {
+          const nameInput = card.querySelector('.manifest-guest-name');
+          const ageInput = card.querySelector('.manifest-guest-age');
+          const checkedRadio = card.querySelector('input[type="radio"]:checked');
+          list.push({
+            name: nameInput ? nameInput.value.trim() : '',
+            age: ageInput ? parseInt(ageInput.value.trim(), 10) || 25 : 25,
+            gender: checkedRadio ? checkedRadio.value : 'Male'
+          });
+        });
+        return list;
+      }
+
+      function getPrimaryGuestName() {
+        const pNameInput = document.querySelector('.manifest-guest-name');
+        return pNameInput ? pNameInput.value.trim() : '';
+      }
+
+      /* -------------------------------------------------------------------
+       * 5. TOAST NOTIFICATION SYSTEM (NO alert() / confirm())
+       * ------------------------------------------------------------------- */
+      let toastTimeout = null;
+      function showToast(message, type = 'success') {
+        if (!message || typeof message !== 'string') return;
+        if (message.toLowerCase().includes('failed to fetch') || message.toLowerCase().includes('network error')) {
+          return; // Suppress raw technical fetch failure toasts
+        }
+        clearTimeout(toastTimeout);
+
+        const styles = {
+          success: {
+            box: 'bg-emeraldBrand-tint border-emeraldBrand-border text-emeraldBrand',
+            icon: '✓',
+          },
+          warning: {
+            box: 'bg-gold-tint border-gold-border text-gold-dark',
+            icon: '!',
+          },
+          error: {
+            box: 'bg-red-50 border-red-200 text-red-700',
+            icon: '✕',
+          },
+        };
+
+        const current = styles[type] || styles.success;
+        els.toastBox.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-elevated border text-xs sm:text-sm font-semibold max-w-sm ${current.box}`;
+        els.toastIcon.textContent = current.icon;
+        els.toastMessage.textContent = message;
+
+        els.toastContainer.classList.remove('opacity-0', 'translate-y-2');
+        els.toastContainer.classList.add('opacity-100', 'translate-y-0');
+
+        toastTimeout = setTimeout(() => {
+          els.toastContainer.classList.remove('opacity-100', 'translate-y-0');
+          els.toastContainer.classList.add('opacity-0', 'translate-y-2');
+        }, 3200);
+      }
+
+      /* -------------------------------------------------------------------
+       * 6. FARE CALCULATION & UI SYNC
+       * ------------------------------------------------------------------- */
+      function calculateFare() {
+        const pack = SAVER_PACKAGES[state.days];
+        const roomCharge = pack ? pack.price : state.days * BASE_RATE_PER_DAY;
+        const packSavings = pack ? pack.savings : 0;
+        const roomLabel = pack
+          ? `Room Charges (${pack.label})`
+          : `Room Charges (${state.days} Days × ₹${BASE_RATE_PER_DAY})`;
+
+        let discount = 0;
+        if (state.promoCode) {
+          if (state.customDiscount !== undefined && state.customDiscount !== null) {
+            discount = Math.min(roomCharge, state.customDiscount);
+          } else if (PROMO_CODES[state.promoCode]) {
+            const check = PROMO_CODES[state.promoCode].validate(roomCharge, state.days);
+            if (check.valid) {
+              discount = PROMO_CODES[state.promoCode].compute(roomCharge, state.days);
+            } else {
+              // Auto-remove promo if stay changes invalidate it
+              const removedCode = state.promoCode;
+              state.promoCode = null;
+              state.customDiscount = null;
+              els.promoInput.value = '';
+              showToast(`${removedCode} removed: ${check.reason}`, 'warning');
+            }
+          }
+        }
+
+        const _srvGst = (window.bysGstClient && window.bysGstClient.getLastBreakdown) ? window.bysGstClient.getLastBreakdown() : null; const grandTotal = (_srvGst && Number(_srvGst.grandTotal) > 0) ? Math.max(0, Math.round(Number(_srvGst.grandTotal) - discount)) : Math.max(0, roomCharge - discount);
+        return { roomCharge, packSavings, roomLabel, discount, grandTotal };
+      }
+
+      
+      // ==========================================
+      // MULTIPLE SAVED BILLING ADDRESSES SYSTEM
+      // ==========================================
+      const ADDRESSES_STORAGE_KEY = 'bys_saved_addresses';
+      let selectedAddressId = null;
+
+      function getSavedAddressesList() {
+        try {
+          const raw = localStorage.getItem(ADDRESSES_STORAGE_KEY);
+          if (raw) {
+            const arr = JSON.parse(raw);
+            if (Array.isArray(arr)) {
+              // Purge any demo/dummy addresses (Station Road, Sector V, etc.)
+              const cleaned = arr.filter(a => a && a.street && !a.street.toLowerCase().includes('station road') && !a.street.toLowerCase().includes('sector v') && !a.street.toLowerCase().includes('jatirampur'));
+              if (cleaned.length !== arr.length) {
+                localStorage.setItem(ADDRESSES_STORAGE_KEY, JSON.stringify(cleaned));
+              }
+              return cleaned;
+            }
+          }
+        } catch (e) {}
+        return [];
+      }
+
+      function renderSavedAddresses() {
+        const container = document.getElementById('savedAddressesContainer');
+        if (!container) return;
+        const list = getSavedAddressesList();
+        container.innerHTML = '';
+
+        if (!list || list.length === 0) {
+          selectedAddressId = null;
+          container.innerHTML = `
+            <div class="sm:col-span-2 p-4 rounded-xl border border-dashed border-sage-border bg-sage-bg/30 text-center">
+              <p class="text-xs font-semibold text-sage-muted">No saved billing address yet.</p>
+              <p class="text-[11px] text-sage-muted mt-0.5">Please click "+ Add New Address" above to enter your billing address.</p>
+            </div>
+          `;
+          return;
+        }
+
+        if (!selectedAddressId || !list.some(a => a.id === selectedAddressId)) {
+          const def = list.find(a => a.isDefault) || list[0];
+          if (def) selectedAddressId = def.id;
+        }
+
+        list.forEach(addr => {
+          const isSelected = addr.id === selectedAddressId;
+          const card = document.createElement('div');
+          card.className = `p-3.5 rounded-xl border-2 cursor-pointer transition-all ${
+            isSelected
+              ? 'border-pine bg-pine/5 shadow-sm ring-1 ring-pine/20'
+              : 'border-sage-border bg-sage-bg/40 hover:border-pine/40'
+          }`;
+          card.innerHTML = `
+            <div class="flex items-center justify-between mb-1.5">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold ${
+                  isSelected ? 'bg-pine text-white' : 'bg-slate-200 text-slate-700'
+                }">${escapeHtml(addr.label || 'Address')}</span>
+                ${addr.isDefault ? '<span class="text-[10px] font-semibold text-gold">★ Default</span>' : ''}
+              </div>
+              <div class="w-4 h-4 rounded-full border flex items-center justify-center ${
+                isSelected ? 'border-pine bg-pine text-white' : 'border-sage-border bg-white'
+              }">
+                ${isSelected ? '<svg class="w-2.5 h-2.5 fill-current" viewBox="0 0 20 20"><path d="M0 11l2-2 5 5L18 3l2 2L7 18z"/></svg>' : ''}
+              </div>
+            </div>
+            <p class="text-xs font-bold text-pine leading-snug">${escapeHtml(addr.street)}</p>
+            <p class="text-[11px] text-sage-muted mt-0.5">${escapeHtml(addr.city)}, ${escapeHtml(addr.state)} - ${escapeHtml(addr.pincode)}</p>
+          `;
+          card.addEventListener('click', () => {
+            selectedAddressId = addr.id;
+            renderSavedAddresses();
+          });
+          container.appendChild(card);
+        });
+      }
+
+      function getSelectedAddressFormatted() {
+        const list = getSavedAddressesList();
+        if (!list || list.length === 0) return '';
+        const addr = list.find(a => a.id === selectedAddressId) || list[0];
+        if (!addr) return '';
+        return `[${addr.label}] ${addr.street}, ${addr.city}, ${addr.state} - ${addr.pincode}`;
+      }
+
+      function setupAddressManager() {
+        const btnOpen = document.getElementById('btnOpenAddressModal');
+        const modal = document.getElementById('addressModal');
+        const btnClose = document.getElementById('btnCloseAddressModal');
+        const btnCancel = document.getElementById('btnCancelAddressModal');
+        const form = document.getElementById('formNewAddress');
+
+        if (btnOpen && modal) {
+          btnOpen.addEventListener('click', () => {
+            modal.classList.remove('hidden');
+          });
+        }
+        function closeModal() {
+          if (modal) modal.classList.add('hidden');
+        }
+        if (btnClose) btnClose.addEventListener('click', closeModal);
+        if (btnCancel) btnCancel.addEventListener('click', closeModal);
+
+        if (form) {
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const labelEl = form.querySelector('input[name="addressLabel"]:checked');
+            const label = labelEl ? labelEl.value : 'Home';
+            const street = (document.getElementById('modalStreet') ? document.getElementById('modalStreet').value : '').trim();
+            const city = (document.getElementById('modalCity') ? document.getElementById('modalCity').value : '').trim();
+            const state = (document.getElementById('modalState') ? document.getElementById('modalState').value : '').trim();
+            const pincode = (document.getElementById('modalPincode') ? document.getElementById('modalPincode').value : '').trim();
+            const isDefault = document.getElementById('modalIsDefault') ? document.getElementById('modalIsDefault').checked : false;
+
+            if (!street || !city || !state || !pincode) {
+              showToast('Please fill out all address fields.', 'error');
+              return;
+            }
+
+            const newId = 'addr_' + Date.now();
+            const list = getSavedAddressesList();
+            if (isDefault) {
+              list.forEach(a => { a.isDefault = false; });
+            }
+            list.push({
+              id: newId,
+              label,
+              street,
+              city,
+              state,
+              pincode,
+              isDefault
+            });
+            localStorage.setItem(ADDRESSES_STORAGE_KEY, JSON.stringify(list));
+            selectedAddressId = newId;
+            renderSavedAddresses();
+            closeModal();
+            form.reset();
+          });
+        }
+
+        renderSavedAddresses();
+      }
+
+      function renderUI() {
+        // 1. Sync Dates
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const checkOut = addDays(state.checkIn, state.days);
+
+        els.checkInDate.min = toISODate(today);
+        els.checkInDate.value = toISODate(state.checkIn);
+        els.checkOutDate.min = toISODate(addDays(state.checkIn, 1));
+        els.checkOutDate.value = toISODate(checkOut);
+
+        els.checkInReadable.textContent = formatReadableDate(state.checkIn);
+        els.checkOutReadable.textContent = formatReadableDate(checkOut);
+
+        // 2. Sync Steppers
+        const dayWord = state.days === 1 ? 'Day' : 'Days';
+        const nightWord = state.days === 1 ? 'Night' : 'Nights';
+        const adultWord = state.guests === 1 ? 'Adult' : 'Adults';
+
+        els.nightsDisplay.textContent = `${state.days} ${dayWord} / ${state.days} ${nightWord}`;
+        els.guestsDisplay.textContent = `${state.guests} ${adultWord}`;
+
+        els.decreaseNights.disabled = state.days <= 1;
+        els.increaseNights.disabled = state.days >= 14;
+        els.decreaseGuests.disabled = state.guests <= 1;
+        els.increaseGuests.disabled = state.guests >= 4;
+
+        // 3. Sync Multi-Day Saver Pills (Live prices from room p1/p2/p3/p7)
+        let _maxSave = 0;
+        els.saverCards.forEach((card) => {
+          const cardDays = Number(card.dataset.days);
+          card.classList.toggle('is-active', cardDays === state.days);
+          const pkg = SAVER_PACKAGES[cardDays];
+          if (pkg) {
+            const priceEl = card.querySelector('p.font-serif');
+            const subEl = card.querySelector('.saver-sub');
+            const badgeEl = card.querySelector('.saver-badge');
+            const perDay = Math.round(pkg.price / Math.max(1, cardDays));
+            const sav = Math.max(0, Number(pkg.savings || 0));
+            if (sav > _maxSave) _maxSave = sav;
+            if (priceEl) priceEl.textContent = formatINR(pkg.price);
+            if (subEl) subEl.textContent = `${formatINR(perDay)} / day`;
+            if (badgeEl) {
+              if (cardDays === 1) {
+                badgeEl.textContent = 'Standard Rate';
+              } else if (sav > 0) {
+                badgeEl.textContent = cardDays === 7 ? `Save ${formatINR(sav)} • Best Value` : `Save ${formatINR(sav)}`;
+              } else {
+                badgeEl.textContent = cardDays === 7 ? 'Weekly Rate' : 'Multi-Day Rate';
+              }
+            }
+          }
+        });
+        const _saverMaxBadge = document.getElementById('saverMaxBadge');
+        if (_saverMaxBadge) {
+          if (_maxSave > 0) {
+            _saverMaxBadge.classList.remove('hidden');
+            _saverMaxBadge.textContent = `Save up to ${formatINR(_maxSave)}`;
+          } else {
+            _saverMaxBadge.classList.add('hidden');
+          }
+        }
+
+        // 4. Sync Fare Breakdown
+        const fare = calculateFare();
+        const formattedTotal = formatINR(fare.grandTotal);
+
+        els.summarySubtitle.textContent = `${state.roomType || 'Room'} • ${state.days} ${dayWord} • ${state.guests} ${adultWord}`;
+        updateDateAvailabilityCheck();
+        els.roomChargeLabel.textContent = fare.roomLabel;
+        els.roomChargeVal.textContent = formatINR(fare.roomCharge);
+
+        if (fare.packSavings > 0) {
+          els.packSavingsRow.classList.remove('hidden');
+          els.packSavingsRow.classList.add('flex');
+          els.packSavingsVal.textContent = `Saved ${formatINR(fare.packSavings)}`;
+        } else {
+          els.packSavingsRow.classList.add('hidden');
+          els.packSavingsRow.classList.remove('flex');
+        }
+
+        if (state.promoCode && fare.discount > 0) {
+          els.couponRow.classList.remove('hidden');
+          els.couponRow.classList.add('flex');
+          els.couponLabel.textContent = `Coupon Savings (${state.promoCode})`;
+          els.couponVal.textContent = `- ${formatINR(fare.discount)}`;
+
+          els.activePromoBadge.classList.remove('hidden');
+          els.activePromoBadgeText.textContent = `${state.promoCode} Applied`;
+          els.applyPromoBtn.textContent = 'Remove';
+          els.applyPromoBtn.classList.remove('bg-pine', 'hover:bg-pine-hover');
+          els.applyPromoBtn.classList.add('bg-red-600', 'hover:bg-red-700');
+          els.promoInput.readOnly = true;
+        } else {
+          els.couponRow.classList.add('hidden');
+          els.couponRow.classList.remove('flex');
+
+          els.activePromoBadge.classList.add('hidden');
+          els.applyPromoBtn.textContent = 'Apply';
+          els.applyPromoBtn.classList.add('bg-pine', 'hover:bg-pine-hover');
+          els.applyPromoBtn.classList.remove('bg-red-600', 'hover:bg-red-700');
+          els.promoInput.readOnly = false;
+        }
+
+        els.couponChips.forEach((chip) => {
+          chip.classList.toggle('is-applied', chip.dataset.coupon === state.promoCode);
+        });
+
+        els.grandTotalDisplay.textContent = formattedTotal;
+        els.mobileGrandTotal.textContent = formattedTotal;
+        // Live Backend GST Calculation (Single source of truth: POST /api/v1/gst/calculate)
+        if (window.bysGstClient && typeof window.bysGstClient.syncFareWithBackend === 'function') {
+          const _days = Math.max(1, Number(state.days) || 1);
+          const _unitPrice = Math.max(0, Number(fare.roomCharge) || 0) / _days;
+          const _partnerId = Number((state.hotel && (state.hotel.partnerId || state.hotel.id)) || (typeof urlParams !== 'undefined' ? (urlParams.get('partnerId') || 0) : 0)) || 0;
+          const _discount = Number(fare.discount) || 0;
+          const _gstKey = ['HOTEL', _partnerId, _unitPrice.toFixed(2), _days, _discount.toFixed(2)].join('|');
+          if (window.__bysCheckoutGstKey !== _gstKey && _unitPrice > 0) {
+            window.__bysCheckoutGstKey = _gstKey;
+            const _fmt2 = (v) => '₹' + Number(v || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            window.bysGstClient.syncFareWithBackend(
+              { bookingType: 'HOTEL', partnerId: _partnerId, unitPrice: _unitPrice, units: _days, priceType: 'EXCLUSIVE' },
+              {
+                onResult: function (d) {
+                  const _taxable = Number(d.taxableValue || fare.roomCharge || 0);
+                  const _supRate = Number(d.supplierGstRate || 0);
+                  const _supAmt = Number(d.supplierGstAmount || 0);
+                  const _platFee = Number(d.platformFee || 0);
+                  const _platGstRate = Number(d.platformGstRate || 0);
+                  const _platGstAmt = Number(d.platformGstAmount || 0);
+                  const _final = Math.max(0, Number(d.grandTotal || 0) - _discount);
+                  const _fmtFinal = _final % 1 === 0 ? formatINR(_final) : _fmt2(_final);
+
+                  if (els.roomChargeVal) els.roomChargeVal.textContent = _taxable % 1 === 0 ? formatINR(_taxable) : _fmt2(_taxable);
+                  const _gstLbl = document.getElementById('gstTaxLabel');
+                  const _gstVal = document.getElementById('gstTaxVal');
+                  if (_gstLbl) {
+                    const _rateTxt = _supRate % 1 === 0 ? String(_supRate) : _supRate.toFixed(2);
+                    const _eco = String(d.taxLiabilityType || '').toUpperCase() === 'ECO_SECTION_9_5' ? ' • Sec 9(5) ECO' : '';
+                    _gstLbl.textContent = 'Hotel GST (' + _rateTxt + '%' + _eco + ')';
+                  }
+                  if (_gstVal) _gstVal.textContent = _fmt2(_supAmt);
+
+                  const _pFeeVal = document.getElementById('platformFeeVal');
+                  if (_pFeeVal) _pFeeVal.textContent = _fmt2(_platFee);
+
+                  const _pGstRow = document.getElementById('platformGstRow');
+                  const _pGstLbl = document.getElementById('platformGstLabel');
+                  const _pGstVal = document.getElementById('platformGstVal');
+                  if (_pGstRow) {
+                    if (_platGstAmt > 0) {
+                      _pGstRow.classList.remove('hidden');
+                      _pGstRow.classList.add('flex');
+                      if (_pGstLbl) {
+                        const _pr = _platGstRate % 1 === 0 ? String(_platGstRate) : _platGstRate.toFixed(2);
+                        _pGstLbl.textContent = _platGstRate > 0 ? ('Platform Service GST (' + _pr + '%)') : 'Platform Service GST';
+                      }
+                      if (_pGstVal) _pGstVal.textContent = _fmt2(_platGstAmt);
+                    } else {
+                      _pGstRow.classList.add('hidden');
+                      _pGstRow.classList.remove('flex');
+                    }
+                  }
+
+                  if (els.grandTotalDisplay) els.grandTotalDisplay.textContent = _fmtFinal;
+                  if (els.mobileGrandTotal) els.mobileGrandTotal.textContent = _fmtFinal;
+                  if (els.confirmBtnText && !state.isProcessing) {
+                    if (state.paymentMethod === 'SPOT') {
+                      els.confirmBtnText.textContent = 'Confirm Booking (Pay ' + _fmtFinal + ' at Hotel)';
+                    } else {
+                      els.confirmBtnText.textContent = 'Proceed to Pay ' + _fmtFinal;
+                    }
+                  }
+                }
+              }
+            );
+          }
+        }
+
+        // 5. Sync Payment Radio Cards & CTA Labels
+        els.paymentCards.forEach((card) => {
+          const isSelected = card.dataset.payment === state.paymentMethod;
+          card.classList.toggle('is-selected', isSelected);
+          const radio = card.querySelector('input[type="radio"]');
+          if (radio) radio.checked = isSelected;
+        });
+
+        if (!state.isProcessing) {
+          if (state.paymentMethod === 'SPOT') {
+            els.confirmBtnText.textContent = `Confirm Booking (Pay ${formattedTotal} at Hotel)`;
+            els.mobileConfirmText.textContent = 'Confirm Booking';
+          } else {
+            els.confirmBtnText.textContent = `Proceed to Pay ${formattedTotal}`;
+            els.mobileConfirmText.textContent = 'Proceed to Pay';
+          }
+        }
+      }
+
+      /* -------------------------------------------------------------------
+       * 7. PROMO CODE ENGINE & REAL BACKEND DATABASE VALIDATION
+       * ------------------------------------------------------------------- */
+      async function loadHotelCoupons() {
+        activeLoadedCoupons = [];
+        try {
+          const pId = Number(urlParams.get('partnerId') || 0);
+          const hName = urlParams.get('hotelName') || state.hotelName || '';
+          if (window.api && typeof window.api.getCoupons === 'function') {
+            const res = await window.api.getCoupons(pId, hName);
+            if (res && res.success && Array.isArray(res.data)) {
+              activeLoadedCoupons = res.data;
+            }
+          }
+        } catch (err) {
+          console.warn('Coupons fetch error:', err);
+        }
+        renderAvailableCoupons();
+      }
+
+      function renderAvailableCoupons() {
+        const listEl = document.getElementById('availableCouponsList');
+        if (!listEl) return;
+        const activeList = activeLoadedCoupons.filter(c => !c.status || c.status === 'ACTIVE');
+        if (activeList.length === 0) {
+          listEl.innerHTML = '';
+          return;
+        }
+
+        listEl.innerHTML = activeList.map(cp => {
+          const badge = cp.discountType === 'PERCENTAGE'
+            ? (cp.discountValue + '% OFF')
+            : ('Flat ₹' + Math.round(cp.discountValue) + ' OFF');
+          const isApp = state.promoCode === cp.couponCode;
+          const desc = cp.description || `${badge} Hotel Bharat Special`;
+          return `
+            <button
+              type="button"
+              data-coupon="${cp.couponCode}"
+              class="coupon-chip inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-dashed ${isApp ? 'border-emeraldBrand bg-emeraldBrand-tint ring-1 ring-emeraldBrand' : 'border-emeraldBrand/60 bg-emeraldBrand-tint/40'} text-xs hover:border-pine hover:bg-emeraldBrand-tint transition-all shadow-xs"
+            >
+              <span class="font-sans font-bold text-emeraldBrand tracking-wide text-xs">${cp.couponCode}</span>
+              <span class="text-sage-secondary font-medium">${desc}</span>
+            </button>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('.coupon-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            const code = chip.dataset.coupon;
+            if (state.promoCode === code) {
+              removePromoCode();
+            } else {
+              applyPromoCode(code);
+            }
+          });
+        });
+      }
+
+      async function applyPromoCode(rawCode) {
+        const code = (rawCode || '').trim().toUpperCase();
+        if (!code) {
+          showToast('Please enter a promo code first.', 'warning');
+          return;
+        }
+
+        const pack = SAVER_PACKAGES[state.days];
+        const roomCharge = pack ? pack.price : state.days * BASE_RATE_PER_DAY;
+        const pId = Number(urlParams.get('partnerId') || 3);
+
+        // 1. Validate with live backend /api/v1/coupons/validate (matching Android SupabaseDb.validateCoupon)
+        try {
+          if (window.api && typeof window.api.validateCoupon === 'function') {
+            const res = await window.api.validateCoupon(code, roomCharge, pId);
+            if (res && res.success && res.data) {
+              const d = res.data;
+              const discAmount = Number(d.discountAmount || d.discount || 0);
+              state.promoCode = code;
+              state.customDiscount = discAmount;
+              els.promoInput.value = code;
+              
+      
+
+      renderUI();
+      renderAvailableCoupons();
+              showToast(`Coupon ${code} applied! Saved ${formatINR(discAmount)}.`, 'success');
+              return;
+            } else if (res && !res.success && res.message && !res.message.toLowerCase().includes('fetch') && !res.message.toLowerCase().includes('network')) {
+              showToast(res.message, 'warning');
+              return;
+            }
+          }
+        } catch (err) {
+          console.warn('Backend validate coupon error:', err);
+        }
+
+        // 2. Validate against loaded active coupons from database
+        const match = activeLoadedCoupons.find(c => c.couponCode.toUpperCase() === code);
+        if (match) {
+          if (match.minBookingAmount > 0 && roomCharge < Number(match.minBookingAmount)) {
+            showToast(`${code} requires minimum room charges of ₹${Math.round(match.minBookingAmount)}.`, 'warning');
+            return;
+          }
+          let savings = 0;
+          if (match.discountType === 'PERCENTAGE') {
+            savings = Math.round(roomCharge * (Number(match.discountValue) / 100));
+            if (match.maxDiscountLimit > 0) savings = Math.min(savings, Number(match.maxDiscountLimit));
+          } else {
+            savings = Number(match.discountValue);
+          }
+          state.promoCode = code;
+          state.customDiscount = savings;
+          els.promoInput.value = code;
+          
+      
+
+      renderUI();
+      renderAvailableCoupons();
+          showToast(`Coupon ${code} applied! Saved ${formatINR(savings)}.`, 'success');
+          return;
+        }
+
+        if (PROMO_CODES[code]) {
+          const promo = PROMO_CODES[code];
+          const check = promo.validate(roomCharge, state.days);
+          if (!check.valid) {
+            showToast(check.reason, 'warning');
+            return;
+          }
+          const savings = promo.compute(roomCharge, state.days);
+          state.promoCode = code;
+          state.customDiscount = savings;
+          els.promoInput.value = code;
+          
+      
+
+      renderUI();
+      renderAvailableCoupons();
+          showToast(`Coupon ${code} applied! Saved ${formatINR(savings)}.`, 'success');
+          return;
+        }
+
+        showToast(`"${code}" is not a valid coupon code for this hotel.`, 'error');
+      }
+
+      function removePromoCode() {
+        const prev = state.promoCode;
+        state.promoCode = null;
+        state.customDiscount = null;
+        els.promoInput.value = '';
+        
+      
+
+      renderUI();
+      renderAvailableCoupons();
+        if (prev) {
+          showToast(`Coupon ${prev} removed.`, 'warning');
+        }
+      }
+
+      /* -------------------------------------------------------------------
+       * 8. LOCALSTORAGE GUEST AUTO-PREFILL (Full Account & Profile Sync)
+       * ------------------------------------------------------------------- */
+      function loadSavedGuest() {
+        // Intentionally disabled: all guest detail fields start empty for the user to fill manually.
+        if (els.clearSavedBtn) els.clearSavedBtn.classList.add('hidden');
+      }
+
+      function saveGuestProfile() {
+        try {
+          const profile = {
+            name: getPrimaryGuestName(),
+            mobile: els.guestMobile ? els.guestMobile.value.trim() : '',
+            email: els.guestEmail ? els.guestEmail.value.trim() : '',
+            notes: els.guestNotes ? els.guestNotes.value.trim() : '',
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+        } catch (_err) {
+          // Ignore storage write restrictions
+        }
+      }
+
+      function setFieldError(inputEl, errorEl, helperEl, message) {
+        if (!inputEl) return;
+        if (message) {
+          inputEl.classList.add('border-red-500', 'bg-red-50/40');
+          inputEl.classList.remove('border-sage-border');
+          if (errorEl) {
+            errorEl.textContent = message;
+            errorEl.classList.remove('hidden');
+          }
+          if (helperEl) helperEl.classList.add('hidden');
+        } else {
+          inputEl.classList.remove('border-red-500', 'bg-red-50/40');
+          inputEl.classList.add('border-sage-border');
+          if (errorEl) {
+            errorEl.textContent = '';
+            errorEl.classList.add('hidden');
+          }
+          if (helperEl) helperEl.classList.remove('hidden');
+        }
+      }
+
+      function validateForm() {
+        let isValid = true;
+        let firstInvalidEl = null;
+
+        // 1. Validate all guests in dynamic manifest
+        const container = els.layoutGuestsContainer || document.getElementById('layoutGuestsContainer');
+        const cards = container ? container.querySelectorAll('.guest-manifest-card') : [];
+
+        cards.forEach((card, idx) => {
+          const nameInput = card.querySelector('.manifest-guest-name');
+          const nameErr = card.querySelector('.manifest-name-error');
+          const ageInput = card.querySelector('.manifest-guest-age');
+          const ageErr = card.querySelector('.manifest-age-error');
+
+          const nameVal = nameInput ? nameInput.value.trim() : '';
+          const ageVal = ageInput ? parseInt(ageInput.value.trim(), 10) : 0;
+
+          if (nameVal.length < 2) {
+            isValid = false;
+            if (nameErr) {
+              nameErr.textContent = `Please enter the name for Guest #${idx + 1}.`;
+              nameErr.classList.remove('hidden');
+            }
+            if (nameInput) nameInput.classList.add('border-red-500');
+            if (!firstInvalidEl && nameInput) firstInvalidEl = nameInput;
+          } else {
+            if (nameErr) nameErr.classList.add('hidden');
+            if (nameInput) nameInput.classList.remove('border-red-500');
+          }
+
+          if (isNaN(ageVal) || ageVal < 1 || ageVal > 120) {
+            isValid = false;
+            if (ageErr) {
+              ageErr.textContent = `Valid age required.`;
+              ageErr.classList.remove('hidden');
+            }
+            if (ageInput) ageInput.classList.add('border-red-500');
+            if (!firstInvalidEl && ageInput) firstInvalidEl = ageInput;
+          } else {
+            if (ageErr) ageErr.classList.add('hidden');
+            if (ageInput) ageInput.classList.remove('border-red-500');
+          }
+        });
+
+        // 2. Validate Primary Mobile (Indian 10-digit starting with 6-9)
+        const mobile = els.guestMobile ? els.guestMobile.value.trim() : '';
+        if (!/^[6-9]\d{9}$/.test(mobile)) {
+          setFieldError(
+            els.mobileGroup,
+            els.guestMobileError,
+            els.guestMobileHelper,
+            'Enter a valid 10-digit Indian mobile number.'
+          );
+          isValid = false;
+          if (!firstInvalidEl) firstInvalidEl = els.guestMobile;
+        } else {
+          setFieldError(els.mobileGroup, els.guestMobileError, els.guestMobileHelper, '');
+        }
+
+        // 3. Optional Email Validation
+        const email = els.guestEmail ? els.guestEmail.value.trim() : '';
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          setFieldError(
+            els.guestEmail,
+            els.guestEmailError,
+            els.guestEmailHelper,
+            'Please enter a valid email address.'
+          );
+          isValid = false;
+          if (!firstInvalidEl) firstInvalidEl = els.guestEmail;
+        } else {
+          setFieldError(els.guestEmail, els.guestEmailError, els.guestEmailHelper, '');
+        }
+
+        // 4. Date Conflict Validation
+        if (!isDatesAvailable) {
+          showToast('Selected dates conflict with an existing reservation. Please pick other dates.', 'error');
+          return false;
+        }
+
+        if (!isValid && firstInvalidEl) {
+          firstInvalidEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          firstInvalidEl.focus();
+          showToast('Please complete the required guest details.', 'error');
+        }
+
+        return isValid;
+      }
+
+      /* -------------------------------------------------------------------
+       * 9. BOOKING SUBMISSION & INSTANT E-VOUCHER MODAL
+       * ------------------------------------------------------------------- */
+      async function handleConfirmBooking() {
+        if (state.isProcessing) return;
+        if (!window.api || !window.api.requireLoginOrRedirect()) return;
+        if (!validateForm()) return;
+
+        saveGuestProfile();
+        state.isProcessing = true;
+
+        els.confirmBookingBtn.disabled = true;
+        els.mobileConfirmBtn.disabled = true;
+        const shortRoom = state.roomType || 'Room';
+        els.confirmBtnText.textContent = 'Securing ' + shortRoom + ' with Live Backend...';
+        els.mobileConfirmText.textContent = 'Connecting...';
+        els.confirmBtnArrow.classList.add('hidden');
+
+        const fare = calculateFare();
+        const checkOut = addDays(state.checkIn, state.days);
+        const randomCode = Math.floor(1000 + Math.random() * 9000);
+        let bookingId = 'BYS-HB-2026' + randomCode;
+
+        // Parse IDs for backend entity mapping
+        const partnerNum = parseInt((state.hotelId || '').replace(/[^0-9]/g, ''), 10) || 3;
+        const roomNum = parseInt((state.roomId || '').replace(/[^0-9]/g, ''), 10) || 4;
+        let userId = 1;
+        try {
+          const storedUser = JSON.parse(localStorage.getItem('bys_user') || '{}');
+          if (storedUser && storedUser.id) userId = storedUser.id;
+        } catch(e) {}
+
+        const manifestList = getGuestManifestList();
+        const primaryName = manifestList[0] ? manifestList[0].name : '';
+        const guestDetailsJson = JSON.stringify(manifestList);
+
+        const backendPayload = {
+          userId: userId,
+          partnerId: partnerNum,
+          bookingType: "HOTEL",
+          referenceId: roomNum,
+          referenceName: state.hotelName + ' — ' + state.roomType,
+          checkInDate: toISODate(state.checkIn),
+          checkOutDate: toISODate(checkOut),
+          nights: state.days,
+          guests: state.guests,
+          totalAmount: fare.grandTotal,
+          advanceAmount: state.paymentMethod === 'SPOT' ? 0.0 : fare.grandTotal,
+          balanceAmount: state.paymentMethod === 'SPOT' ? fare.grandTotal : 0.0,
+          paymentMethod: state.paymentMethod,
+          paymentStatus: state.paymentMethod === 'SPOT' ? 'PENDING' : 'PAID',
+          transactionId: 'TXN-BYS-' + Date.now(),
+          guestName: primaryName,
+          guestPhone: '+91 ' + els.guestMobile.value.trim(),
+          guestEmail: els.guestEmail.value.trim(),
+          guestDetails: guestDetailsJson,
+          userAddress: (typeof getSelectedAddressFormatted === 'function') ? getSelectedAddressFormatted() : '',
+          specialRequests: els.guestNotes ? els.guestNotes.value.trim() : '',
+          couponCode: state.promoCode ? String(state.promoCode).trim().toUpperCase() : null
+        };
+
+        // Real live call to Spring Boot REST Backend API (/api/v1/bookings)
+        try {
+          if (window.api && typeof window.api.createBooking === 'function') {
+            const apiRes = await window.api.createBooking(backendPayload);
+            if (apiRes && apiRes.data) {
+              if (apiRes.data.id) {
+                bookingId = 'BYS-HB-2026' + apiRes.data.id;
+              } else if (apiRes.data.bookingId) {
+                bookingId = apiRes.data.bookingId;
+              }
+              console.log('✓ Successfully confirmed booking in live backend database:', apiRes.data);
+            }
+          }
+        } catch (apiErr) {
+          console.warn('Backend API connection notice (fallback to resilient offline sync):', apiErr);
+        }
+
+        const bookingRecord = {
+          id: bookingId,
+          bookingId: bookingId,
+          type: 'HOTEL',
+          hotelId: state.hotelId,
+          hotelName: state.hotelName,
+          roomId: state.roomId,
+          roomName: state.roomName,
+          roomType: state.roomType,
+          city: state.city,
+          guestName: primaryName,
+          guestMobile: '+91 ' + els.guestMobile.value.trim(),
+          userAddress: (typeof getSelectedAddressFormatted === 'function') ? getSelectedAddressFormatted() : '',
+          guestEmail: els.guestEmail.value.trim(),
+          guestDetails: manifestList,
+          checkIn: toISODate(state.checkIn),
+          checkOut: toISODate(checkOut),
+          checkInReadable: formatReadableDate(state.checkIn),
+          checkOutReadable: formatReadableDate(checkOut),
+          days: state.days,
+          nights: state.days,
+          guests: state.guests,
+          paymentMethod: state.paymentMethod,
+          status: 'CONFIRMED',
+          totalAmount: fare.grandTotal,
+          grandTotal: fare.grandTotal,
+          roomCharge: fare.roomCharge,
+          discount: fare.discount || 0,
+          createdAt: new Date().toISOString()
+        };
+
+        // Pass current voucher to sessionStorage for immediate e-voucher view (no localStorage booking cache)
+        try {
+          sessionStorage.setItem('bys_target_booking', JSON.stringify(bookingRecord));
+          localStorage.removeItem('bys_bookings');
+        } catch(e) {}
+
+        state.isProcessing = false;
+        els.confirmBookingBtn.disabled = false;
+        els.mobileConfirmBtn.disabled = false;
+        els.confirmBtnArrow.classList.remove('hidden');
+        
+      
+
+      renderUI();
+      openVoucherModal(bookingId);
+      }
+
+      function openVoucherModal(customBookingId) {
+        const fare = calculateFare();
+        const checkOut = addDays(state.checkIn, state.days);
+        const randomCode = Math.floor(1000 + Math.random() * 9000);
+        const bookingId = customBookingId || `BYS-HB-2026${randomCode}`;
+
+        const elVoucherSub = document.getElementById('voucherRoomSubtitle');
+        if (elVoucherSub) {
+          elVoucherSub.textContent = `${state.hotelName} • ${state.roomType}`;
+        }
+
+        const paymentLabels = {
+          UPI: 'UPI (Instant Zero-Fee)',
+          CARD: 'Credit / Debit Card',
+          SPOT: 'Pay at Check-in (' + state.hotelName + ')',
+        };
+
+        els.voucherBookingId.textContent = bookingId;
+        const primaryName = getPrimaryGuestName() || 'Guest';
+        els.voucherGuestName.textContent = state.guests > 1 ? `${primaryName} (+${state.guests - 1} guests)` : primaryName;
+        els.voucherGuestMobile.textContent = `+91 ${els.guestMobile.value.trim()}`;
+        els.voucherCheckIn.textContent = formatReadableDate(state.checkIn);
+        els.voucherCheckOut.textContent = formatReadableDate(checkOut);
+        els.voucherStayMeta.textContent = `${state.days} ${state.days === 1 ? 'Day' : 'Days'} • ${state.guests} ${state.guests === 1 ? 'Adult' : 'Adults'}`;
+        els.voucherPaymentMode.textContent = paymentLabels[state.paymentMethod] || state.paymentMethod;
+        els.voucherAmountLabel.textContent =
+          state.paymentMethod === 'SPOT' ? 'Payable at Check-in (incl. GST)' : 'Amount Paid (incl. GST)';
+        els.voucherAmountValue.textContent = formatINR(fare.grandTotal);
+
+        els.voucherModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeVoucherModal() {
+        els.voucherModal.classList.add('hidden');
+        document.body.style.overflow = '';
+        const backUrl = 'hotel-detail.html?id=' + encodeURIComponent(state.hotelId) +
+                        '&name=' + encodeURIComponent(state.hotelName) +
+                        '&city=' + encodeURIComponent(state.city);
+        window.location.href = backUrl;
+      }
+
+
+
+      /* -------------------------------------------------------------------
+       * 11. EVENT LISTENERS
+       * ------------------------------------------------------------------- */
+      els.checkInDate.addEventListener('change', (e) => {
+        if (!e.target.value) return;
+        state.checkIn = parseISODate(e.target.value);
+        
+      
+
+      renderUI();
+      });
+
+      els.checkOutDate.addEventListener('change', (e) => {
+        if (!e.target.value) return;
+        const selectedOut = parseISODate(e.target.value);
+        const diffDays = Math.round((selectedOut - state.checkIn) / (1000 * 60 * 60 * 24));
+        state.days = Math.min(14, Math.max(1, diffDays));
+        
+      
+
+      renderUI();
+      });
+
+      els.decreaseNights.addEventListener('click', () => {
+        if (state.days > 1) {
+          state.days -= 1;
+          
+      
+
+      renderUI();
+      }
+      });
+
+      els.increaseNights.addEventListener('click', () => {
+        if (state.days < 14) {
+          state.days += 1;
+          
+      
+
+      renderUI();
+      }
+      });
+
+      els.decreaseGuests.addEventListener('click', () => {
+        if (state.guests > 1) {
+          state.guests -= 1;
+          
+      
+
+      renderUI();
+      renderGuestManifest(state.guests);
+        }
+      });
+
+      els.increaseGuests.addEventListener('click', () => {
+        if (state.guests < 4) {
+          state.guests += 1;
+          
+      
+
+      renderUI();
+      renderGuestManifest(state.guests);
+        }
+      });
+
+      els.saverCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          state.days = Number(card.dataset.days);
+          
+      
+
+      renderUI();
+      });
+      });
+
+      // Digits-only enforcement for Indian mobile number
+      els.guestMobile.addEventListener('input', (e) => {
+        e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10);
+        setFieldError(els.mobileGroup, els.guestMobileError, els.guestMobileHelper, '');
+        saveGuestProfile();
+      });
+
+      els.guestEmail.addEventListener('input', () => {
+        setFieldError(els.guestEmail, els.guestEmailError, els.guestEmailHelper, '');
+        saveGuestProfile();
+      });
+
+      els.guestNotes.addEventListener('input', saveGuestProfile);
+
+      els.clearSavedBtn.addEventListener('click', () => {
+        const manifestNames = document.querySelectorAll('.manifest-guest-name');
+        manifestNames.forEach(inp => inp.value = '');
+        if (els.guestMobile) els.guestMobile.value = '';
+        if (els.guestEmail) els.guestEmail.value = '';
+        if (els.guestNotes) els.guestNotes.value = '';
+        els.clearSavedBtn.classList.add('hidden');
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (_err) {
+          // Ignore storage error
+        }
+        showToast('Saved guest details cleared.', 'warning');
+      });
+
+      els.applyPromoBtn.addEventListener('click', () => {
+        if (state.promoCode) {
+          removePromoCode();
+        } else {
+          applyPromoCode(els.promoInput.value);
+        }
+      });
+
+      els.promoInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (!state.promoCode) applyPromoCode(els.promoInput.value);
+        }
+      });
+
+      els.couponChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const code = chip.dataset.coupon;
+          if (state.promoCode === code) {
+            removePromoCode();
+          } else {
+            applyPromoCode(code);
+          }
+        });
+      });
+
+      els.paymentCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          state.paymentMethod = card.dataset.payment;
+          
+      
+
+      renderUI();
+      });
+      });
+
+      els.confirmBookingBtn.addEventListener('click', handleConfirmBooking);
+      els.mobileConfirmBtn.addEventListener('click', handleConfirmBooking);
+
+      // Copy Booking ID using iframe-safe document.execCommand('copy')
+      els.copyBookingIdBtn.addEventListener('click', () => {
+        const text = els.voucherBookingId.textContent.trim();
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          els.copyBookingIdBtn.textContent = 'Copied ✓';
+          showToast(`Booking ID ${text} copied to clipboard.`, 'success');
+          setTimeout(() => {
+            els.copyBookingIdBtn.textContent = 'Copy ID';
+          }, 2000);
+        } catch (_err) {
+          showToast('Unable to copy automatically. Please select the ID.', 'warning');
+        }
+        document.body.removeChild(tempInput);
+      });
+
+      els.printVoucherBtn.addEventListener('click', () => {
+        window.print();
+      });
+
+      els.closeVoucherBtn.addEventListener('click', closeVoucherModal);
+
+      els.voucherModal.addEventListener('click', (e) => {
+        if (e.target === els.voucherModal) closeVoucherModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !els.voucherModal.classList.contains('hidden')) {
+          closeVoucherModal();
+        }
+      });
+
+      /* -------------------------------------------------------------------
+       * 11. INITIALIZE APP
+       * ------------------------------------------------------------------- */
+      renderGuestManifest(state.guests);
+      loadSavedGuest();
+
+      // Dynamic Title and DOM elements
+      const elCrumbHotel = document.getElementById('crumbHotelName');
+      const elCrumbHotelMob = document.getElementById('crumbHotelNameMobile');
+      const elCrumbRoom = document.getElementById('crumbRoomName');
+      const elCardRoomTitle = document.getElementById('cardRoomTitle');
+      const elCardHotelSub = document.getElementById('cardHotelSub');
+
+      const hotelDetailUrl = 'hotel-detail.html?id=' + encodeURIComponent(state.hotelId) +
+                             '&name=' + encodeURIComponent(state.hotelName) +
+                             '&city=' + encodeURIComponent(state.city);
+
+      if (elCrumbHotel) { elCrumbHotel.textContent = state.hotelName; elCrumbHotel.href = hotelDetailUrl; }
+      if (elCrumbHotelMob) { elCrumbHotelMob.textContent = state.hotelName; elCrumbHotelMob.href = hotelDetailUrl; }
+      if (elCrumbRoom) { elCrumbRoom.textContent = state.roomType || 'Standard Non-AC Room'; }
+      if (elCardRoomTitle) {
+        elCardRoomTitle.textContent = state.roomType || 'Standard Non-AC Room';
+      }
+      if (elCardHotelSub) {
+        elCardHotelSub.innerHTML = escapeHtml(state.hotelName) + ' &bull; ' + escapeHtml(state.city);
+      }
+      
+      const elCardRoomImg = document.getElementById('cardRoomImage');
+      if (elCardRoomImg && paramImage) {
+        elCardRoomImg.src = paramImage;
+      }
+      const elCardRoomPill = document.getElementById('cardRoomPill');
+      if (elCardRoomPill) {
+        elCardRoomPill.textContent = state.roomName.split('—')[0].trim() || 'Room 4';
+      }
+      const elCardRoomCategoryPill = document.getElementById('cardRoomCategoryPill');
+      if (elCardRoomCategoryPill) {
+        elCardRoomCategoryPill.textContent = state.roomType || 'Standard Non-AC Room';
+      }
+      document.title = 'Review & Booking — ' + state.hotelName + ' | Bharat Yatra Sathi';
+
+      
+      
+
+      renderUI();
+      fetchActiveBookingsAndCheck();
+      loadHotelCoupons();
+      setupAddressManager();
+
+      // Auto-apply coupon passed from hotel-detail, query params, or claimed seasonal offer
+      const passedCoupon = urlParams.get('coupon') || urlParams.get('couponCode') || localStorage.getItem('bys_claimed_coupon') || '';
+      if (passedCoupon) {
+        applyPromoCode(passedCoupon);
+      }
+
+      // Ensure check-in date cannot be in the past
+      const todayISO = toISODate(new Date());
+      els.checkInDate.min = todayISO;
+      els.checkOutDate.min = toISODate(addDays(new Date(), 1));
+    
+    })();
+  </script>
+
+  <!-- ===================================================================== -->
+  <!-- 7. OFFICIAL LUXURY PINE GREEN FOOTER (Exact Match with Hotel Detail)   -->
+  <!-- ===================================================================== -->
+  <footer class="footer bg-pine text-white/80 pt-11 pb-8 mt-12 border-t border-gold/30">
+    <div class="luxury-container">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-white/15">
+        <div>
+          <a href="index.html" class="brand flex items-center mb-3.5 no-underline">
+            <img src="assets/logo_footer.png" alt="Bharat Yatra Sathi" class="h-9 sm:h-10 w-auto max-w-[210px] object-contain bg-transparent border-none shadow-none" onerror="this.src='assets/logo.png'">
+          </a>
+          <p class="text-xs text-white/70 leading-relaxed m-0">
+            Curated partner hotels, Himalayan lodges, royal havelis, and coastal villas across India with direct tariffs and instant confirmation.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-bold text-white mb-3 tracking-wide">Top Destinations</h4>
+          <ul class="space-y-2 text-xs text-white/75 list-none p-0 m-0">
+            <li><a href="hotels.html?city=Kalna" class="hover:text-gold transition-colors">Kalna Verified Hotels</a></li>
+            <li><a href="hotels.html?city=Kolkata" class="hover:text-gold transition-colors">Kolkata Resorts &amp; Stays</a></li>
+            <li><a href="hotels.html?city=West+Bengal" class="hover:text-gold transition-colors">West Bengal Heritage</a></li>
+            <li><a href="hotels.html" class="hover:text-gold transition-colors">Browse All Hotels</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-bold text-white mb-3 tracking-wide">Traveler Support</h4>
+          <ul class="space-y-2 text-xs text-white/75 list-none p-0 m-0">
+            <li><a href="bookings.html" class="hover:text-gold transition-colors">My Hotel Bookings</a></li>
+            <li><a href="hotels.html#wishlist" class="hover:text-gold transition-colors">Saved Wishlist</a></li>
+            <li><button type="button" class="text-left text-inherit hover:text-gold transition-colors p-0 bg-transparent border-none cursor-pointer" onclick="showToast('Active coupon SAVE20 gives 20% instant discount on Hotel Bharat!')">Seasonal Offers</button></li>
+            <li><span class="text-white/60">24/7 Helpline: +91 1800-202-9876</span></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-bold text-white mb-3 tracking-wide">Booking Assurance</h4>
+          <p class="text-xs text-white/70 leading-relaxed m-0 mb-3">
+            100% physically verified partner properties, transparent 12% GST billing, and Razorpay-secured instant e-vouchers.
+          </p>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-[11px] text-gold-tint">
+            <span>🔒 256-bit Encrypted Checkout</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/60">
+        <span>© 2026 Bharat Yatra Sathi. All rights reserved.</span>
+        <span>Partner Hotel Directory &middot; Instant Confirmation</span>
+      </div>
+    </div>
+  </footer>
+
+    <!-- Add Address Modal -->
+    <div id="addressModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+      <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-sage-border animate-fade-in">
+        <div class="flex items-center justify-between border-b border-sage-border pb-3 mb-4">
+          <h3 class="font-serif text-lg font-bold text-pine">Add New Billing Address</h3>
+          <button type="button" id="btnCloseAddressModal" class="text-sage-muted hover:text-pine text-lg font-bold">✕</button>
+        </div>
+        <form id="formNewAddress" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-bold text-pine mb-1">Address Label</label>
+            <div class="flex gap-2">
+              <label class="flex-1 text-center py-1.5 text-xs font-bold rounded-lg border border-pine/30 cursor-pointer bg-pine/5 has-[:checked]:bg-pine has-[:checked]:text-white transition">
+                <input type="radio" name="addressLabel" value="Home" checked class="hidden"> Home
+              </label>
+              <label class="flex-1 text-center py-1.5 text-xs font-bold rounded-lg border border-pine/30 cursor-pointer bg-pine/5 has-[:checked]:bg-pine has-[:checked]:text-white transition">
+                <input type="radio" name="addressLabel" value="Work" class="hidden"> Work
+              </label>
+              <label class="flex-1 text-center py-1.5 text-xs font-bold rounded-lg border border-pine/30 cursor-pointer bg-pine/5 has-[:checked]:bg-pine has-[:checked]:text-white transition">
+                <input type="radio" name="addressLabel" value="Other" class="hidden"> Other
+              </label>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-pine mb-1">Street Address / Locality</label>
+            <input type="text" id="modalStreet" required placeholder="e.g. Station Road, Jatirampur" class="w-full h-10 rounded-xl border border-sage-border bg-sage-bg px-3 text-xs font-medium text-pine focus:bg-white focus:border-pine focus:outline-none">
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-bold text-pine mb-1">City</label>
+              <input type="text" id="modalCity" required placeholder="e.g. Kalna" class="w-full h-10 rounded-xl border border-sage-border bg-sage-bg px-3 text-xs font-medium text-pine focus:bg-white focus:border-pine focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-pine mb-1">State</label>
+              <input type="text" id="modalState" required placeholder="e.g. West Bengal" class="w-full h-10 rounded-xl border border-sage-border bg-sage-bg px-3 text-xs font-medium text-pine focus:bg-white focus:border-pine focus:outline-none">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-pine mb-1">Pincode</label>
+            <input type="text" id="modalPincode" required maxlength="6" placeholder="e.g. 713409" class="w-full h-10 rounded-xl border border-sage-border bg-sage-bg px-3 text-xs font-medium text-pine focus:bg-white focus:border-pine focus:outline-none">
+          </div>
+          <label class="flex items-center gap-2 text-xs font-medium text-pine cursor-pointer pt-1">
+            <input type="checkbox" id="modalIsDefault" checked class="rounded border-sage-border text-pine focus:ring-pine"> Set as default address
+          </label>
+          <div class="flex gap-2 pt-3">
+            <button type="button" id="btnCancelAddressModal" class="flex-1 py-2 rounded-xl border border-sage-border text-xs font-bold text-sage-muted hover:bg-slate-50">Cancel</button>
+            <button type="submit" class="flex-1 py-2 rounded-xl bg-pine hover:bg-pine-dark text-white text-xs font-bold shadow-md">Save &amp; Select</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+</body>
+</html>

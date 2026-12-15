@@ -1,0 +1,3596 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="icon" type="image/png" href="assets/app_launcher_icon.png?v=3">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Himalayan Crest Expeditions — Tour Packages | Bharat Yatra Sathi</title>
+
+  <!-- Editorial Typography: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    /* ===================================================================== */
+    /* 1. DESIGN TOKENS & GLOBAL RESET                                       */
+    /* ===================================================================== */
+    :root {
+      --pine: #16382B;
+      --pine-hover: #0F291F;
+      --pine-tint: #ECF4F0;
+      --gold: #C8A252;
+      --gold-tint: #FBF6EA;
+      --white: #FFFFFF;
+      --page-bg: #F6F8F7;
+      --price-bg: #FAFDFB;
+      --border: #E2E8E5;
+      --slate-900: #1E293B;
+      --slate-600: #475569;
+      --slate-500: #64748B;
+      --success: #15803D;
+      --success-bg: #DCFCE7;
+      --amber-ink: #9A3412;
+      --amber-bg: #FFEDD5;
+      --danger: #C93B4B;
+      --danger-bg: #FEE2E2;
+
+      --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      --shadow-card: 0 4px 16px -4px rgba(22, 56, 43, 0.07), 0 1px 3px rgba(22, 56, 43, 0.04);
+      --shadow-hover: 0 16px 36px -10px rgba(22, 56, 43, 0.16), 0 4px 10px -2px rgba(22, 56, 43, 0.05);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --radius-pill: 9999px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      background: var(--page-bg);
+      color: var(--slate-900);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #EDF2EF;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(22, 56, 43, 0.28);
+      border-radius: 999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(22, 56, 43, 0.48);
+    }
+
+    /* ===================================================================== */
+    /* 3. SHARED LAYOUT & BUTTON UTILITIES                                   */
+    /* ===================================================================== */
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      border-radius: var(--radius-pill);
+      padding: 9px 16px;
+      transition: background 0.18s, transform 0.14s, border-color 0.18s, color 0.18s;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-pine {
+      background: var(--pine);
+      color: var(--white);
+    }
+
+    .btn-pine:hover {
+      background: var(--pine-hover);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--pine);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--pine);
+      background: var(--pine-tint);
+    }
+
+    .btn-rect {
+      border-radius: 10px;
+      padding: 10px 16px;
+    }
+
+    .star-gold {
+      color: var(--gold);
+    }
+
+    /* ===================================================================== */
+    /* 4. STICKY 64PX NAVBAR                                                 */
+    /* ===================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: 64px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--pine);
+      line-height: 1;
+    }
+
+    .nav-divider {
+      width: 1px;
+      height: 22px;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+
+    .nav-crumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--slate-500);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .crumb-link {
+      border: none;
+      background: none;
+      color: var(--pine);
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: background 0.15s;
+    }
+
+    .crumb-link:hover {
+      background: var(--pine-tint);
+    }
+
+    .crumb-current {
+      color: var(--slate-900);
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--page-bg);
+      color: var(--pine);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--pine);
+      background: var(--pine-tint);
+    }
+
+    .count-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--pine);
+      color: var(--white);
+    }
+
+    /* ===================================================================== */
+    /* 5. SLIM 1-ROW AGENCY CONTEXT BAR (NO HERO BANNER)                     */
+    /* ===================================================================== */
+    .main-content {
+      padding: 20px 0 46px;
+    }
+
+    .agency-context-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 14px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .agency-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .agency-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--slate-900);
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .pill-verified {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--pine-tint);
+      border: 1px solid rgba(22, 56, 43, 0.22);
+      color: var(--pine);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .pill-region {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--page-bg);
+      border: 1px solid var(--border);
+      color: var(--slate-600);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .pill-rating-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-tint);
+      border: 1px solid rgba(200, 162, 82, 0.48);
+      color: var(--slate-900);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .pill-govt {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--success-bg);
+      color: #166534;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .agency-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .inline-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 9px;
+      background: var(--page-bg);
+      border: 1px solid var(--border);
+    }
+
+    .inline-control label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--slate-500);
+      white-space: nowrap;
+    }
+
+    .inline-control input,
+    .inline-control select {
+      border: none;
+      background: transparent;
+      color: var(--slate-900);
+      font-size: 12px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .pill-active-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 9px;
+      background: var(--pine-tint);
+      border: 1px solid rgba(22, 56, 43, 0.22);
+      color: var(--pine);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* ===================================================================== */
+    /* 6. FILTER, SORT & VIEW TOOLBAR                                        */
+    /* ===================================================================== */
+    .toolbar {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      padding: 11px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: var(--page-bg);
+      color: var(--slate-600);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--pine);
+      color: var(--pine);
+      background: var(--pine-tint);
+    }
+
+    .filter-pill.active {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: var(--white);
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sort-select {
+      height: 34px;
+      border: 1px solid var(--border);
+      background: var(--page-bg);
+      color: var(--slate-900);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 0 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .view-switcher {
+      display: inline-flex;
+      background: var(--page-bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .view-btn {
+      border: none;
+      background: transparent;
+      color: var(--slate-500);
+      font-size: 11.5px;
+      font-weight: 700;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+
+    .view-btn:hover {
+      color: var(--pine);
+    }
+
+    .view-btn.active {
+      background: var(--pine);
+      color: var(--white);
+    }
+
+    /* ===================================================================== */
+    /* 7. STRICT UNIFORM-HEIGHT PACKAGE CARDS (LIST: 296px | GRID: 540px)    */
+    /* ===================================================================== */
+    .packages-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .pkg-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      box-sizing: border-box;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+
+    .pkg-card:hover {
+      border-color: rgba(22, 56, 43, 0.36);
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+    }
+
+    /* LIST VIEW: 320px photo | minmax(0, 1fr) details | 256px pricing & CTA */
+    .packages-list .pkg-card {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr) 256px;
+      height: 296px;
+      min-height: 296px;
+      max-height: 296px;
+      align-items: stretch;
+    }
+
+    /* 2-COL GRID VIEW: 215px top image + flex: 1 body = exact 540px height */
+    .packages-grid .pkg-card {
+      display: flex;
+      flex-direction: column;
+      height: 540px;
+      min-height: 540px;
+      max-height: 540px;
+    }
+
+    /* Photo Area with Graceful Mountain Gradient + Inline SVG Fallback */
+    .pkg-media {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: linear-gradient(135deg, #16382B 0%, #245744 55%, #376B57 100%);
+      cursor: pointer;
+    }
+
+    .packages-grid .pkg-media {
+      height: 215px;
+      flex-shrink: 0;
+    }
+
+    .media-fallback-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
+    .pkg-media img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease, opacity 0.25s ease;
+    }
+
+    .pkg-card:hover .pkg-media img {
+      transform: scale(1.05);
+    }
+
+    .media-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(180deg, rgba(14, 23, 20, 0.2) 0%, rgba(14, 23, 20, 0) 45%, rgba(14, 23, 20, 0.65) 100%);
+      pointer-events: none;
+    }
+
+    .badge-duration {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 3;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--pine);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.24);
+    }
+
+    .badge-category {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      z-index: 3;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(16, 40, 31, 0.86);
+      backdrop-filter: blur(4px);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .heart-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 3;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.94);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+      transition: transform 0.15s;
+    }
+
+    .heart-btn:hover {
+      transform: scale(1.08);
+    }
+
+    /* Middle Details Column (List) & Content Body (Grid) */
+    .pkg-details {
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+      height: 100%;
+    }
+
+    .packages-grid .pkg-details {
+      flex: 1;
+      height: auto;
+      padding: 16px 20px 18px;
+      min-height: 0;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+      overflow: hidden;
+      height: 24px;
+    }
+
+    .meta-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-tint);
+      border: 1px solid rgba(200, 162, 82, 0.45);
+      color: var(--slate-900);
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .meta-dep {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--slate-600);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .meta-seats {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--pine-tint);
+      color: var(--pine);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .meta-seats.urgent {
+      background: var(--amber-bg);
+      color: var(--amber-ink);
+    }
+
+    .pkg-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--slate-900);
+      margin: 0;
+      height: 28px;
+      line-height: 28px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+    }
+
+    .packages-grid .pkg-title {
+      font-size: 19.5px;
+      height: 26px;
+      line-height: 26px;
+    }
+
+    .pkg-title:hover {
+      color: var(--pine);
+    }
+
+    .pkg-route {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--pine);
+      height: 20px;
+      line-height: 20px;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pkg-route span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pkg-desc {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      height: 38px;
+      line-height: 19px;
+      font-size: 12.5px;
+      color: var(--slate-600);
+      margin: 0;
+    }
+
+    .inclusions-row {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 6px;
+      overflow: hidden;
+      height: 26px;
+    }
+
+    .inc-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--slate-900);
+      background: var(--page-bg);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 7px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 18px;
+    }
+
+    .details-bottom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 40px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .tier-switch {
+      display: inline-grid;
+      grid-template-columns: auto auto;
+      background: var(--page-bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 3px;
+      height: 32px;
+      align-items: center;
+    }
+
+    .packages-grid .tier-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 100%;
+      height: 34px;
+    }
+
+    .tier-btn {
+      border: none;
+      background: transparent;
+      color: var(--slate-500);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      line-height: 1;
+      transition: all 0.16s;
+    }
+
+    .tier-btn:hover {
+      color: var(--pine);
+    }
+
+    .tier-btn.active {
+      background: var(--pine);
+      color: var(--white);
+      box-shadow: 0 2px 6px rgba(22, 56, 43, 0.22);
+    }
+
+    .itinerary-btn {
+      border: none;
+      background: none;
+      color: var(--pine);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 7px;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .itinerary-btn:hover {
+      background: var(--pine-tint);
+    }
+
+    /* Right Pricing Column (List View) */
+    .pkg-pricing {
+      padding: 18px 20px;
+      background: var(--price-bg);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: right;
+      height: 100%;
+    }
+
+    .pricing-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .disc-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--success-bg);
+      color: #166534;
+      white-space: nowrap;
+    }
+
+    .cancel-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--pine);
+      white-space: nowrap;
+    }
+
+    .price-mrp {
+      font-size: 12.5px;
+      color: var(--slate-500);
+      text-decoration: line-through;
+      display: block;
+    }
+
+    .price-now {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--pine);
+      line-height: 1.1;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .price-per-label {
+      font-size: 11px;
+      color: var(--slate-500);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .price-subtotal {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--slate-900);
+      display: block;
+      margin-top: 8px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--pine-tint);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .book-cta {
+      width: 100%;
+      padding: 11px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border-radius: 10px;
+    }
+
+    /* 2-Column Grid Footer Block */
+    .grid-price-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      height: 62px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .grid-price-left {
+      min-width: 0;
+    }
+
+    .grid-price-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .grid-price-actions .book-cta {
+      width: auto;
+      padding: 9px 15px;
+      font-size: 12.5px;
+    }
+
+    .empty-state {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 52px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* ===================================================================== */
+    /* 8. COMPACT FOOTER                                                     */
+    /* ===================================================================== */
+    .compact-footer {
+      border-top: 1px solid var(--border);
+      background: var(--white);
+      padding: 16px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .footer-link {
+      border: none;
+      background: none;
+      color: var(--slate-600);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .footer-link:hover {
+      color: var(--pine);
+      text-decoration: underline;
+    }
+
+    /* ===================================================================== */
+    /* 9. MODALS, SLIDE-OVER DRAWERS & TOASTS (STRICTLY IN #viewport-frame)  */
+    /* ===================================================================== */
+    .overlay-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 200;
+      display: none;
+    }
+
+    body.mode-fullwidth .overlay-layer {
+      position: fixed;
+    }
+
+    .overlay-layer.open {
+      display: flex;
+    }
+
+    .overlay-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(14, 23, 20, 0.66);
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-center {
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-box {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 940px;
+      max-height: 756px;
+      background: var(--white);
+      border-radius: 18px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.42);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-box-sm {
+      max-width: 420px;
+    }
+
+    .modal-head {
+      padding: 15px 22px;
+      background: var(--page-bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--slate-900);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .modal-close:hover {
+      background: var(--pine-tint);
+      border-color: var(--pine);
+      color: var(--pine);
+    }
+
+    .modal-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    /* Itinerary Modal Styles */
+    .itin-header-grid {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 20px;
+      margin-bottom: 18px;
+      align-items: start;
+    }
+
+    .itin-timeline {
+      position: relative;
+      padding-left: 24px;
+      margin: 12px 0 18px;
+    }
+
+    .itin-timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .itin-day {
+      position: relative;
+      margin-bottom: 12px;
+      padding: 11px 14px;
+      border-radius: 11px;
+      background: var(--page-bg);
+      border: 1px solid var(--border);
+    }
+
+    .itin-day:last-child {
+      margin-bottom: 0;
+    }
+
+    .itin-dot {
+      position: absolute;
+      left: -23px;
+      top: 14px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--pine);
+      border: 3px solid var(--white);
+      box-shadow: 0 0 0 1px var(--pine);
+    }
+
+    .itin-day-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+
+    .itin-day-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--slate-900);
+      margin: 0 0 4px 0;
+    }
+
+    .itin-day-desc {
+      font-size: 12px;
+      color: var(--slate-600);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .inc-exc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .inc-exc-box {
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--page-bg);
+    }
+
+    .inc-exc-list {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--slate-900);
+    }
+
+    /* Checkout Modal Styles */
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.98fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field-group {
+      margin-bottom: 11px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--slate-900);
+      margin-bottom: 5px;
+    }
+
+    .field-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--page-bg);
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 13px;
+      color: var(--slate-900);
+      outline: none;
+    }
+
+    .field-input:focus {
+      border-color: var(--pine);
+      background: var(--white);
+    }
+
+    .stepper-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--border);
+      background: var(--white);
+      border-radius: 10px;
+      padding: 4px 8px;
+      height: 38px;
+    }
+
+    .step-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--page-bg);
+      color: var(--pine);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .step-btn:hover {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: var(--white);
+    }
+
+    .coupon-box {
+      background: var(--gold-tint);
+      border: 1px dashed var(--gold);
+      border-radius: 11px;
+      padding: 11px 12px;
+      margin: 10px 0 12px;
+    }
+
+    .coupon-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 7px 0 9px;
+    }
+
+    .coupon-pill {
+      border: 1px solid rgba(200, 162, 82, 0.55);
+      background: var(--white);
+      color: #7A5714;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+
+    .coupon-pill:hover {
+      border-color: var(--pine);
+      color: var(--pine);
+    }
+
+    .coupon-pill.active {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: var(--white);
+    }
+
+    .coupon-manual-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .coupon-manual-row input {
+      flex: 1;
+      height: 32px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      border-radius: 8px;
+      padding: 0 10px;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      outline: none;
+    }
+
+    .coupon-manual-row input:focus {
+      border-color: var(--pine);
+    }
+
+    .fare-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--slate-600);
+      margin-bottom: 7px;
+    }
+
+    .fare-row strong {
+      color: var(--slate-900);
+    }
+
+    .fare-discount {
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .fare-discount strong {
+      color: var(--success);
+    }
+
+    .fare-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 10px;
+      margin: 10px 0 12px;
+      border-top: 1px solid var(--border);
+      font-weight: 700;
+    }
+
+    .pay-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .pay-opt {
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--slate-600);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 9px 8px;
+      border-radius: 9px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.16s;
+    }
+
+    .pay-opt.active,
+    .pay-opt:hover {
+      background: var(--pine-tint);
+      border-color: var(--pine);
+      color: var(--pine);
+    }
+
+    /* Slide-over Drawers */
+    .drawer-right {
+      justify-content: flex-end;
+    }
+
+    .drawer-panel {
+      position: relative;
+      z-index: 2;
+      width: 420px;
+      max-width: 100%;
+      height: 100%;
+      background: var(--white);
+      border-left: 1px solid var(--border);
+      box-shadow: -16px 0 48px rgba(0, 0, 0, 0.24);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-tab {
+      border: none;
+      padding: 9px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--page-bg);
+      color: var(--slate-600);
+    }
+
+    .drawer-tab.active {
+      background: var(--pine);
+      color: var(--white);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px;
+    }
+
+    .drawer-card {
+      background: var(--page-bg);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 13px;
+      margin-bottom: 11px;
+    }
+
+    .status-badge {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    .status-confirmed {
+      background: var(--success-bg);
+      color: #166534;
+    }
+
+    .status-cancelled {
+      background: var(--danger-bg);
+      color: #991B1B;
+    }
+
+    /* Toast Notifications (Inside #viewport-frame) */
+    #toast-wrap {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    body.mode-fullwidth #toast-wrap {
+      position: fixed;
+      bottom: 60px;
+    }
+
+    .toast-item {
+      pointer-events: auto;
+      background: var(--pine);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ===================================================================== */
+    /* 10. FULL-WIDTH RESPONSIVE BREAKPOINTS                                 */
+    /* ===================================================================== */
+    @media (max-width: 1120px) {
+      body.mode-fullwidth .packages-list .pkg-card {
+        grid-template-columns: 270px minmax(0, 1fr) 232px;
+      }
+
+      body.mode-fullwidth .itin-header-grid,
+      body.mode-fullwidth .checkout-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      body.mode-fullwidth .container {
+        padding: 0 16px;
+      }
+
+      body.mode-fullwidth .nav-divider,
+      body.mode-fullwidth .nav-crumb {
+        display: none;
+      }
+
+      body.mode-fullwidth .packages-list .pkg-card,
+      body.mode-fullwidth .packages-grid .pkg-card {
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        grid-template-columns: 1fr;
+      }
+
+      body.mode-fullwidth .packages-grid {
+        grid-template-columns: 1fr;
+      }
+
+      body.mode-fullwidth .pkg-media {
+        height: 215px;
+      }
+
+      body.mode-fullwidth .pkg-details {
+        gap: 10px;
+        height: auto;
+      }
+
+      body.mode-fullwidth .pkg-title {
+        white-space: normal;
+        height: auto;
+        line-height: 1.3;
+      }
+
+      body.mode-fullwidth .pkg-route {
+        white-space: normal;
+        height: auto;
+      }
+
+      body.mode-fullwidth .pkg-desc {
+        height: auto;
+      }
+
+      body.mode-fullwidth .inclusions-row {
+        flex-wrap: wrap;
+        height: auto;
+      }
+
+      body.mode-fullwidth .details-bottom-row {
+        height: auto;
+        flex-wrap: wrap;
+      }
+
+      body.mode-fullwidth .pkg-pricing {
+        border-left: none;
+        border-top: 1px solid var(--border);
+        text-align: left;
+        gap: 10px;
+        height: auto;
+      }
+
+      body.mode-fullwidth .grid-price-footer {
+        height: auto;
+        flex-wrap: wrap;
+      }
+
+      body.mode-fullwidth .inc-exc-grid,
+      body.mode-fullwidth .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Floating Viewport Toggle Pill (Outside Scaled Frame) -->
+  <div id="viewport-toggle" role="group" aria-label="Viewport mode">
+    <button type="button" id="btn-mode-169" class="vp-btn active" onclick="setViewportMode('16-9')">16:9 Frame
+      (1440×810)</button>
+    <button type="button" id="btn-mode-full" class="vp-btn" onclick="setViewportMode('full')">Full Width</button>
+  </div>
+
+  <!-- 16:9 Presentation Stage -->
+  <div id="stage">
+    <div id="stage-sizer">
+      <div id="viewport-frame">
+        <div id="scroll-canvas">
+
+          <!-- =============================================================== -->
+          <!-- 1. STICKY 64PX NAVBAR                                           -->
+          <!-- =============================================================== -->
+          <header class="navbar">
+            <div class="container navbar-inner">
+              <div class="nav-left">
+                <a href="index.html" class="brand" style="text-decoration:none;display:inline-flex;align-items:center;">
+                  <img src="assets/logo.png" alt="Bharat Yatra Sathi"
+                    style="height:44px;width:auto;max-width:280px;object-fit:contain;border:none;background:transparent;"
+                    onerror="this.src='assets/taskbar_icon_48.png'">
+                </a>
+
+                <span class="nav-divider"></span>
+
+                <div class="nav-crumb">
+                  <a href="tours.html" class="crumb-link"
+                    style="text-decoration:none; color:inherit; display:inline-flex; align-items:center; cursor:pointer;">←
+                    Tour Agencies</a>
+                  <span>/</span>
+                  <span id="nav-agency-crumb" style="font-weight: 600; color: var(--slate-900);">Himalayan Crest
+                    Expeditions</span>
+                </div>
+              </div>
+
+              <div class="nav-actions">
+                <button type="button" class="nav-pill" onclick="openDrawer('wishlist')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                      d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                    </path>
+                  </svg>
+                  <span>Wishlist</span>
+                  <span id="badge-wishlist" class="count-badge">0</span>
+                </button>
+
+                <button type="button" class="nav-pill" onclick="openDrawer('bookings')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                  <span>My Bookings</span>
+                  <span id="badge-bookings" class="count-badge">0</span>
+                </button>
+
+                <button id="btn-nav-auth" type="button" class="btn btn-pine" onclick="openAuthModal()">Sign In / Sign
+                  Up</button>
+              </div>
+            </div>
+          </header>
+
+          <!-- =============================================================== -->
+          <!-- 2. MAIN WORKSPACE: AGENCY CONTEXT BAR + TOOLBAR + PACKAGES      -->
+          <!-- =============================================================== -->
+          <main class="container main-content">
+
+            <!-- Slim 1-Row Agency Context Bar (NO Hero Banner) -->
+            <section class="agency-context-card" aria-label="Agency details and trip settings">
+              <div class="agency-left">
+                <h1 class="agency-title">Himalayan Crest Expeditions</h1>
+                <span class="pill-verified">✓ Verified #BYS-A-204</span>
+                <span class="pill-region">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#16382B" stroke-width="2.2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                  Eastern Himalayas &amp; Northeast
+                </span>
+                <span class="pill-rating-gold" id="agency-rating-pill">Verified Operator</span>
+                <span class="pill-govt">✓ Govt. Approved Operator</span>
+              </div>
+
+              <div class="agency-right">
+                <div class="inline-control">
+                  <label for="trip-departure">Departure</label>
+                  <input id="trip-departure" type="date" value="2026-11-25" onchange="handleTripChange()" />
+                </div>
+
+                <div class="inline-control">
+                  <label for="trip-travelers">Travelers</label>
+                  <select id="trip-travelers" onchange="handleTripChange()">
+                    <option value="1" selected>1 Adult</option>
+                    <option value="2">2 Adults</option>
+                    <option value="3">3 Adults</option>
+                    <option value="4">4 Adults</option>
+                    <option value="5">5 Adults</option>
+                    <option value="6">6 Adults</option>
+                    <option value="7">7 Adults</option>
+                    <option value="8">8 Adults</option>
+                    <option value="9">9 Adults</option>
+                    <option value="10">10 Adults</option>
+                  </select>
+                </div>
+
+                <span id="active-pkg-pill" class="pill-active-count">6 Active Packages</span>
+              </div>
+            </section>
+
+            <!-- Filter, Sort & View Toolbar -->
+            <section class="toolbar" aria-label="Filter and sort tour packages">
+              <div id="filter-pills" class="filter-pills">
+                <button type="button" class="filter-pill active" data-filter="all"
+                  onclick="setFilter('all')">All</button>
+                <button type="button" class="filter-pill" data-filter="Family"
+                  onclick="setFilter('Family')">Family</button>
+                <button type="button" class="filter-pill" data-filter="Adventure & Trek"
+                  onclick="setFilter('Adventure & Trek')">Adventure &amp; Trek</button>
+                <button type="button" class="filter-pill" data-filter="Honeymoon"
+                  onclick="setFilter('Honeymoon')">Honeymoon</button>
+                <button type="button" class="filter-pill" data-filter="Offbeat"
+                  onclick="setFilter('Offbeat')">Offbeat</button>
+                <button type="button" class="filter-pill" data-filter="under15k" onclick="setFilter('under15k')">Under
+                  ₹15,000</button>
+              </div>
+
+              <div class="toolbar-right">
+                <select id="sort-select" class="sort-select" onchange="setSort(this.value)" aria-label="Sort packages">
+                  <option value="recommended">Sort: Recommended</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="duration-asc">Duration: Short to Long</option>
+                  <option value="rating-desc">Top Rated</option>
+                </select>
+
+                <div class="view-switcher" role="group" aria-label="Layout view">
+                  <button type="button" id="btn-view-list" class="view-btn active" onclick="setViewMode('list')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2.2">
+                      <line x1="8" y1="6" x2="21" y2="6"></line>
+                      <line x1="8" y1="12" x2="21" y2="12"></line>
+                      <line x1="8" y1="18" x2="21" y2="18"></line>
+                      <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                      <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                      <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                    </svg>
+                    List View
+                  </button>
+                  <button type="button" id="btn-view-grid" class="view-btn" onclick="setViewMode('grid')">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2.2">
+                      <rect x="3" y="3" width="7" height="7"></rect>
+                      <rect x="14" y="3" width="7" height="7"></rect>
+                      <rect x="14" y="14" width="7" height="7"></rect>
+                      <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    2-Col Grid
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Tour Package Cards Container -->
+            <section id="packages-container" aria-label="Tour packages catalog"></section>
+          </main>
+
+          <!-- =============================================================== -->
+          <!-- 3. COMPACT FOOTER                                               -->
+          <!-- =============================================================== -->
+          <footer class="compact-footer">
+            <div class="container footer-inner">
+              <span>© 2026 Bharat Yatra Sathi &middot; Himalayan Crest Expeditions (#BYS-A-204)</span>
+              <div class="footer-links">
+                <button type="button" class="footer-link"
+                  onclick="showToast('24/7 Concierge Desk: +91 1800-202-9876')">Agency Support</button>
+                <button type="button" class="footer-link"
+                  onclick="showToast('Transparent 5% Tour GST applied on all bookings')">GST Policy</button>
+                <button type="button" class="footer-link" onclick="openDrawer('bookings')">My Bookings</button>
+              </div>
+            </div>
+          </footer>
+
+        </div><!-- /#scroll-canvas -->
+
+        <!-- ================================================================= -->
+        <!-- MODAL 1: DAY-BY-DAY ITINERARY MODAL                               -->
+        <!-- ================================================================= -->
+        <div id="itinerary-modal" class="overlay-layer modal-center" role="dialog" aria-modal="true">
+          <div class="overlay-backdrop" onclick="closeItineraryModal()"></div>
+          <div class="modal-box">
+            <div class="modal-head">
+              <div>
+                <div id="itin-eyebrow"
+                  style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--pine);">
+                </div>
+                <h3 id="itin-title"
+                  style="font-family:var(--font-serif);font-size:22px;margin:2px 0 0 0;color:var(--slate-900);"></h3>
+              </div>
+              <button type="button" class="modal-close" onclick="closeItineraryModal()" aria-label="Close">×</button>
+            </div>
+            <div id="itin-body" class="modal-body"></div>
+          </div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- MODAL 2: BOOKING CHECKOUT MODAL                                   -->
+        <!-- ================================================================= -->
+        <div id="checkout-modal" class="overlay-layer modal-center" role="dialog" aria-modal="true">
+          <div class="overlay-backdrop" onclick="closeCheckoutModal()"></div>
+          <div class="modal-box">
+            <div class="modal-head">
+              <div>
+                <div id="chk-eyebrow"
+                  style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--pine);">
+                </div>
+                <h3 id="chk-title"
+                  style="font-family:var(--font-serif);font-size:22px;margin:2px 0 0 0;color:var(--slate-900);"></h3>
+              </div>
+              <button type="button" class="modal-close" onclick="closeCheckoutModal()" aria-label="Close">×</button>
+            </div>
+            <div id="chk-body" class="modal-body"></div>
+          </div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- MODAL 3: SIGN IN MODAL                                            -->
+        <!-- ================================================================= -->
+        <!-- ================================================================= -->
+        <!-- AUTHENTICATION DIALOG (SIGN IN / SIGN UP MODAL)                   -->
+        <!-- ================================================================= -->
+        <!-- ================================================================= -->
+        <!-- AUTHENTICATION DIALOG (SIGN IN / SIGN UP MODAL)                   -->
+        <!-- ================================================================= -->
+        <div id="auth-modal" class="overlay-layer modal-center" role="dialog" aria-modal="true">
+          <div class="overlay-backdrop" onclick="closeAuthModal()"></div>
+          <div class="modal-box modal-box-sm">
+            <div class="modal-head"
+              style="display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--border,#dde5e0);">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <img src="assets/logo.png" alt="Bharat Yatra Sathi"
+                  style="height:32px;width:auto;max-width:110px;object-fit:contain;"
+                  onerror="this.src='assets/taskbar_icon_48.png'">
+                <div>
+                  <div
+                    style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--pine,#0B3B2C);">
+                    Bharat Yatra Sathi</div>
+                  <h3 id="authModalTitle"
+                    style="font-family:var(--font-serif,'Playfair Display',Georgia,serif);font-size:20px;margin:1px 0 0 0;font-weight:700;color:var(--heading,#1c2d27);">
+                    Sign In / Sign Up</h3>
+                </div>
+              </div>
+              <button type="button" class="modal-close" onclick="closeAuthModal()" aria-label="Close"
+                style="background:none;border:none;font-size:24px;color:#6b7280;cursor:pointer;line-height:1;">×</button>
+            </div>
+            <div class="modal-body" style="padding:24px;">
+              <!-- STEP 1: MOBILE NUMBER -->
+              <div id="authModalStepMobile">
+                <p style="font-size:13px;color:var(--muted,#556b62);margin:0 0 16px 0;line-height:1.5;">Enter your
+                  10-digit mobile number for instant SMS OTP verification &amp; instant sign up.</p>
+                <div class="field-group" style="margin-bottom:16px;">
+                  <label class="field-label" for="authModalMobile"
+                    style="display:block;font-size:12px;font-weight:700;color:var(--ink,#1c2d27);margin-bottom:6px;">Mobile
+                    Number</label>
+                  <div
+                    style="display:flex;align-items:center;border:1px solid var(--border,#d1ded6);border-radius:8px;overflow:hidden;background:#FFFFFF;">
+                    <span
+                      style="padding:10px 14px;background:#f3f6f4;color:var(--pine,#0B3B2C);font-weight:700;font-size:13.5px;border-right:1px solid var(--border,#d1ded6);">+91</span>
+                    <input type="tel" id="authModalMobile" maxlength="10" placeholder="e.g. 9876543210"
+                      style="width:100%;border:none;outline:none;padding:10px 14px;font-size:14px;font-weight:600;color:var(--ink,#1c2d27);"
+                      autocomplete="tel" />
+                  </div>
+                </div>
+                <div
+                  style="display:flex;align-items:center;gap:8px;background:#f0f7f3;border-radius:8px;padding:10px 12px;margin-bottom:20px;font-size:11.5px;color:#18543e;line-height:1.4;">
+                  <span style="font-size:14px;">🛡️</span>
+                  <span>New accounts are auto-registered instantly. 100% passwordless.</span>
+                </div>
+                <button type="button" id="btnModalSendOtp" class="btn btn-pine btn-rect"
+                  style="width:100%;font-weight:700;font-size:14px;letter-spacing:0.02em;padding:12px 18px;display:flex;align-items:center;justify-content:center;gap:8px;"
+                  onclick="handleModalSendOtp('SMS')">
+                  <span>Get SMS OTP</span>
+                  <span>&rarr;</span>
+                </button>
+                <button type="button" id="btnModalSendWaOtp" class="btn btn-rect"
+                  style="width:100%;margin-top:10px;background:#16A34A;color:#FFFFFF;border:none;border-radius:10px;font-weight:700;font-size:14px;letter-spacing:0.02em;padding:12px 18px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;"
+                  onclick="handleModalSendOtp('WHATSAPP')">
+                  <span>Get WhatsApp OTP</span>
+                  <span>&rarr;</span>
+                </button>
+              </div>
+
+              <!-- STEP 2: OTP VERIFICATION -->
+              <div id="authModalStepOtp" style="display:none;">
+                <button type="button" onclick="handleModalBackToMobile()"
+                  style="background:none;border:none;padding:0;color:var(--pine,#0B3B2C);font-size:12px;font-weight:700;cursor:pointer;margin-bottom:12px;display:inline-flex;align-items:center;gap:4px;">
+                  &larr; Change Number
+                </button>
+                <p style="font-size:13px;color:var(--muted,#556b62);margin:0 0 16px 0;">Enter the 6-digit code sent to
+                  <strong id="authModalTargetMobile" style="color:var(--pine,#0B3B2C);font-weight:700;">+91</strong>
+                </p>
+                <div class="field-group" style="margin-bottom:16px;">
+                  <label class="field-label" for="authModalOtp"
+                    style="display:block;font-size:12px;font-weight:700;color:var(--ink,#1c2d27);margin-bottom:6px;">6-Digit
+                    SMS OTP</label>
+                  <input type="tel" id="authModalOtp" maxlength="6" placeholder="• • • • • •"
+                    autocomplete="one-time-code"
+                    style="width:100%;border:1px solid var(--border,#d1ded6);border-radius:8px;padding:10px 14px;font-size:22px;letter-spacing:8px;font-weight:700;text-align:center;color:var(--ink,#1c2d27);background:#FFFFFF;outline:none;" />
+                </div>
+                <div class="field-group" id="authModalNameGroup" style="display:none;margin-bottom:20px;">
+                  <label class="field-label" for="authModalName"
+                    style="display:block;font-size:12px;font-weight:700;color:var(--ink,#1c2d27);margin-bottom:6px;">Enter
+                    Your Name (New Customer)</label>
+                  <input type="text" id="authModalName" placeholder="e.g. Milan Mandal"
+                    style="width:100%;border:1px solid var(--border,#d1ded6);border-radius:8px;padding:10px 14px;font-size:13.5px;color:var(--ink,#1c2d27);background:#FFFFFF;outline:none;" />
+                </div>
+                <button type="button" id="btnModalVerifyOtp" class="btn btn-pine btn-rect"
+                  style="width:100%;font-weight:700;font-size:14px;letter-spacing:0.02em;padding:12px 18px;display:flex;align-items:center;justify-content:center;gap:8px;"
+                  onclick="handleModalVerifyOtp()">
+                  <span>Verify &amp; Enter</span>
+                  <span>&check;</span>
+                </button>
+                <div style="text-align:center;margin-top:16px;font-size:12px;">
+                  <span id="authModalCountdown" style="color:#718096;font-weight:500;">Resend OTP in 60s</span>
+                  <button type="button" id="btnModalResendOtp"
+                    style="display:none;background:none;border:none;color:var(--pine,#0B3B2C);font-weight:700;cursor:pointer;text-decoration:underline;"
+                    onclick="handleModalResendOtp()">Resend SMS OTP</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- SLIDE-OVER DRAWER: WISHLIST & MY BOOKINGS                         -->
+    <!-- ================================================================= -->
+    <div id="side-drawer" class="overlay-layer drawer-right" role="dialog" aria-modal="true">
+      <div class="overlay-backdrop" onclick="closeDrawer()"></div>
+      <aside class="drawer-panel">
+        <div class="modal-head">
+          <div>
+            <h3 id="drawer-title" style="font-family:var(--font-serif);font-size:20px;margin:0;color:var(--slate-900);">
+              My Bookings</h3>
+            <p id="drawer-sub" style="font-size:12px;color:var(--slate-500);margin:3px 0 0 0;">Your confirmed tour
+              reservations</p>
+          </div>
+          <button type="button" class="modal-close" onclick="closeDrawer()" aria-label="Close">×</button>
+        </div>
+        <div class="drawer-tabs">
+          <button type="button" id="dtab-bookings" class="drawer-tab active" onclick="openDrawer('bookings')">My
+            Bookings</button>
+          <button type="button" id="dtab-wishlist" class="drawer-tab" onclick="openDrawer('wishlist')">Saved
+            Wishlist</button>
+        </div>
+        <div id="drawer-body" class="drawer-body"></div>
+      </aside>
+    </div>
+
+    <!-- Toast Notifications Container (Inside #viewport-frame) -->
+    <div id="toast-wrap"></div>
+
+    <!-- ===================================================================== -->
+    <!-- PURE VANILLA JAVASCRIPT APPLICATION                                   -->
+    <!-- ===================================================================== -->
+    <script src="js/api.js"></script>
+  <script src="js/gst-client.js"></script>
+    <script>
+      (function () {
+        'use strict';
+
+        /* ------------------------------------------------------------------- */
+        /* 1. SANDBOX-SAFE STORAGE (TRY/CATCH + IN-MEMORY FALLBACK)            */
+        /* ------------------------------------------------------------------- */
+        const memStore = {};
+        const safeStorage = {
+          get: function (key, fallback) {
+            try {
+              const raw = window.localStorage.getItem(key);
+              return raw ? JSON.parse(raw) : fallback;
+            } catch (e) {
+              return key in memStore ? memStore[key] : fallback;
+            }
+          },
+          set: function (key, val) {
+            memStore[key] = val;
+            try {
+              window.localStorage.setItem(key, JSON.stringify(val));
+            } catch (e) {
+              /* In-memory fallback retained */
+            }
+          }
+        };
+
+        /* ------------------------------------------------------------------- */
+        /* 2. COUPONS & 6 CURATED PACKAGES FOR HIMALAYAN CREST EXPEDITIONS     */
+        /* ------------------------------------------------------------------- */
+        const COUPONS = [
+          { code: 'YATRA15', label: 'YATRA15 (15% up to ₹3,000)', type: 'percent', value: 15, cap: 3000, minPax: 1 },
+          { code: 'GROUP1000', label: 'GROUP1000 (₹1,000 · 4+ pax)', type: 'flat', value: 1000, cap: 1000, minPax: 4 },
+          { code: 'WELCOME500', label: 'WELCOME500 (Flat ₹500 off)', type: 'flat', value: 500, cap: 500, minPax: 1 }
+        ];
+
+        let PACKAGES = [
+          {
+            id: 'pkg-1',
+            title: 'Darjeeling Family Tour',
+            category: 'Family',
+            days: 4,
+            duration: '4D / 3N',
+            depISO: '2026-11-25',
+            depLabel: '25 Nov 2026',
+            seatsLeft: 22,
+            route: 'Bagdogra → Darjeeling → Tiger Hill → Mirik',
+            summary: 'Watch golden Kanchenjunga sunrises from Tiger Hill, ride the heritage Toy Train, and enjoy misty boating across Mirik Lake.',
+            stdPrice: 12499, stdMrp: 15499,
+            dlxPrice: 15999, dlxMrp: 19499,
+            rating: 4.9,
+            inclusions: ['3★ Heritage Hotel', 'Breakfast & Dinner', 'Private Innova', 'Toy Train Ride'],
+            includedList: [
+              '3 nights in verified 3★ Heritage Hotel near Mall Road (4★ Suite in Deluxe)',
+              'Daily buffet breakfast & homestyle Himalayan dinner',
+              'Private AC Innova for all transfers, Tiger Hill & Mirik sightseeing',
+              'UNESCO Heritage Darjeeling Toy Train joy-ride ticket'
+            ],
+            excludedList: [
+              'Flight / Train tickets to Bagdogra or NJP',
+              'Lunches, snacks & personal monastery donations',
+              'Optional horse riding or boating tickets at Mirik Lake'
+            ],
+            cancellation: 'Free cancellation up to 7 days prior to departure (100% instant refund). 50% refund between 3–6 days prior.',
+            itinerary: [
+              { day: 'Day 1', title: 'Bagdogra Arrival & Scenic Drive to Darjeeling', desc: 'Private Innova pickup from IXB, uphill drive through Kurseong tea estates, hotel check-in, and evening stroll along Mall Road.' },
+              { day: 'Day 2', title: 'Tiger Hill Sunrise, Toy Train & 7-Point Sightseeing', desc: 'Early morning sunrise over Kanchenjunga, Ghoom Monastery, Batasia Loop, UNESCO Toy Train joy ride, HMI & Padmaja Naidu Zoo.' },
+              { day: 'Day 3', title: 'Mirik Lake & Simana Viewpoint Excursion', desc: 'Scenic pine-forest drive to Sumendu Lake in Mirik for serene lakeside views, Pashupati Market stop, and return by evening.' },
+              { day: 'Day 4', title: 'First-Flush Tea & Return Drop to Bagdogra', desc: 'Mountain breakfast, authentic Darjeeling tea pickup, and comfortable downhill transfer to Bagdogra Airport.' }
+            ],
+            image: 'https://images.unsplash.com/photo-1544634076-a90160ddf44c?auto=format&fit=crop&w=1000&q=80'
+          },
+          {
+            id: 'pkg-2',
+            title: 'Sikkim & Gangtok Himalayan Escape',
+            category: 'Family',
+            days: 5,
+            duration: '5D / 4N',
+            depISO: '2026-11-28',
+            depLabel: '28 Nov 2026',
+            seatsLeft: 14,
+            route: 'NJP → Gangtok → Tsomgo Lake → Nathula',
+            summary: 'Travel along emerald Teesta valleys to Gangtok’s vibrant MG Marg, glacial Tsomgo Lake, and the snow-draped Nathula Pass.',
+            stdPrice: 16499, stdMrp: 19999,
+            dlxPrice: 20999, dlxMrp: 24999,
+            rating: 4.8,
+            inclusions: ['Boutique Stay', 'All Permits', 'Private Cab', 'Breakfast & Dinner'],
+            includedList: [
+              '4 nights in verified boutique ridge stay near MG Marg (4★ Luxury in Deluxe)',
+              'Protected area permits for Tsomgo Lake, Baba Mandir & Nathula Pass',
+              'Private mountain cab with experienced local driver & fuel/tolls',
+              'Daily buffet breakfast & hot regional dinners'
+            ],
+            excludedList: [
+              'Rail / Airfare to NJP or Bagdogra',
+              'Gangtok Ropeway or Yak ride tickets at Tsomgo Lake',
+              'Extra snow-chain vehicle fee if heavy snowfall occurs'
+            ],
+            cancellation: 'Free cancellation up to 7 days prior. Issued government permits are non-refundable once processed.',
+            itinerary: [
+              { day: 'Day 1', title: 'NJP Pickup & Teesta Valley Drive to Gangtok', desc: 'Warm welcome at NJP, scenic highway drive alongside Teesta River, check-in at Gangtok, and leisure evening at MG Marg.' },
+              { day: 'Day 2', title: 'Tsomgo Glacial Lake, Baba Mandir & Nathula Pass', desc: 'Ascend to 12,313 ft for glacial Tsomgo Lake, pay respects at Baba Harbhajan Mandir, and visit the historic Nathula border.' },
+              { day: 'Day 3', title: 'Gangtok Monasteries & Tashi Viewpoint Tour', desc: 'Explore Rumtek Monastery, Do Drul Chorten, Namgyal Institute of Tibetology, Banjhakri Falls & Flower Exhibition Centre.' },
+              { day: 'Day 4', title: 'Namchi Char Dham & Ravangla Buddha Park', desc: 'Full-day South Sikkim cultural trail featuring the 130-ft Buddha statue and tranquil mountain tea gardens.' },
+              { day: 'Day 5', title: 'Morning Leisure & Return Drop to NJP', desc: 'Enjoy breakfast with mountain views followed by smooth drop back to NJP Railway Station.' }
+            ],
+            image: 'https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&w=1000&q=80'
+          },
+          {
+            id: 'pkg-3',
+            title: 'Kalimpong & Lava Offbeat Pine Retreat',
+            category: 'Offbeat',
+            days: 3,
+            duration: '3D / 2N',
+            depISO: '2026-12-02',
+            depLabel: '02 Dec 2026',
+            seatsLeft: 18,
+            route: 'Siliguri → Kalimpong → Lava → Rishop',
+            summary: 'Unwind amidst misty pine forests, peaceful hilltop monasteries, and panoramic Kanchenjunga viewpoints in Lava and Rishop.',
+            stdPrice: 9999, stdMrp: 12499,
+            dlxPrice: 12999, dlxMrp: 15999,
+            rating: 4.8,
+            inclusions: ['Pine Homestay', 'Local Meals', 'Forest Walks', 'Pickup & Drop'],
+            includedList: [
+              '2 nights in handpicked wooden pine homestays & forest cottages',
+              'Fresh organic breakfast & authentic Himalayan dinners',
+              'Guided pine forest walks across Lava Monastery & Rishop ridge',
+              'Round-trip Siliguri pickup, inter-hill transfers & drop'
+            ],
+            excludedList: [
+              'Optional Deolo Hill paragliding session',
+              'Lunches & personal café orders',
+              'Camera fees at Neora Valley Interpretation Centre'
+            ],
+            cancellation: 'Free cancellation up to 5 days prior to departure with 100% instant refund.',
+            itinerary: [
+              { day: 'Day 1', title: 'Siliguri to Kalimpong & Deolo Hill Sunset', desc: 'Cross Coronation Bridge into Kalimpong, visit Durpin Monastery and Cactus Nursery, and catch sunset from Deolo Hill.' },
+              { day: 'Day 2', title: 'Lava Monastery & Misty Rishop Pine Walk', desc: 'Drive through dense cypress forests to Lava, explore Kagyu Thekchen Ling Monastery, and enjoy a sunset ridge walk at Rishop.' },
+              { day: 'Day 3', title: 'Sunrise Mountain Views & Drop to Siliguri', desc: 'Early morning snow-peak views, hearty breakfast, and scenic return drive to Siliguri.' }
+            ],
+            image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1000&q=80'
+          },
+          {
+            id: 'pkg-4',
+            title: 'Sandakphu & Phalut Sunrise Ridge Trek',
+            category: 'Adventure & Trek',
+            days: 6,
+            duration: '6D / 5N',
+            depISO: '2026-12-05',
+            depLabel: '05 Dec 2026',
+            seatsLeft: 9,
+            route: 'Manebhanjan → Tumling → Sandakphu → Phalut',
+            summary: 'Trek the iconic Singalila Ridge for breathtaking 180-degree views of Everest, Kanchenjunga, Lhotse, and Makalu with expert leaders.',
+            stdPrice: 14999, stdMrp: 17999,
+            dlxPrice: 18499, dlxMrp: 21999,
+            rating: 4.9,
+            inclusions: ['Certified Trek Guide', 'Tea-House Stays', 'All Meals', 'Forest Permits'],
+            includedList: [
+              'NIM-certified Trek Leader, local Sherpa guide & oxygen first-aid kit',
+              '5 nights cozy ridge tea-house stays (Private Land Rover support in Deluxe)',
+              'All nutritious vegetarian meals, trail soups & hot teas',
+              'Singalila National Park trekking & entry permits'
+            ],
+            excludedList: [
+              'Personal trekking boots, poles & backpack offloading charges',
+              'Travel / high-altitude evacuation insurance',
+              'Bottled water or personal trail snacks'
+            ],
+            cancellation: 'Free cancellation up to 10 days prior; 100% credit note available up to 4 days before trek start.',
+            itinerary: [
+              { day: 'Day 1', title: 'Manebhanjan to Tumling (9,600 ft)', desc: 'Forest check-in at Manebhanjan and scenic uphill trail through Chitrey to Tumling for first views of Sleeping Buddha.' },
+              { day: 'Day 2', title: 'Tumling to Kalipokhri via Singalila Forest', desc: 'Trek along the Indo-Nepal border through rhododendron forests, Gairibas, and sacred black-water Kalipokhri lake.' },
+              { day: 'Day 3', title: 'Summit Push to Sandakphu (11,930 ft)', desc: 'Exhilarating final climb to West Bengal’s highest peak with 180° panoramas of Everest, Kanchenjunga, Lhotse & Makalu.' },
+              { day: 'Day 4', title: 'High-Altitude Ridge Walk to Phalut (11,811 ft)', desc: 'Spectacular 21 km ridge walk with uninterrupted snow-peak views along the entire trail.' },
+              { day: 'Day 5', title: 'Descent via Gorkhey to Srikhola Stream', desc: 'Descend into serene pine and bamboo valleys, celebrating with a warm bonfire beside Srikhola river.' },
+              { day: 'Day 6', title: 'Srikhola to NJP / Siliguri Transfer', desc: 'Morning drive back through Rimbik and Mirik to NJP Station.' }
+            ],
+            image: 'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1000&q=80'
+          },
+          {
+            id: 'pkg-5',
+            title: 'Dooars Wildlife & Tea Garden Safari',
+            category: 'Offbeat',
+            days: 3,
+            duration: '3D / 2N',
+            depISO: '2026-12-08',
+            depLabel: '08 Dec 2026',
+            seatsLeft: 16,
+            route: 'NJP → Lataguri → Gorumara → Jaldapara',
+            summary: 'Spot rare Indian one-horned rhinos on open-gypsy safaris in Gorumara & Jaldapara while relaxing beside lush Dooars tea estates.',
+            stdPrice: 10999, stdMrp: 13499,
+            dlxPrice: 13999, dlxMrp: 16999,
+            rating: 4.7,
+            inclusions: ['Jungle Resort', 'Jeep Safari', 'Breakfast & Dinner', 'AC Transfers'],
+            includedList: [
+              '2 nights in verified forest-edge jungle resorts at Lataguri & Jaldapara',
+              '2 open-gypsy Jeep Safaris with forest guide & entry permits',
+              'Daily breakfast & dinner with tribal folk dance evening',
+              'Private AC cab pickup from NJP, sightseeing & drop'
+            ],
+            excludedList: [
+              'Train / Flight tickets to NJP',
+              'Watchtower camera charges inside wildlife sanctuaries',
+              'Lunches & personal resort room service'
+            ],
+            cancellation: 'Free cancellation up to 7 days prior (forest safari permits are non-refundable once booked).',
+            itinerary: [
+              { day: 'Day 1', title: 'NJP to Lataguri & Murti Riverbank', desc: 'Scenic drive past emerald Dooars tea estates, check in at jungle resort, and relax beside tranquil Murti river.' },
+              { day: 'Day 2', title: 'Gorumara & Jaldapara Gypsy Safari', desc: 'Dawn open-gypsy safari to spot one-horned rhinos, elephants & peacocks, followed by afternoon Samsing orange orchard visit.' },
+              { day: 'Day 3', title: 'Tea Garden Walk & Return Drop to NJP', desc: 'Morning walk through lush tea gardens, breakfast, and smooth AC transfer back to NJP.' }
+            ],
+            image: 'https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=1000&q=80'
+          },
+          {
+            id: 'pkg-6',
+            title: 'Darjeeling & Pelling Royal Honeymoon',
+            category: 'Honeymoon',
+            days: 5,
+            duration: '5D / 4N',
+            depISO: '2026-12-10',
+            depLabel: '10 Dec 2026',
+            seatsLeft: 6,
+            route: 'Bagdogra → Darjeeling → Pelling Skywalk',
+            summary: 'Romantic hilltop retreat featuring valley-view suites, Pelling Glass Skywalk, private chauffeur sedan, and a candlelight dinner.',
+            stdPrice: 18999, stdMrp: 22999,
+            dlxPrice: 24499, dlxMrp: 28999,
+            rating: 4.9,
+            inclusions: ['Valley View Suite', 'Candlelight Dinner', 'Private Sedan', 'Flower Decor'],
+            includedList: [
+              '4 nights in romantic Valley View Suites across Darjeeling & Pelling',
+              'Private 4-course candlelight dinner, honeymoon cake & floral bed decor',
+              'Dedicated chauffeur-driven private AC sedan throughout the tour',
+              'Pelling Glass Skywalk, Khecheopalri Lake & Tiger Hill sunrise'
+            ],
+            excludedList: [
+              'Flight tickets to Bagdogra Airport (IXB)',
+              'Optional couple Ayurveda spa sessions (20% partner discount available)',
+              'Lunches & personal shopping'
+            ],
+            cancellation: 'Free cancellation up to 7 days prior to departure with 100% instant refund.',
+            itinerary: [
+              { day: 'Day 1', title: 'Bagdogra VIP Pickup & Darjeeling Check-in', desc: 'Chauffeur welcome at IXB, floral suite check-in, and cozy fireplace evening overlooking misty hills.' },
+              { day: 'Day 2', title: 'Tiger Hill Sunrise & Colonial Tea High-Tea', desc: 'Private sunrise excursion, Batasia Loop, Peace Pagoda, and romantic afternoon high-tea overlooking tea slopes.' },
+              { day: 'Day 3', title: 'Scenic Drive to Pelling via Rangit Valley', desc: 'Cross misty Himalayan rivers into West Sikkim and check into your Kanchenjunga-facing Pelling suite.' },
+              { day: 'Day 4', title: 'Pelling Glass Skywalk & Candlelight Dinner', desc: 'Walk India’s first glass skywalk, visit sacred Khecheopalri Lake, and enjoy a private candlelight dinner.' },
+              { day: 'Day 5', title: 'Farewell Breakfast & Drop to Bagdogra', desc: 'Relaxed mountain breakfast and private downhill transfer to Bagdogra Airport.' }
+            ],
+            image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=80'
+          }
+        ];
+
+        /* ------------------------------------------------------------------- */
+        /* 3. APPLICATION STATE                                                */
+        /* ------------------------------------------------------------------- */
+        const state = {
+          viewportMode: '16-9',
+          departureDate: '2026-11-25',
+          travelers: 2,
+          filter: 'all',
+          sort: 'recommended',
+          viewMode: 'list', // 'list' | 'grid'
+          tiers: {
+            'pkg-1': 'standard',
+            'pkg-2': 'standard',
+            'pkg-3': 'standard',
+            'pkg-4': 'standard',
+            'pkg-5': 'standard',
+            'pkg-6': 'standard'
+          },
+          wishlist: safeStorage.get('bys_hce_wishlist_v2', []),
+          bookings: safeStorage.get('bys_hce_bookings_v2', []),
+          activeCheckout: null,
+          activeDrawer: null
+        };
+
+        function persist() {
+          safeStorage.set('bys_hce_wishlist_v2', state.wishlist);
+          safeStorage.set('bys_hce_bookings_v2', state.bookings);
+        }
+
+        /* ------------------------------------------------------------------- */
+        /* 4. 16:9 VIEWPORT SCALING & FULL-WIDTH TOGGLE                        */
+        /* ------------------------------------------------------------------- */
+        function updateStageScale() { }
+        window.setViewportMode = function () { };
+
+        window.scrollCanvasTop = function () {
+          if (state.viewportMode === '16-9') {
+            document.getElementById('scroll-canvas').scrollTo({ top: 0, behavior: 'smooth' });
+          } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        };
+
+        /* ------------------------------------------------------------------- */
+        /* 5. HELPERS & TOASTS                                                 */
+        /* ------------------------------------------------------------------- */
+        function formatINR(num) {
+          return '₹' + Math.round(num).toLocaleString('en-IN');
+        }
+
+        function formatDateLabel(iso) {
+          if (!iso) return '';
+          const d = new Date(iso + 'T00:00:00');
+          return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+        }
+
+        function getPrice(pkg, tier) {
+          return tier === 'deluxe' ? pkg.dlxPrice : pkg.stdPrice;
+        }
+
+        function getMrp(pkg, tier) {
+          return tier === 'deluxe' ? pkg.dlxMrp : pkg.stdMrp;
+        }
+
+        function getDiscPct(mrp, price) {
+          return Math.max(5, Math.round(((mrp - price) / mrp) * 100));
+        }
+
+        function mountainFallbackSVG() {
+          return '<svg class="media-fallback-svg" viewBox="0 0 320 200" preserveAspectRatio="none" fill="none"><path d="M0 165L72 82L134 138L212 52L320 165V200H0V165Z" fill="#FFFFFF"/><circle cx="255" cy="46" r="18" fill="#C8A252"/></svg>';
+        }
+
+        window.showToast = function (msg) {
+          const wrap = document.getElementById('toast-wrap');
+          if (!wrap) return;
+          const el = document.createElement('div');
+          el.className = 'toast-item';
+          el.innerHTML = '<span style="color:#C8A252;">✦</span><span>' + msg + '</span>';
+          wrap.appendChild(el);
+          setTimeout(function () {
+            el.style.opacity = '0';
+            el.style.transition = 'opacity 0.25s';
+            setTimeout(function () { el.remove(); }, 250);
+          }, 2500);
+        };
+
+        function updateBadges() {
+          document.getElementById('badge-wishlist').textContent = state.wishlist.length;
+          const activeCount = state.bookings.filter(function (b) { return String(b.status || '').toUpperCase() !== 'LOCKED_PAYMENT'; }).length;
+          document.getElementById('badge-bookings').textContent = activeCount;
+        }
+
+        /* ------------------------------------------------------------------- */
+        /* 6. FILTER, SORT & VIEW HANDLERS                                     */
+        /* ------------------------------------------------------------------- */
+        window.handleTripChange = function () {
+          state.departureDate = document.getElementById('trip-departure').value || '2026-11-25';
+          state.travelers = parseInt(document.getElementById('trip-travelers').value, 10) || 2;
+          renderPackages();
+          if (state.activeCheckout) renderCheckoutModal();
+        };
+
+        window.setFilter = function (f) {
+          state.filter = f;
+          document.querySelectorAll('#filter-pills .filter-pill').forEach(function (btn) {
+            btn.classList.toggle('active', btn.getAttribute('data-filter') === f);
+          });
+          renderPackages();
+        };
+
+        window.setSort = function (val) {
+          state.sort = val;
+          renderPackages();
+        };
+
+        window.setViewMode = function (mode) {
+          state.viewMode = mode;
+          document.getElementById('btn-view-list').classList.toggle('active', mode === 'list');
+          document.getElementById('btn-view-grid').classList.toggle('active', mode === 'grid');
+          renderPackages();
+        };
+
+        window.setPackageTier = function (pkgId, tier) {
+          state.tiers[pkgId] = tier;
+          renderPackages();
+        };
+
+        window.toggleWishlist = function (pkgId, e) {
+          if (e) e.stopPropagation();
+          const idx = state.wishlist.indexOf(pkgId);
+          const pkg = PACKAGES.find(function (p) { return p.id === pkgId; });
+          if (idx === -1) {
+            state.wishlist.push(pkgId);
+            showToast('Saved "' + pkg.title + '" to Wishlist');
+          } else {
+            state.wishlist.splice(idx, 1);
+            showToast('Removed from Wishlist');
+          }
+          persist();
+          updateBadges();
+          renderPackages();
+          if (state.activeDrawer === 'wishlist') renderDrawer();
+        };
+
+        /* ------------------------------------------------------------------- */
+        /* 7. RENDER STRICT UNIFORM-HEIGHT PACKAGE CARDS                       */
+        /* ------------------------------------------------------------------- */
+        function getFilteredPackages() {
+          let list = PACKAGES.filter(function (p) {
+            if (state.filter === 'all') return true;
+            if (state.filter === 'under15k') {
+              return getPrice(p, state.tiers[p.id] || 'standard') < 15000;
+            }
+            return p.category === state.filter;
+          });
+
+          if (state.sort === 'price-asc') {
+            list.sort(function (a, b) { return getPrice(a, state.tiers[a.id]) - getPrice(b, state.tiers[b.id]); });
+          } else if (state.sort === 'price-desc') {
+            list.sort(function (a, b) { return getPrice(b, state.tiers[b.id]) - getPrice(a, state.tiers[a.id]); });
+          } else if (state.sort === 'duration-asc') {
+            list.sort(function (a, b) { return a.days - b.days; });
+          } else if (state.sort === 'rating-desc') {
+            list.sort(function (a, b) { return b.rating - a.rating; });
+          }
+
+          return list;
+        }
+
+        function renderPackages() {
+          const list = getFilteredPackages();
+          document.getElementById('active-pkg-pill').textContent = list.length + ' Active ' + (list.length === 1 ? 'Package' : 'Packages');
+          const container = document.getElementById('packages-container');
+
+          if (list.length === 0) {
+            container.innerHTML = (
+              '<div class="empty-state">' +
+              '<h3 style="font-family:var(--font-serif);font-size:22px;margin:0 0 8px 0;">No packages match this filter</h3>' +
+              '<p style="font-size:13px;color:var(--slate-600);margin:0 0 18px 0;">Clear your filter to explore all 6 curated packages by Himalayan Crest Expeditions.</p>' +
+              '<button type="button" class="btn btn-pine" onclick="setFilter(\'all\')">Show All Packages</button>' +
+              '</div>'
+            );
+            return;
+          }
+
+          if (state.viewMode === 'list') {
+            container.innerHTML = '<div class="packages-list">' + list.map(renderListCard).join('') + '</div>';
+          } else {
+            container.innerHTML = '<div class="packages-grid">' + list.map(renderGridCard).join('') + '</div>';
+          }
+        }
+
+        function renderListCard(p) {
+          const tier = state.tiers[p.id] || 'standard';
+          const price = getPrice(p, tier);
+          const mrp = getMrp(p, tier);
+          const disc = getDiscPct(mrp, price);
+          const subtotal = price * state.travelers;
+          const adultsLabel = state.travelers === 1 ? '1 Adult' : state.travelers + ' Adults';
+          const saved = state.wishlist.indexOf(p.id) !== -1;
+          const heartFill = saved ? '#E11D48' : 'none';
+          const heartStroke = saved ? '#E11D48' : '#1E293B';
+          const isUrgent = p.seatsLeft <= 10;
+
+          return (
+            '<article class="pkg-card">' +
+            '<div class="pkg-media" onclick="openItineraryModal(\'' + p.id + '\')">' +
+            mountainFallbackSVG() +
+            '<img src="' + p.image + '" alt="' + p.title + '" loading="lazy" onerror="this.style.opacity=\'0\'" />' +
+            '<div class="media-scrim"></div>' +
+            '<span class="badge-duration">' + p.duration + '</span>' +
+            '<span class="badge-category">' + p.category + '</span>' +
+            '<button type="button" class="heart-btn" onclick="toggleWishlist(\'' + p.id + '\', event)" aria-label="Save package">' +
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="' + heartFill + '" stroke="' + heartStroke + '" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>' +
+            '</button>' +
+            '</div>' +
+
+            '<div class="pkg-details">' +
+            '<div class="meta-row">' +
+            '<span class="meta-rating">' + p.rating.toFixed(1) + ' <span class="star-gold">★</span></span>' +
+            '<span class="meta-dep">Departs ' + p.depLabel + '</span>' +
+            '<span class="meta-seats' + (isUrgent ? ' urgent' : '') + '">' + p.seatsLeft + ' seats left</span>' +
+            '</div>' +
+
+            '<h2 class="pkg-title" title="' + p.title + '" onclick="openItineraryModal(\'' + p.id + '\')">' + p.title + '</h2>' +
+
+            '<p class="pkg-route" title="' + p.route + '">' +
+            '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" style="flex-shrink:0;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>' +
+            '<span>' + p.route + '</span>' +
+            '</p>' +
+
+            '<p class="pkg-desc">' + p.summary + '</p>' +
+
+            '<div class="inclusions-row">' +
+            p.inclusions.map(function (inc) { return '<span class="inc-pill">✓ ' + inc + '</span>'; }).join('') +
+            '</div>' +
+
+            '<div class="details-bottom-row">' +
+            '<div class="tier-switch" role="group" aria-label="Package tier">' +
+            '<button type="button" class="tier-btn' + (tier === 'standard' ? ' active' : '') + '" onclick="setPackageTier(\'' + p.id + '\', \'standard\')">Standard</button>' +
+            '<button type="button" class="tier-btn' + (tier === 'deluxe' ? ' active' : '') + '" onclick="setPackageTier(\'' + p.id + '\', \'deluxe\')">Deluxe</button>' +
+            '</div>' +
+            '<button type="button" class="itinerary-btn" onclick="openItineraryModal(\'' + p.id + '\')">View Itinerary →</button>' +
+            '</div>' +
+            '</div>' +
+
+            '<div class="pkg-pricing">' +
+            '<div class="pricing-top">' +
+            '<span class="disc-badge">' + disc + '% OFF</span>' +
+            '<span class="cancel-tag">✓ Free Cancellation</span>' +
+            '</div>' +
+
+            '<div>' +
+            '<span class="price-mrp">' + formatINR(mrp) + '</span>' +
+            '<span class="price-now">' + formatINR(price) + '</span>' +
+            '<span class="price-per-label">per person</span>' +
+            '<span class="price-subtotal">' + formatINR(subtotal) + ' for ' + adultsLabel + ' + 5% GST</span>' +
+            '</div>' +
+
+            '<button type="button" class="btn btn-pine book-cta" onclick="openCheckoutModal(\'' + p.id + '\')">Book Package</button>' +
+            '</div>' +
+            '</article>'
+          );
+        }
+
+        function renderGridCard(p) {
+          const tier = state.tiers[p.id] || 'standard';
+          const price = getPrice(p, tier);
+          const mrp = getMrp(p, tier);
+          const disc = getDiscPct(mrp, price);
+          const subtotal = price * state.travelers;
+          const adultsLabel = state.travelers === 1 ? '1 Adult' : state.travelers + ' Adults';
+          const saved = state.wishlist.indexOf(p.id) !== -1;
+          const heartFill = saved ? '#E11D48' : 'none';
+          const heartStroke = saved ? '#E11D48' : '#1E293B';
+          const isUrgent = p.seatsLeft <= 10;
+
+          return (
+            '<article class="pkg-card">' +
+            '<div class="pkg-media" onclick="openItineraryModal(\'' + p.id + '\')">' +
+            mountainFallbackSVG() +
+            '<img src="' + p.image + '" alt="' + p.title + '" loading="lazy" onerror="this.style.opacity=\'0\'" />' +
+            '<div class="media-scrim"></div>' +
+            '<span class="badge-duration">' + p.duration + '</span>' +
+            '<span class="badge-category">' + p.category + '</span>' +
+            '<button type="button" class="heart-btn" onclick="toggleWishlist(\'' + p.id + '\', event)" aria-label="Save package">' +
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="' + heartFill + '" stroke="' + heartStroke + '" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>' +
+            '</button>' +
+            '</div>' +
+
+            '<div class="pkg-details">' +
+            '<div class="meta-row">' +
+            '<span class="meta-rating">' + p.rating.toFixed(1) + ' <span class="star-gold">★</span></span>' +
+            '<span class="meta-dep">Departs ' + p.depLabel + '</span>' +
+            '<span class="meta-seats' + (isUrgent ? ' urgent' : '') + '">' + p.seatsLeft + ' seats left</span>' +
+            '</div>' +
+
+            '<h2 class="pkg-title" title="' + p.title + '" onclick="openItineraryModal(\'' + p.id + '\')">' + p.title + '</h2>' +
+
+            '<p class="pkg-route" title="' + p.route + '">' +
+            '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" style="flex-shrink:0;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>' +
+            '<span>' + p.route + '</span>' +
+            '</p>' +
+
+            '<p class="pkg-desc">' + p.summary + '</p>' +
+
+            '<div class="inclusions-row">' +
+            p.inclusions.map(function (inc) { return '<span class="inc-pill">✓ ' + inc + '</span>'; }).join('') +
+            '</div>' +
+
+            '<div class="tier-switch" role="group" aria-label="Package tier">' +
+            '<button type="button" class="tier-btn' + (tier === 'standard' ? ' active' : '') + '" onclick="setPackageTier(\'' + p.id + '\', \'standard\')">Standard (' + formatINR(p.stdPrice) + ')</button>' +
+            '<button type="button" class="tier-btn' + (tier === 'deluxe' ? ' active' : '') + '" onclick="setPackageTier(\'' + p.id + '\', \'deluxe\')">Deluxe (' + formatINR(p.dlxPrice) + ')</button>' +
+            '</div>' +
+
+            '<div class="grid-price-footer">' +
+            '<div class="grid-price-left">' +
+            '<div style="display:flex;align-items:center;gap:6px;">' +
+            '<span class="price-mrp" style="font-size:11.5px;">' + formatINR(mrp) + '</span>' +
+            '<span class="disc-badge" style="font-size:9.5px;padding:2px 6px;">' + disc + '% OFF</span>' +
+            '</div>' +
+            '<div style="display:flex;align-items:baseline;gap:5px;">' +
+            '<span class="price-now" style="font-size:21px;margin-top:1px;">' + formatINR(price) + '</span>' +
+            '<span style="font-size:10.5px;color:var(--slate-500);">/person</span>' +
+            '</div>' +
+            '<div style="font-size:10.5px;font-weight:700;color:var(--slate-600);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + formatINR(subtotal) + ' for ' + adultsLabel + ' + 5% GST</div>' +
+            '</div>' +
+
+            '<div class="grid-price-actions">' +
+            '<button type="button" class="itinerary-btn" style="padding:4px 6px;font-size:11.5px;" onclick="openItineraryModal(\'' + p.id + '\')">Itinerary →</button>' +
+            '<button type="button" class="btn btn-pine book-cta" onclick="openCheckoutModal(\'' + p.id + '\')">Book Package</button>' +
+            '</div>' +
+            '</div>' +
+            '</div>' +
+            '</article>'
+          );
+        }
+
+        /* ------------------------------------------------------------------- */
+        /* 8. DAY-BY-DAY ITINERARY MODAL                                       */
+        /* ------------------------------------------------------------------- */
+        window.openItineraryModal = function (pkgId) {
+          const p = PACKAGES.find(function (x) { return x.id === pkgId; });
+          if (!p) return;
+          const tier = state.tiers[p.id] || 'standard';
+          const price = getPrice(p, tier);
+
+          document.getElementById('itin-eyebrow').textContent = p.category + ' · ' + p.duration + ' · Departs ' + p.depLabel;
+          document.getElementById('itin-title').textContent = p.title;
+
+          document.getElementById('itin-body').innerHTML = (
+            '<div class="itin-header-grid">' +
+            '<div style="height:185px;border-radius:12px;overflow:hidden;background:#16382B;position:relative;">' +
+            mountainFallbackSVG() +
+            '<img src="' + p.image + '" alt="' + p.title + '" style="position:relative;z-index:1;width:100%;height:100%;object-fit:cover;" onerror="this.style.opacity=\'0\'" />' +
+            '<span class="badge-duration">' + p.duration + '</span>' +
+            '</div>' +
+
+            '<div>' +
+            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">' +
+            '<span class="meta-rating">' + p.rating.toFixed(1) + ' <span class="star-gold">★</span></span>' +
+            '<span class="meta-seats' + (p.seatsLeft <= 10 ? ' urgent' : '') + '">' + p.seatsLeft + ' seats left</span>' +
+            '<span class="pill-verified">Tier: ' + (tier === 'deluxe' ? 'Deluxe' : 'Standard') + '</span>' +
+            '</div>' +
+            '<p style="font-size:12.5px;font-weight:700;color:var(--pine);margin:0 0 6px 0;">Route: ' + p.route + '</p>' +
+            '<p style="font-size:13px;color:var(--slate-600);line-height:1.55;margin:0 0 12px 0;">' + p.summary + '</p>' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-radius:11px;background:var(--pine-tint);border:1px solid rgba(22,56,43,0.18);">' +
+            '<div>' +
+            '<div style="font-size:11px;font-weight:700;color:var(--pine);">' + (tier === 'deluxe' ? 'Deluxe Package' : 'Standard Package') + '</div>' +
+            '<div style="font-size:20px;font-weight:700;color:var(--pine);">' + formatINR(price) + '<span style="font-size:11px;font-weight:500;color:var(--slate-600);"> / person + 5% GST</span></div>' +
+            '</div>' +
+            '<button type="button" class="btn btn-pine btn-rect" onclick="closeItineraryModal(); openCheckoutModal(\'' + p.id + '\');">Book This Package</button>' +
+            '</div>' +
+            '</div>' +
+            '</div>' +
+
+            '<h4 style="font-family:var(--font-serif);font-size:18px;margin:0 0 6px 0;">Day-by-Day Itinerary</h4>' +
+            '<div class="itin-timeline">' +
+            p.itinerary.map(function (step) {
+              return (
+                '<div class="itin-day">' +
+                '<span class="itin-dot"></span>' +
+                '<div class="itin-day-tag">' + step.day + '</div>' +
+                '<h5 class="itin-day-title">' + step.title + '</h5>' +
+                '<p class="itin-day-desc">' + step.desc + '</p>' +
+                '</div>'
+              );
+            }).join('') +
+            '</div>' +
+
+            '<div class="inc-exc-grid">' +
+            '<div class="inc-exc-box">' +
+            '<div style="font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--success);">✓ What’s Included</div>' +
+            '<ul class="inc-exc-list">' +
+            p.includedList.map(function (item) { return '<li>✓ ' + item + '</li>'; }).join('') +
+            '</ul>' +
+            '</div>' +
+            '<div class="inc-exc-box">' +
+            '<div style="font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--danger);">✕ What’s Excluded</div>' +
+            '<ul class="inc-exc-list">' +
+            p.excludedList.map(function (item) { return '<li>• ' + item + '</li>'; }).join('') +
+            '</ul>' +
+            '</div>' +
+            '</div>' +
+
+            '<div style="padding:12px 15px;border-radius:11px;background:var(--gold-tint);border:1px solid rgba(200,162,82,0.45);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">' +
+            '<div style="font-size:12px;color:var(--slate-900);max-width:650px;"><strong>Cancellation Policy:</strong> ' + p.cancellation + '</div>' +
+            '<button type="button" class="btn btn-pine btn-rect" onclick="closeItineraryModal(); openCheckoutModal(\'' + p.id + '\');">Book This Package</button>' +
+            '</div>'
+          );
+
+          document.getElementById('itinerary-modal').classList.add('open');
+        };
+
+        window.closeItineraryModal = function () {
+          document.getElementById('itinerary-modal').classList.remove('open');
+        };
+
+        /* ------------------------------------------------------------------- */
+        /* 9. BOOKING CHECKOUT MODAL (5% TOUR GST, COUPONS, TOKEN PAYMENT)     */
+        /* ------------------------------------------------------------------- */
+        window.openCheckoutModal = function (pkgId) {
+          const p = PACKAGES.find(function (x) { return x.id === pkgId; });
+          if (!p) return;
+
+          state.activeCheckout = {
+            pkgId: p.id,
+            tier: state.tiers[p.id] || 'standard',
+            departure: state.departureDate || p.depISO,
+            travelers: state.travelers,
+            coupon: '',
+            manualPromo: '',
+            payment: 'Razorpay UPI',
+            guestName: '',
+            guestPhone: '',
+            guestEmail: '',
+            notes: '',
+            step: 'form',
+            booking: null
+          };
+
+          document.getElementById('checkout-modal').classList.add('open');
+          renderCheckoutModal();
+        };
+
+        window.closeCheckoutModal = function () {
+          state.activeCheckout = null;
+          document.getElementById('checkout-modal').classList.remove('open');
+        };
+
+        function syncCheckoutInputs() {
+          const c = state.activeCheckout;
+          if (!c) return;
+          const d = document.getElementById('chk-dep');
+          const n = document.getElementById('chk-name');
+          const p = document.getElementById('chk-phone');
+          const e = document.getElementById('chk-email');
+          const r = document.getElementById('chk-notes');
+          const m = document.getElementById('chk-manual-promo');
+          if (d) c.departure = d.value;
+          if (n) c.guestName = n.value;
+          if (p) c.guestPhone = p.value;
+          if (e) c.guestEmail = e.value;
+          if (r) c.notes = r.value;
+          if (m) c.manualPromo = m.value;
+        }
+
+        window.setCheckoutTier = function (tier) {
+          if (!state.activeCheckout) return;
+          syncCheckoutInputs();
+          state.activeCheckout.tier = tier;
+          state.tiers[state.activeCheckout.pkgId] = tier;
+          renderPackages();
+          renderCheckoutModal();
+        };
+
+        window.stepCheckoutTravelers = function (delta) {
+          if (!state.activeCheckout) return;
+          syncCheckoutInputs();
+          state.activeCheckout.travelers = Math.max(1, Math.min(10, state.activeCheckout.travelers + delta));
+          if (state.activeCheckout.coupon === 'GROUP1000' && state.activeCheckout.travelers < 4) {
+            state.activeCheckout.coupon = '';
+            showToast('GROUP1000 requires 4 or more travelers.');
+          }
+          renderCheckoutModal();
+        };
+
+        window.toggleCheckoutCoupon = function (code) {
+          if (!state.activeCheckout) return;
+          syncCheckoutInputs();
+          const def = COUPONS.find(function (x) { return x.code === code; });
+          if (!def) return;
+
+          if (state.activeCheckout.coupon === code) {
+            state.activeCheckout.coupon = '';
+            showToast('Coupon ' + code + ' removed');
+          } else {
+            if (state.activeCheckout.travelers < def.minPax) {
+              showToast(code + ' is valid for ' + def.minPax + '+ travelers.');
+              return;
+            }
+            state.activeCheckout.coupon = code;
+            showToast('Coupon ' + code + ' applied!');
+          }
+          renderCheckoutModal();
+        };
+
+        window.applyManualPromo = function () {
+          if (!state.activeCheckout) return;
+          syncCheckoutInputs();
+          const code = (state.activeCheckout.manualPromo || '').trim().toUpperCase();
+          const def = COUPONS.find(function (x) { return x.code === code; });
+          if (!def) {
+            showToast('Invalid code. Try YATRA15, GROUP1000, or WELCOME500.');
+            return;
+          }
+          if (state.activeCheckout.travelers < def.minPax) {
+            showToast(code + ' requires ' + def.minPax + '+ travelers.');
+            return;
+          }
+          state.activeCheckout.coupon = code;
+          state.activeCheckout.manualPromo = '';
+          showToast('Promo code ' + code + ' applied!');
+          renderCheckoutModal();
+        };
+
+        window.removeCheckoutCoupon = function () {
+          if (!state.activeCheckout) return;
+          syncCheckoutInputs();
+          state.activeCheckout.coupon = '';
+          showToast('Coupon removed');
+          renderCheckoutModal();
+        };
+
+        window.setCheckoutPayment = function (method) {
+          if (!state.activeCheckout) return;
+          syncCheckoutInputs();
+          state.activeCheckout.payment = method;
+          renderCheckoutModal();
+        };
+
+        function calculateFare() {
+          const c = state.activeCheckout;
+          const p = PACKAGES.find(function (x) { return x.id === c.pkgId; });
+          const perPax = getPrice(p, c.tier);
+          const baseFare = perPax * c.travelers;
+
+          let discount = 0;
+          const def = COUPONS.find(function (x) { return x.code === c.coupon; });
+          if (def && c.travelers >= def.minPax) {
+            discount = def.type === 'percent'
+              ? Math.min(def.cap, Math.round(baseFare * (def.value / 100)))
+              : Math.min(baseFare, def.value);
+          }
+
+          const taxable = Math.max(0, baseFare - discount);
+          const _srv = (window.bysGstClient && window.bysGstClient.getLastBreakdown && window.bysGstClient.getLastBreakdown()) || null; const gst = _srv && String(_srv.bookingType).toUpperCase()==='TOUR' ? Math.round(Number(_srv.supplierGstAmount||0) + Number(_srv.platformGstAmount||0) + Number(_srv.platformFee||0)) : 0;
+          const grandTotal = (_srv && String(_srv.bookingType).toUpperCase()==='TOUR' && Number(_srv.taxableValue)===taxable) ? Math.round(Number(_srv.grandTotal)) : (taxable + gst);
+          const payNow = c.payment === '25% Booking Token' ? Math.round(grandTotal * 0.25) : grandTotal;
+
+          return {
+            pkg: p,
+            perPax: perPax,
+            baseFare: baseFare,
+            discount: discount,
+            gst: gst,
+            grandTotal: grandTotal,
+            payNow: payNow
+          };
+        }
+
+        window.selectTourDepDate = function (isoDate) {
+          if (!state.activeCheckout) return;
+          state.activeCheckout.departure = isoDate;
+          state.departureDate = isoDate;
+          const inp = document.getElementById('chk-dep');
+          if (inp) inp.value = isoDate;
+          if (typeof renderCheckoutModal === 'function') renderCheckoutModal();
+        };
+
+        window.submitTourBooking = async function (e) {
+          e.preventDefault();
+          if (!window.api || !window.api.requireLoginOrRedirect()) return;
+          const c = state.activeCheckout;
+          if (!c) return;
+          syncCheckoutInputs();
+
+          const fare = calculateFare();
+          const p = fare.pkg;
+          const userObj = (window.api.getCurrentUser && window.api.getCurrentUser()) || {};
+          const userId = Number(userObj.id || 0);
+          if (!userId) {
+            window.api.requireLoginOrRedirect();
+            return;
+          }
+
+          const agencyTitleEl = document.querySelector('.agency-title');
+          const agencyName = (p && p.agencyName) || (agencyTitleEl ? agencyTitleEl.textContent.trim() : '') || 'Verified Tour Agency';
+          const refId = parseInt(String(p.id || '').replace(/[^0-9]/g, ''), 10) || 1;
+          const partnerId = Number(p.partnerId || paramAgencyId || 4);
+          const isToken = c.payment === '25% Booking Token';
+          const payMethod = c.payment === 'Card' ? 'CARD' : (c.payment === 'NetBanking' ? 'NETBANKING' : 'UPI');
+          const balanceDue = Math.max(0, fare.grandTotal - fare.payNow);
+
+          let bid = '#BYS-T-' + Math.floor(1000 + Math.random() * 8999);
+          const backendPayload = {
+            userId: userId,
+            partnerId: partnerId,
+            bookingType: 'TOUR',
+            referenceId: refId,
+            referenceName: agencyName + ' — ' + p.title,
+            checkInDate: c.departure || new Date().toISOString().split('T')[0],
+            checkOutDate: '',
+            nights: Number(p.days || 1),
+            guests: Number(c.travelers || 1),
+            totalAmount: fare.grandTotal,
+            advanceAmount: fare.payNow,
+            balanceAmount: balanceDue,
+            paymentMethod: payMethod,
+            paymentStatus: isToken ? 'PARTIAL' : 'PAID',
+            transactionId: 'TXN-BYS-T-' + Date.now(),
+            guestName: c.guestName || userObj.fullName || 'Traveler',
+            guestPhone: c.guestPhone || userObj.phone || '',
+            guestEmail: c.guestEmail || userObj.email || '',
+            couponCode: c.appliedCoupon ? String(c.appliedCoupon).trim().toUpperCase() : null
+          };
+
+          try {
+            const apiRes = await window.api.createBooking(backendPayload);
+            if (!apiRes || !apiRes.success) {
+              showToast((apiRes && apiRes.message) || 'Could not complete tour booking. Please try again.', 'error');
+              return;
+            }
+            if (apiRes.data && apiRes.data.id) {
+              bid = '#BYS-T-' + apiRes.data.id;
+            }
+          } catch (err) {
+            showToast((err && err.message) || 'Booking failed. Please check your connection and try again.', 'error');
+            return;
+          }
+
+          const booking = {
+            bookingId: bid,
+            agencyName: agencyName,
+            pkgTitle: p.title,
+            duration: p.duration,
+            tierLabel: c.tier === 'deluxe' ? 'Deluxe' : 'Standard',
+            departure: c.departure,
+            travelers: c.travelers,
+            guestName: backendPayload.guestName,
+            guestPhone: backendPayload.guestPhone,
+            guestEmail: backendPayload.guestEmail,
+            payment: c.payment,
+            grandTotal: fare.grandTotal,
+            paidNow: fare.payNow,
+            status: 'Confirmed'
+          };
+
+          state.bookings.unshift(booking);
+          c.booking = booking;
+          c.step = 'confirmed';
+          persist();
+          updateBadges();
+          renderCheckoutModal();
+          showToast('Tour Booking ' + bid + ' confirmed!');
+        };
+
+        function renderCheckoutModal() {
+          const c = state.activeCheckout;
+          if (!c) return;
+          const fare = calculateFare();
+          const p = fare.pkg;
+          const body = document.getElementById('chk-body');
+
+          if (c.step === 'confirmed' && c.booking) {
+            const b = c.booking;
+            document.getElementById('chk-eyebrow').textContent = 'Instant Confirmation · Tour Voucher Ready';
+            document.getElementById('chk-title').textContent = 'Booking Confirmed!';
+
+            body.innerHTML = (
+              '<div style="text-align:center;max-width:540px;margin:0 auto;padding:8px 0;">' +
+              '<div style="width:56px;height:56px;border-radius:50%;background:var(--pine-tint);color:var(--pine);display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 12px;">✓</div>' +
+              '<div style="font-family:monospace;font-size:13px;font-weight:700;display:inline-block;padding:4px 12px;border-radius:8px;background:var(--pine);color:#fff;margin-bottom:8px;">' + b.bookingId + '</div>' +
+              '<h3 style="font-family:var(--font-serif);font-size:24px;margin:0 0 6px;">Shubh Yatra, ' + b.guestName + '!</h3>' +
+              '<p style="font-size:13px;color:var(--slate-600);margin:0 0 18px;">Your tour voucher has been emailed to <strong>' + b.guestEmail + '</strong> &amp; WhatsApp alerts enabled for <strong>' + b.guestPhone + '</strong>.</p>' +
+
+              '<div style="text-align:left;background:var(--page-bg);border:1px solid var(--border);border-radius:14px;padding:15px 16px;margin-bottom:18px;">' +
+              '<div style="font-size:11px;font-weight:700;color:var(--pine);text-transform:uppercase;">' + b.agencyName + ' (#BYS-A-204)</div>' +
+              '<div style="font-family:var(--font-serif);font-size:18px;font-weight:700;margin:3px 0 10px;">' + b.pkgTitle + ' (' + b.duration + ')</div>' +
+              '<div class="fare-row"><span>Package Tier &amp; Travelers</span><strong>' + b.tierLabel + ' &bull; ' + b.travelers + (b.travelers === 1 ? ' Adult' : ' Adults') + '</strong></div>' +
+              '<div class="fare-row"><span>Departure Date</span><strong>' + formatDateLabel(b.departure) + '</strong></div>' +
+              '<div class="fare-row"><span>Payment Method</span><strong>' + b.payment + '</strong></div>' +
+              '<div class="fare-total" style="margin-bottom:0;"><span>' + (b.payment === '25% Booking Token' ? 'Token Paid Now (Total ' + formatINR(b.grandTotal) + ')' : 'Total Paid (incl. 5% GST)') + '</span><span style="font-size:20px;color:var(--pine);">' + formatINR(b.paidNow) + '</span></div>' +
+              '</div>' +
+
+              '<div style="display:flex;justify-content:center;gap:10px;">' +
+              '<button type="button" class="btn btn-pine" onclick="closeCheckoutModal(); openDrawer(\'bookings\');">View in My Bookings</button>' +
+              '<button type="button" class="btn btn-outline" onclick="closeCheckoutModal()">Back to Packages</button>' +
+              '</div>' +
+              '</div>'
+            );
+            return;
+          }
+
+          document.getElementById('chk-eyebrow').textContent = 'Himalayan Crest Expeditions (#BYS-A-204) · Instant Booking';
+          document.getElementById('chk-title').textContent = 'Complete Your Tour Booking';
+
+          body.innerHTML = (
+            '<form class="checkout-grid" onsubmit="submitTourBooking(event)">' +
+            '<div>' +
+            '<div style="display:flex;gap:13px;align-items:center;padding:12px;border-radius:12px;background:var(--page-bg);border:1px solid var(--border);margin-bottom:14px;">' +
+            '<img src="' + p.image + '" alt="' + p.title + '" style="width:82px;height:62px;border-radius:9px;object-fit:cover;flex-shrink:0;" onerror="this.style.opacity=\'0\'" />' +
+            '<div style="flex:1;min-width:0;">' +
+            '<div style="font-size:11px;font-weight:700;color:var(--pine);">' + p.duration + ' &bull; ' + p.category + '</div>' +
+            '<div style="font-family:var(--font-serif);font-size:17px;font-weight:700;color:var(--slate-900);margin-top:2px;">' + p.title + '</div>' +
+            '<div style="font-size:11.5px;color:var(--slate-500);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + p.route + '</div>' +
+            '</div>' +
+            '</div>' +
+
+            '<div class="form-grid-2">' +
+            '<div class="field-group">' +
+            '<label class="field-label" for="chk-dep">Departure Date *</label>' +
+            (p.departureDates && p.departureDates.length > 0
+              ? '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;">' +
+                p.departureDates.map(function (d) {
+                  const act = (c.departure === d);
+                  return '<button type="button" onclick="selectTourDepDate(\'' + d + '\')" style="padding:5px 10px;border-radius:16px;font-size:11.5px;font-weight:700;cursor:pointer;border:1.5px solid ' + (act ? '#0F766E' : '#CBD5E1') + ';background:' + (act ? '#0F766E' : '#FFFFFF') + ';color:' + (act ? '#FFFFFF' : '#0F172A') + ';">' + formatDateLabel(d) + '</button>';
+                }).join('') + '</div>'
+              : '') +
+            '<input id="chk-dep" type="date" required ' + (p.departureDates && p.departureDates.length > 0 ? 'readonly ' : '') + 'class="field-input" value="' + c.departure + '" />' +
+            '</div>' +
+            '<div class="field-group">' +
+            '<label class="field-label">Travelers (1–10)</label>' +
+            '<div class="stepper-box">' +
+            '<button type="button" class="step-btn" onclick="stepCheckoutTravelers(-1)" aria-label="Decrease travelers">−</button>' +
+            '<strong style="font-size:13px;">' + c.travelers + (c.travelers === 1 ? ' Adult' : ' Adults') + '</strong>' +
+            '<button type="button" class="step-btn" onclick="stepCheckoutTravelers(1)" aria-label="Increase travelers">+</button>' +
+            '</div>' +
+            '</div>' +
+            '</div>' +
+
+            '<div class="field-group">' +
+            '<label class="field-label">Package Tier</label>' +
+            '<div class="tier-switch" style="display:grid;grid-template-columns:1fr 1fr;width:100%;height:36px;">' +
+            '<button type="button" class="tier-btn' + (c.tier === 'standard' ? ' active' : '') + '" onclick="setCheckoutTier(\'standard\')">Standard (' + formatINR(p.stdPrice) + '/pax)</button>' +
+            '<button type="button" class="tier-btn' + (c.tier === 'deluxe' ? ' active' : '') + '" onclick="setCheckoutTier(\'deluxe\')">Deluxe (' + formatINR(p.dlxPrice) + '/pax)</button>' +
+            '</div>' +
+            '</div>' +
+
+            '<div class="form-grid-2">' +
+            '<div class="field-group">' +
+            '<label class="field-label" for="chk-name">Lead Traveler Name *</label>' +
+            '<input id="chk-name" type="text" required class="field-input" placeholder="e.g., Milan Mandal" value="' + c.guestName + '" />' +
+            '</div>' +
+            '<div class="field-group">' +
+            '<label class="field-label" for="chk-phone">Phone Number *</label>' +
+            '<input id="chk-phone" type="tel" required class="field-input" placeholder="+91 98765 43210" value="' + c.guestPhone + '" />' +
+            '</div>' +
+            '</div>' +
+
+            '<div class="field-group">' +
+            '<label class="field-label" for="chk-email">Email Address *</label>' +
+            '<input id="chk-email" type="email" required class="field-input" placeholder="you@example.com" value="' + c.guestEmail + '" />' +
+            '</div>' +
+
+            '<div class="field-group" style="margin-bottom:0;">' +
+            '<label class="field-label" for="chk-notes">Special Requests (Optional)</label>' +
+            '<textarea id="chk-notes" rows="2" class="field-input" placeholder="Veg/Jain meals, child seat, hotel pickup timing...">' + c.notes + '</textarea>' +
+            '</div>' +
+            '</div>' +
+
+            '<div style="background:var(--page-bg);border:1px solid var(--border);border-radius:14px;padding:16px;">' +
+            '<h4 style="font-family:var(--font-serif);font-size:18px;margin:0 0 4px;">Fare Breakdown (INR)</h4>' +
+
+            '<div class="coupon-box">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+            '<span style="font-size:11px;font-weight:700;color:var(--slate-900);">Available Coupons (Tap to Apply):</span>' +
+            (c.coupon ? '<button type="button" style="border:none;background:none;color:var(--danger);font-size:11px;font-weight:700;cursor:pointer;" onclick="removeCheckoutCoupon()">Remove</button>' : '') +
+            '</div>' +
+            '<div class="coupon-strip">' +
+            COUPONS.map(function (cp) {
+              return '<button type="button" class="coupon-pill' + (c.coupon === cp.code ? ' active' : '') + '" onclick="toggleCheckoutCoupon(\'' + cp.code + '\')">' + cp.label + '</button>';
+            }).join('') +
+            '</div>' +
+            '<div class="coupon-manual-row">' +
+            '<input id="chk-manual-promo" type="text" placeholder="Enter promo code" value="' + c.manualPromo + '" />' +
+            '<button type="button" class="btn btn-outline btn-rect" style="height:32px;padding:0 11px;font-size:11px;" onclick="applyManualPromo()">Apply</button>' +
+            '</div>' +
+            '</div>' +
+
+            '<div class="fare-row"><span>Base Fare (' + formatINR(fare.perPax) + ' × ' + c.travelers + ')</span><strong>' + formatINR(fare.baseFare) + '</strong></div>' +
+            (fare.discount > 0 ? '<div class="fare-row fare-discount"><span>Coupon Discount (' + c.coupon + ')</span><strong>−' + formatINR(fare.discount) + '</strong></div>' : '') +
+            '<div class="fare-row"><span>5% Tour GST</span><strong>' + formatINR(fare.gst) + '</strong></div>' +
+            '<div class="fare-total"><span>Grand Total</span><span style="font-size:21px;color:var(--pine);">' + formatINR(fare.grandTotal) + '</span></div>' +
+
+            '<div style="margin-bottom:13px;">' +
+            '<label class="field-label">Payment Method</label>' +
+            '<div class="pay-grid">' +
+            '<button type="button" class="pay-opt' + (c.payment === 'Razorpay UPI' ? ' active' : '') + '" onclick="setCheckoutPayment(\'Razorpay UPI\')">Razorpay UPI</button>' +
+            '<button type="button" class="pay-opt' + (c.payment === 'Cards' ? ' active' : '') + '" onclick="setCheckoutPayment(\'Cards\')">Cards</button>' +
+            '<button type="button" class="pay-opt' + (c.payment === 'NetBanking' ? ' active' : '') + '" onclick="setCheckoutPayment(\'NetBanking\')">NetBanking</button>' +
+            '<button type="button" class="pay-opt' + (c.payment === '25% Booking Token' ? ' active' : '') + '" onclick="setCheckoutPayment(\'25% Booking Token\')">25% Booking Token</button>' +
+            '</div>' +
+            '</div>' +
+
+            '<button type="submit" class="btn btn-pine btn-rect" style="width:100%;padding:12px;font-size:13.5px;">' +
+            (c.payment === '25% Booking Token' ? 'Pay 25% Token ' + formatINR(fare.payNow) : 'Confirm & Pay ' + formatINR(fare.grandTotal)) +
+            '</button>' +
+            '<div style="margin-top:8px;text-align:center;font-size:11px;color:var(--slate-500);font-weight:600;">Razorpay Secured &bull; Instant #BYS-T Voucher</div>' +
+            '</div>' +
+            '</form>'
+          );
+        }
+
+        /* ------------------------------------------------------------------- */
+        /* 10. WISHLIST & MY BOOKINGS DRAWERS + SIGN IN MODAL                  */
+        /* ------------------------------------------------------------------- */
+        window.openDrawer = function (tab) {
+          if (!tab || tab === 'bookings') {
+            window.location.href = 'bookings.html';
+            return;
+          }
+          if (tab === 'wishlist') {
+            window.location.href = 'wishlist.html';
+            return;
+          }
+          state.activeDrawer = tab;
+          document.getElementById('side-drawer').classList.add('open');
+          renderDrawer();
+        };
+
+        window.closeDrawer = function () {
+          state.activeDrawer = null;
+          document.getElementById('side-drawer').classList.remove('open');
+        };
+
+        window.cancelBooking = function (bid) {
+          const bk = state.bookings.find(function (b) { return b.bookingId === bid; });
+          if (bk) {
+            bk.status = 'Cancelled';
+            persist();
+            updateBadges();
+            renderDrawer();
+            showToast('Tour Booking ' + bid + ' cancelled.');
+          }
+        };
+
+        function renderDrawer() {
+          const isBk = state.activeDrawer === 'bookings';
+          document.getElementById('dtab-bookings').classList.toggle('active', isBk);
+          document.getElementById('dtab-wishlist').classList.toggle('active', !isBk);
+          document.getElementById('drawer-title').textContent = isBk ? 'My Bookings' : 'Saved Wishlist';
+          document.getElementById('drawer-sub').textContent = isBk ? 'Your confirmed tour reservations' : 'Saved tour packages for quick booking';
+
+          const body = document.getElementById('drawer-body');
+          if (isBk) {
+            if (state.bookings.length === 0) {
+              body.innerHTML = '<div style="text-align:center;padding:42px 16px;"><h4 style="font-family:var(--font-serif);margin:0 0 6px;">No tour bookings yet</h4><p style="font-size:12px;color:var(--slate-500);margin:0;">Click “Book Package” on any tour card to confirm your trip and receive a #BYS-T voucher.</p></div>';
+              return;
+            }
+            body.innerHTML = state.bookings.map(function (b) {
+              const isCan = b.status === 'Cancelled';
+              return (
+                '<div class="drawer-card">' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">' +
+                '<span style="font-family:monospace;font-size:12px;font-weight:700;background:var(--pine);color:#fff;padding:3px 8px;border-radius:6px;">' + b.bookingId + '</span>' +
+                '<span class="status-badge ' + (isCan ? 'status-cancelled' : 'status-confirmed') + '">' + b.status + '</span>' +
+                '</div>' +
+                '<div style="font-family:var(--font-serif);font-size:15.5px;font-weight:700;margin-bottom:3px;">' + b.pkgTitle + '</div>' +
+                '<div style="font-size:12px;color:var(--slate-600);margin-bottom:4px;">' + b.duration + ' &middot; ' + b.tierLabel + ' &middot; ' + b.travelers + (b.travelers === 1 ? ' Adult' : ' Adults') + '</div>' +
+                '<div style="font-size:11.5px;color:var(--slate-500);margin-bottom:10px;">Departs ' + formatDateLabel(b.departure) + ' &middot; ' + b.payment + '</div>' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;padding-top:9px;border-top:1px solid var(--border);">' +
+                '<strong style="color:var(--pine);font-size:15px;">' + formatINR(b.grandTotal) + '</strong>' +
+                (!isCan ? '<button type="button" style="border:none;background:none;color:var(--danger);font-size:12px;font-weight:700;cursor:pointer;" onclick="cancelBooking(\'' + b.bookingId + '\')">Cancel Booking</button>' : '<span style="font-size:11px;color:var(--slate-500);">Refund Initiated</span>') +
+                '</div>' +
+                '</div>'
+              );
+            }).join('');
+          } else {
+            if (state.wishlist.length === 0) {
+              body.innerHTML = '<div style="text-align:center;padding:42px 16px;"><h4 style="font-family:var(--font-serif);margin:0 0 6px;">Your wishlist is empty</h4><p style="font-size:12px;color:var(--slate-500);margin:0;">Tap the heart icon on any tour package photo to save it here.</p></div>';
+              return;
+            }
+            body.innerHTML = state.wishlist.map(function (id) {
+              const p = PACKAGES.find(function (x) { return x.id === id; });
+              if (!p) return '';
+              const price = getPrice(p, state.tiers[p.id] || 'standard');
+              return (
+                '<div class="drawer-card" style="display:flex;gap:12px;align-items:center;">' +
+                '<img src="' + p.image + '" alt="' + p.title + '" style="width:68px;height:68px;border-radius:9px;object-fit:cover;flex-shrink:0;" onerror="this.style.opacity=\'0\'" />' +
+                '<div style="flex:1;min-width:0;">' +
+                '<div style="font-family:var(--font-serif);font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + p.title + '</div>' +
+                '<div style="font-size:11px;color:var(--slate-500);margin-top:2px;">' + p.duration + ' &middot; Departs ' + p.depLabel + '</div>' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:7px;">' +
+                '<strong style="font-size:13.5px;color:var(--pine);">' + formatINR(price) + '<span style="font-size:11px;font-weight:500;color:var(--slate-500);">/pax</span></strong>' +
+                '<div style="display:flex;gap:8px;align-items:center;">' +
+                '<button type="button" style="border:none;background:none;font-size:11px;color:var(--slate-500);cursor:pointer;" onclick="toggleWishlist(\'' + p.id + '\')">Remove</button>' +
+                '<button type="button" class="btn btn-pine btn-rect" style="padding:5px 10px;font-size:11px;" onclick="closeDrawer(); openCheckoutModal(\'' + p.id + '\');">Book</button>' +
+                '</div>' +
+                '</div>' +
+                '</div>' +
+                '</div>'
+              );
+            }).join('');
+          }
+        }
+
+        // =====================================================================
+        // AUTH MODAL & BACKEND OTP HANDLERS (STRICT 3-TIER ARCHITECTURE)
+        // =====================================================================
+        let modalAuthMobile = '';
+        let modalAuthTimer = null;
+
+        window.openAuthModal = function (role) {
+          const modal = document.getElementById('auth-modal');
+          if (!modal) return;
+          const step1 = document.getElementById('authModalStepMobile');
+          const step2 = document.getElementById('authModalStepOtp');
+          if (step1) step1.style.display = 'block';
+          if (step2) step2.style.display = 'none';
+          const mobileInp = document.getElementById('authModalMobile');
+          if (mobileInp) {
+            mobileInp.value = '';
+            setTimeout(() => mobileInp.focus(), 100);
+          }
+          modal.classList.add('open');
+        };
+
+        window.closeAuthModal = function () {
+          const modal = document.getElementById('auth-modal');
+          if (modal) modal.classList.remove('open');
+          if (modalAuthTimer) clearInterval(modalAuthTimer);
+        };
+
+        window.handleModalBackToMobile = function () {
+          const step1 = document.getElementById('authModalStepMobile');
+          const step2 = document.getElementById('authModalStepOtp');
+          if (step2) step2.style.display = 'none';
+          if (step1) step1.style.display = 'block';
+          const mobileInp = document.getElementById('authModalMobile');
+          if (mobileInp) mobileInp.focus();
+        };
+
+        window.handleModalSendOtp = async function (channel = 'WHATSAPP') {
+          const ch = (channel === 'SMS') ? 'SMS' : 'WHATSAPP';
+          const mobileInp = document.getElementById('authModalMobile');
+          const mobile = mobileInp ? mobileInp.value.trim().replace(/\D/g, '') : '';
+          if (!/^[6-9]\d{9}$/.test(mobile)) {
+            showToast('Please enter a valid 10-digit Indian mobile number.', 'error');
+            return;
+          }
+
+          modalAuthMobile = mobile;
+          window._bysModalOtpChannel = ch;
+          const btn = document.getElementById('btnModalSendOtp');
+          const btnWa = document.getElementById('btnModalSendWaOtp');
+          if (btn) btn.disabled = true;
+          if (btnWa) btnWa.disabled = true;
+          if (ch === 'WHATSAPP' && btnWa) {
+            btnWa.innerHTML = '<span>Sending WhatsApp OTP...</span>';
+          } else if (btn) {
+            btn.innerHTML = '<span>Sending SMS OTP...</span>';
+          }
+
+          let res = null;
+          try {
+            if (window.api && typeof window.api.sendOtp === 'function') {
+              res = await window.api.sendOtp(mobile, ch);
+            }
+          } catch (err) {
+            console.error('API sendOtp error:', err);
+            res = { success: false, message: err.message || 'Network issue. Could not reach backend.' };
+          }
+
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = '<span>Get SMS OTP</span> <span>&rarr;</span>';
+          }
+          if (btnWa) {
+            btnWa.disabled = false;
+            btnWa.innerHTML = '<span>Get WhatsApp OTP</span> <span>&rarr;</span>';
+          }
+
+          // STRICT 3-TIER CHECK: Never proceed to OTP step or show false success if backend failed!
+          if (!res || res.success !== true) {
+            const errMsg = (res && res.message) ? res.message : 'Failed to dispatch OTP. Please check mobile number or try again.';
+            showToast(errMsg, 'error');
+            return; // Remain on Step 1
+          }
+
+          // Only advance when backend confirmed OTP was actually sent:
+          const targetMobileEl = document.getElementById('authModalTargetMobile');
+          if (targetMobileEl) targetMobileEl.textContent = '+91 ' + mobile + (ch === 'WHATSAPP' ? ' (WhatsApp)' : ' (SMS)');
+          const resendBtnEl = document.getElementById('btnModalResendOtp');
+          if (resendBtnEl) resendBtnEl.textContent = ch === 'WHATSAPP' ? 'Resend WhatsApp OTP' : 'Resend SMS OTP';
+          const isNewUser = Boolean(res && res.data && res.data.isNewUser === true);
+          const nameGroup = document.getElementById('authModalNameGroup');
+          const nameInp = document.getElementById('authModalName');
+          if (nameGroup) nameGroup.style.display = isNewUser ? 'block' : 'none';
+          if (nameInp && !isNewUser) nameInp.value = '';
+          const step1 = document.getElementById('authModalStepMobile');
+          const step2 = document.getElementById('authModalStepOtp');
+          if (step1) step1.style.display = 'none';
+          if (step2) step2.style.display = 'block';
+          const otpInp = document.getElementById('authModalOtp');
+          if (otpInp) {
+            otpInp.value = '';
+            setTimeout(() => otpInp.focus(), 100);
+          }
+
+          startModalResendTimer(180);
+          showToast(res.message || ('SMS OTP dispatched to +91 ' + mobile), 'success');
+        };
+
+        function startModalResendTimer(seconds) {
+        if (modalAuthTimer) clearInterval(modalAuthTimer);
+        window._bysModalOtpExpired = false;
+        let rem = seconds || 180;
+        const fmt = (s) => String(Math.floor(Math.max(0, s) / 60)).padStart(2, '0') + ':' + String(Math.max(0, s) % 60).padStart(2, '0');
+        const cd = document.getElementById('authModalCountdown');
+        const resendBtn = document.getElementById('btnModalResendOtp');
+        if (cd) {
+          cd.style.display = 'inline';
+          cd.style.color = '';
+          cd.textContent = 'OTP valid for ' + fmt(rem);
+        }
+        if (resendBtn) resendBtn.style.display = 'none';
+
+        modalAuthTimer = setInterval(() => {
+          rem--;
+          if (rem <= 0) {
+            clearInterval(modalAuthTimer);
+            window._bysModalOtpExpired = true;
+            if (cd) {
+              cd.style.display = 'inline';
+              cd.style.color = '#DC2626';
+              cd.textContent = 'OTP expired. ';
+            }
+            if (resendBtn) resendBtn.style.display = 'inline';
+          } else {
+            if (cd) cd.textContent = 'OTP valid for ' + fmt(rem);
+          }
+        }, 1000);
+      }
+
+        window.handleModalResendOtp = async function () {
+          const resendBtn = document.getElementById('btnModalResendOtp');
+          if (resendBtn) resendBtn.style.display = 'none';
+          try {
+            if (window.api && typeof window.api.sendOtp === 'function') {
+              const res = await window.api.sendOtp(modalAuthMobile, window._bysModalOtpChannel || 'SMS');
+              if (res && res.success === true) {
+                startModalResendTimer(180);
+                showToast(res.message || ('New OTP dispatched to +91 ' + modalAuthMobile), 'info');
+              } else {
+                if (resendBtn) resendBtn.style.display = 'inline';
+                showToast((res && res.message) ? res.message : 'Failed to resend SMS OTP.', 'error');
+              }
+            }
+          } catch (err) {
+            if (resendBtn) resendBtn.style.display = 'inline';
+            showToast('Failed to resend SMS OTP: ' + (err.message || 'Network issue'), 'error');
+          }
+        };
+
+        window.handleModalVerifyOtp = async function () {
+        if (window._bysModalOtpExpired) {
+          showToast('OTP has expired after 3 minutes. Please click Resend OTP.', 'error');
+          return;
+        }
+        const otpInp = document.getElementById('authModalOtp');
+          const otp = otpInp ? otpInp.value.trim() : '';
+          if (otp.length < 4) {
+            showToast('Please enter the verification code received via SMS.', 'error');
+            return;
+          }
+
+          const nameInp = document.getElementById('authModalName');
+          const name = nameInp ? nameInp.value.trim() : '';
+          const btn = document.getElementById('btnModalVerifyOtp');
+          if (btn) {
+            btn.disabled = true;
+            btn.innerHTML = '<span>Authenticating...</span>';
+          }
+
+          let res = null;
+          try {
+            if (window.api && typeof window.api.verifyOtp === 'function') {
+              res = await window.api.verifyOtp(modalAuthMobile, otp, name);
+            }
+          } catch (err) {
+            console.error('verifyOtp error:', err);
+            res = { success: false, message: err.message || 'Verification failed.' };
+          }
+
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = '<span>Verify &amp; Enter</span> <span>&check;</span>';
+          }
+
+          // STRICT 3-TIER CHECK: Never log in with fake dummy data if backend rejects OTP!
+          if (!res || res.success !== true) {
+            const errMsg = (res && res.message) ? res.message : 'Invalid or expired OTP. Please enter the correct code.';
+            showToast(errMsg, 'error');
+            return;
+          }
+
+          const user = (res.data && res.data.user) ? res.data.user : res.data;
+          const token = (res.data && res.data.token) ? res.data.token : null;
+          const finalName = (user && (user.fullName || user.name)) ? (user.fullName || user.name) : (name || 'Explorer');
+
+          localStorage.setItem('bys_user_phone', (user && (user.phone || user.mobile)) ? (user.phone || user.mobile) : modalAuthMobile);
+          localStorage.setItem('bys_user_name', finalName);
+          if (user) localStorage.setItem('bys_user', JSON.stringify(user));
+          if (token) localStorage.setItem('bys_auth_token', token);
+
+          closeAuthModal();
+          updateNavAuth();
+          showToast('Welcome back, ' + finalName + '!', 'success');
+        };
+
+        function updateNavAuth() {
+          const btn = document.getElementById('btn-nav-auth');
+          if (!btn) return;
+          if (typeof window.applyNavProfileButton === 'function') {
+            window.applyNavProfileButton(btn);
+          }
+        }
+        window.updateNavAuth = updateNavAuth;
+        window.updateAuthNavButton = updateNavAuth;
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', updateNavAuth);
+        } else {
+          updateNavAuth();
+        }
+
+        /* ------------------------------------------------------------------- */
+        /* 11. INITIALIZE APPLICATION                                          */
+        /* ------------------------------------------------------------------- */
+
+        /* ------------------------------------------------------------------- */
+        /* 2B. LIVE BACKEND DATA & DYNAMIC URL PARAMETER RESOLUTION            */
+        /* ------------------------------------------------------------------- */
+        const urlParams = new URLSearchParams(window.location.search);
+        const paramAgencyId = urlParams.get('agencyId') || urlParams.get('partnerId') || urlParams.get('operatorId');
+        const paramAgencyName = urlParams.get('name') || urlParams.get('agency') || urlParams.get('agencyName');
+        const paramTourId = urlParams.get('id') || urlParams.get('tourId');
+        const paramDeparture = urlParams.get('departure');
+        const paramTravelers = urlParams.get('travelers');
+
+        // Update Agency Context Header dynamically if passed in URL
+        function applyAgencyContext(name, idCode, locText) {
+          if (name) {
+            const titleEl = document.querySelector('.agency-title');
+            if (titleEl) titleEl.textContent = name;
+            const crumbEl = document.getElementById('nav-agency-crumb');
+            if (crumbEl) crumbEl.textContent = name;
+            document.title = name + ' — Tour Packages | Bharat Yatra Sathi';
+          }
+          if (idCode) {
+            const regEl = document.querySelector('.agency-reg-tag');
+            if (regEl) {
+              regEl.innerHTML = '<span class="star-gold">✓</span> ';
+              regEl.appendChild(document.createTextNode(idCode));
+            }
+          }
+          if (locText) {
+            const locEl = document.querySelector('.agency-badge-pill');
+            if (locEl) {
+              locEl.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"></path><circle cx="12" cy="10" r="3"></circle></svg> ';
+              locEl.appendChild(document.createTextNode(locText));
+            }
+          }
+        }
+
+        if (paramAgencyName) {
+          applyAgencyContext(decodeURIComponent(paramAgencyName), paramAgencyId ? ('#BYS-A-' + paramAgencyId) : '#BYS-A-04', 'Verified Operator · North East & Himalayas');
+        }
+
+        if (paramDeparture) {
+          state.tripDeparture = paramDeparture;
+          const depEl = document.getElementById('trip-departure');
+          if (depEl) depEl.value = paramDeparture;
+        }
+
+        if (paramTravelers && !isNaN(parseInt(paramTravelers, 10))) {
+          state.tripTravelers = Math.max(1, Math.min(20, parseInt(paramTravelers, 10)));
+          const trvEl = document.getElementById('trip-travelers');
+          if (trvEl) trvEl.value = state.tripTravelers;
+        }
+
+        async function fetchLiveToursFromBackend() {
+          if (!window.api || typeof window.api.getTours !== 'function') return;
+          try {
+            const partnerId = paramAgencyId ? Number(paramAgencyId) : null;
+            const res = await window.api.getTours(partnerId);
+            let tours = [];
+            if (res && res.success && Array.isArray(res.data)) {
+              tours = res.data;
+            } else if (Array.isArray(res)) {
+              tours = res;
+            }
+
+            if (tours.length > 0) {
+              const ratingPill = document.getElementById('agency-rating-pill');
+              if (ratingPill) {
+                const rated = tours.map(t => Number(t.rating || 0)).filter(r => r > 0);
+                if (rated.length > 0) {
+                  const avg = (rated.reduce((a, b) => a + b, 0) / rated.length).toFixed(1);
+                  ratingPill.innerHTML = avg + ' <span class="star-gold">★</span>';
+                } else {
+                  ratingPill.textContent = tours.length + (tours.length === 1 ? ' Package' : ' Packages');
+                }
+              }
+              const mappedPackages = tours.map(function (t, idx) {
+                const pId = String(t.id || ('live-' + (idx + 1)));
+                const rawPrice = Number(t.price || t.pricePerPerson || 800);
+                const days = Number(t.durationDays || 4);
+                const nights = Math.max(1, days - 1);
+                const title = t.title || t.name || 'Darjeeling Family Tour';
+                const cat = t.category || 'Family';
+                const route = t.destination || t.routeItinerary || 'Bagdogra → Darjeeling → Tiger Hill → Mirik';
+                const image = (t.imageUrl || t.image || '').split(';;;')[0] || 'https://images.unsplash.com/photo-1544634076-a90160ddf44c?auto=format&fit=crop&w=1000&q=80';
+                const stdPrice = rawPrice;
+                const stdMrp = Math.round(rawPrice * 1.25);
+                const dlxPrice = Math.round(rawPrice * 1.35);
+                const dlxMrp = Math.round(rawPrice * 1.70);
+
+                return {
+                  id: pId,
+                  title: title,
+                  category: cat,
+                  days: days,
+                  duration: days + 'D / ' + nights + 'N',
+                  departureDates: String(t.departureDates || t.departure_dates || '').split(',').map(function(s){return s.trim();}).filter(function(d){ if(!d) return false; if(/^\d{4}-\d{2}-\d{2}$/.test(d)){ return d >= new Date().toISOString().split('T')[0]; } return true; }),
+                  depISO: (String(t.departureDates || t.departure_dates || '').split(',').map(function(s){return s.trim();}).filter(Boolean)[0]) || t.departureDate || t.startDate || state.tripDeparture || '2026-11-25',
+                  depLabel: t.departureDate ? formatDateLabel(t.departureDate) : formatDateLabel(state.tripDeparture),
+                  seatsLeft: t.seatsLeft || 22,
+                  route: route,
+                  summary: t.description || ('Explore ' + route + ' with confirmed transportation, hotel accommodation, meals, and local mountain guides.'),
+                  stdPrice: stdPrice,
+                  stdMrp: stdMrp,
+                  dlxPrice: dlxPrice,
+                  dlxMrp: dlxMrp,
+                  rating: Number(t.rating) || 0,
+                  inclusions: Array.isArray(t.inclusions) ? t.inclusions : [
+                    t.vehicleType || 'Luxury AC Volvo Bus',
+                    t.mealsIncluded ? 'All Meals Included' : 'Breakfast & Dinner',
+                    'Sightseeing & Guide',
+                    'Permits & Entry Pass'
+                  ],
+                  includedList: [
+                    nights + ' nights accommodation in verified partner hotels',
+                    t.mealsIncluded ? 'All meals (Breakfast, Lunch & Dinner) included daily' : 'Daily buffet breakfast & chef dinner',
+                    'All transfers & sightseeing via ' + (t.vehicleType || 'Luxury AC Volvo Bus'),
+                    'Local certified mountain driver, tolls, parking & interstate permits'
+                  ],
+                  excludedList: [
+                    'Airfare or train tickets to assembly point',
+                    'Personal laundry, telephone calls & mini-bar items',
+                    'Optional pony rides, boating or monument camera fees'
+                  ],
+                  cancellation: 'Free cancellation up to 7 days prior to departure (100% instant refund). 50% refund between 3–6 days prior.',
+                  itinerary: (Array.isArray(t.itinerary) && t.itinerary.length) ? t.itinerary : [
+                    { day: 'Day 1', title: 'Arrival & Scenic Mountain Drive', desc: 'Warm reception by operator escort at base terminal, uphill drive through lush tea gardens, hotel check-in and evening Mall Road walk.' },
+                    { day: 'Day 2', title: 'Signature Sunrise & Heritage Circuit', desc: 'Pre-dawn excursion to Tiger Hill for golden Kanchenjunga view, Batasia Loop, Ghoom Monastery, and UNESCO Himalayan Toy Train ride.' },
+                    { day: 'Day 3', title: 'Valley Excursions & Alpine Lake', desc: 'Full-day excursion to serene alpine lake viewpoints, local handicraft centers and tea tasting session.' },
+                    { day: 'Day 4', title: 'Morning Panorama & Departure Transfer', desc: 'Enjoy early mountain breakfast, purchase fresh garden-picked tea, and return transfer to railway station / airport with sweet memories.' }
+                  ],
+                  image: image,
+                  partnerId: t.partnerId || (paramAgencyId ? Number(paramAgencyId) : 4),
+                  agencyName: t.agencyName || paramAgencyName || 'tour and travel'
+                };
+              });
+
+              // If a specific agency was requested, show that agency's mapped tours first
+              const existingIds = new Set(mappedPackages.map(p => p.id));
+              PACKAGES = mappedPackages.concat(PACKAGES.filter(p => !existingIds.has(p.id)));
+
+              if (tours[0] && tours[0].agencyName && !paramAgencyName) {
+                applyAgencyContext(tours[0].agencyName, '#BYS-A-' + (tours[0].partnerId || '04'), 'Verified Operator · Darjeeling & North East');
+              }
+
+              renderPackages();
+
+              // Auto-focus if a specific tour id was passed
+              if (paramTourId) {
+                const matched = PACKAGES.find(p => p.id === paramTourId || p.id === 'pkg-' + paramTourId);
+                if (matched) {
+                  setTimeout(function () {
+                    const el = document.querySelector('[data-package-id="' + matched.id + '"]');
+                    if (el) {
+                      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                      el.style.boxShadow = '0 0 0 3px var(--gold)';
+                      setTimeout(function () { el.style.boxShadow = ''; }, 3500);
+                    }
+                  }, 400);
+                }
+              }
+            }
+          } catch (err) {
+            console.warn('Backend live tours fetch notice:', err);
+          }
+        }
+
+        function init() {
+          renderPackages();
+          updateBadges();
+          // Stage scale removed
+          fetchLiveToursFromBackend();
+
+          window.addEventListener('resize', updateStageScale);
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+              closeItineraryModal();
+              closeCheckoutModal();
+              closeAuthModal();
+              closeDrawer();
+            }
+          });
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+      })();
+    </script>
+  <script src="js/otp-lockout.js"></script>
+  <script src="js/responsive-nav.js"></script>
+</body>
+
+</html>

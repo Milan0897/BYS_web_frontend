@@ -1,0 +1,4043 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title">Hotel Rooms — Bharat Yatra Sathi</title>
+  <link rel="icon" type="image/png" href="assets/app_launcher_icon.png?v=3">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#16382B">
+
+  <!-- Unified Modern Sans Typography: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    /* ===================================================================== */
+    /* 1. DESIGN TOKENS & GLOBAL RESET                                       */
+    /* ===================================================================== */
+    :root {
+      --bg-white: #FFFFFF;
+      --bg-sage: #F8FAF9;
+      --bg-mint: #F8FAF9;
+      --pine: #16382B;
+      --pine-hover: #0F291F;
+      --pine-tint: #ECF4F0;
+      --gold: #C8A252;
+      --gold-hover: #B58E3E;
+      --gold-tint: #FBF6EA;
+      --heading: #111827;
+      --ink: #111827;
+      --muted: #4B5563;
+      --border: #E2EAE6;
+      --success: #15803D;
+      --success-bg: #DCFCE7;
+      --amber-ink: #9A3412;
+      --amber-bg: #FFEDD5;
+      --danger: #C93B4B;
+      --danger-bg: #FEE2E2;
+
+      --font-serif: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      --shadow-card: 0 6px 20px -6px rgba(22, 56, 43, 0.08), 0 1px 4px rgba(22, 56, 43, 0.04);
+      --shadow-float: 0 20px 44px -12px rgba(22, 56, 43, 0.16), 0 4px 12px -2px rgba(22, 56, 43, 0.05);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --radius-pill: 9999px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      background: var(--bg-sage);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #F8FAF9;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(22, 56, 43, 0.28);
+      border-radius: 999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(22, 56, 43, 0.52);
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* ===================================================================== */
+    /* 2. COMMON CONTAINERS & BUTTONS                                        */
+    /* ===================================================================== */
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      border-radius: 3px;
+      padding: 9px 18px;
+      transition: background 0.2s, transform 0.15s, border-color 0.2s, color 0.2s;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-pine,
+    a.btn-pine,
+    a.btn-pine:visited {
+      background: var(--pine);
+      color: #FFFFFF !important;
+    }
+
+    .btn-pine:hover,
+    a.btn-pine:hover {
+      background: var(--pine-hover);
+      color: #FFFFFF !important;
+    }
+
+    .btn-outline,
+    a.btn-outline {
+      background: #FFFFFF;
+      color: #111827 !important;
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--pine);
+      background: var(--pine-tint);
+      color: var(--pine) !important;
+    }
+
+    .btn-rect {
+      border-radius: 3px;
+      padding: 10px 16px;
+    }
+
+    .star-gold {
+      color: var(--gold);
+    }
+
+    /* ===================================================================== */
+    /* 3. STICKY TOP NAVBAR (MATCHING REFERENCE HOTELS PAGE DESIGN)          */
+    /* ===================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 70;
+      height: 58px;
+      width: 100%;
+      background: #FFFFFF;
+      border-bottom: 1px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.42);
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .brand img {
+      height: 36px;
+      width: auto;
+      max-width: 240px;
+      object-fit: contain;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      background: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      margin: 0 auto;
+    }
+
+    .nav-link {
+      position: relative;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #374151;
+      cursor: pointer;
+      padding: 10px 2px;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      color: var(--pine);
+    }
+
+    .nav-link.active {
+      color: var(--pine);
+      font-weight: 700;
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2.5px;
+      border-radius: 99px;
+      background: var(--pine);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid #E2E8E5;
+      background: #F9FBFA;
+      color: #111827;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--pine);
+      background: var(--pine-tint);
+    }
+
+    #btn-nav-auth {
+      height: 36px;
+      padding: 0 18px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: var(--radius-pill);
+    }
+
+    .count-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--pine);
+      color: #FFFFFF;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-pill);
+      border: 1px solid #E2E8E5;
+      background: #F9FBFA;
+      color: #111827;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .mobile-menu-btn:hover {
+      background: var(--pine-tint);
+      border-color: var(--pine);
+    }
+
+    .mobile-nav-drawer {
+      display: none;
+      position: fixed;
+      top: 64px;
+      left: 0;
+      right: 0;
+      z-index: 69;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 18px 36px -10px rgba(22, 56, 43, 0.18);
+      padding: 14px 20px 20px;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-nav-drawer.open {
+      display: flex;
+    }
+
+    .mobile-nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 3px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #111827;
+      cursor: pointer;
+    }
+
+    .mobile-nav-link:hover,
+    .mobile-nav-link.active {
+      background: var(--pine-tint);
+      color: var(--pine);
+      font-weight: 700;
+    }
+
+    /* ===================================================================== */
+    /* 4. SLIM HOTEL & STAY BAR (MATCHING REFERENCE DATE/GUEST INPUT BARS)   */
+    /* ===================================================================== */
+    .stay-strip {
+      background: var(--bg-white);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0 20px;
+    }
+
+    .stay-breadcrumb-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .crumb-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--pine);
+      font-weight: 700;
+      padding: 3px 8px;
+      margin-left: -8px;
+      border-radius: 3px;
+      transition: background 0.15s;
+    }
+
+    .crumb-back:hover {
+      background: var(--pine-tint);
+    }
+
+    .crumb-hotel {
+      color: #111827;
+      font-weight: 700;
+      text-transform: capitalize;
+    }
+
+    .stay-strip-inner {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .hotel-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      min-width: 0;
+      padding-bottom: 4px;
+    }
+
+    .hotel-title-compact {
+      font-family: var(--font-sans);
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #111827;
+      margin: 0;
+      line-height: 1.2;
+      text-transform: capitalize;
+    }
+
+    .partner-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-tint);
+      border: 1px solid rgba(200, 162, 82, 0.45);
+      color: #7A5714;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .loc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-mint);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .gold-rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--pine-tint);
+      border: 1px solid rgba(22, 56, 43, 0.16);
+      color: var(--pine);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Reference-style Stacked Label + Clean Input Box */
+    .stay-controls-right {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .inline-field {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      height: auto;
+    }
+
+    .inline-field label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #374151;
+      white-space: nowrap;
+      margin: 0;
+    }
+
+    .inline-field input,
+    .inline-field select {
+      height: 40px;
+      min-width: 158px;
+      border: 1px solid #DCE5E0;
+      border-radius: 5px;
+      background: #F9FBFA;
+      padding: 0 12px;
+      color: #111827;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+      transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
+    }
+
+    .inline-field select {
+      min-width: 185px;
+    }
+
+    .inline-field input:hover,
+    .inline-field select:hover,
+    .inline-field input:focus,
+    .inline-field select:focus {
+      border-color: var(--pine);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(22, 56, 43, 0.08);
+    }
+
+    .nights-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 3px;
+      background: var(--pine);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* ===================================================================== */
+    /* 5. HORIZONTAL TAB STRIP TOOLBAR (MATCHING HOTELS.HTML DESIGN)         */
+    /* ===================================================================== */
+    .rooms-main {
+      padding: 24px 0 54px;
+    }
+
+    .sort-strip-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+      gap: 8px;
+    }
+
+    .strip-arrow-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      width: 28px;
+      height: 34px;
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .strip-arrow-btn:hover {
+      background: var(--bg-mint);
+      color: #111827;
+    }
+
+    .strip-tabs-scroll {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex: 1;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      gap: 4px;
+    }
+
+    .strip-tabs-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .strip-tab-item {
+      border: none;
+      background: transparent;
+      color: #111827;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 3px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s, color 0.18s;
+      flex-shrink: 0;
+    }
+
+    .strip-tab-item:hover {
+      background: var(--bg-mint);
+      color: var(--pine);
+    }
+
+    .strip-tab-item.active {
+      background: #EFF6FF;
+      color: #0284C7;
+    }
+
+    .strip-divider {
+      width: 1px;
+      height: 22px;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+
+    .rooms-sub-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 0 2px;
+    }
+
+    .result-count {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .result-count span {
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 3px;
+      gap: 2px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .view-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      width: 30px;
+      height: 28px;
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .view-btn:hover {
+      color: var(--pine);
+    }
+
+    .view-btn.active {
+      background: var(--pine);
+      color: #FFFFFF;
+    }
+
+    /* ===================================================================== */
+    /* 6. UNIFORM ROOM CARDS & EMPTY STATE STYLING                           */
+    /* ===================================================================== */
+    .rooms-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .room-card-list {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr) 235px;
+      min-height: 242px;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+
+    .room-card-list:hover {
+      border-color: rgba(22, 56, 43, 0.35);
+      box-shadow: var(--shadow-float);
+      transform: translateY(-2px);
+    }
+
+    .room-card-grid {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+
+    .room-card-grid:hover {
+      border-color: rgba(22, 56, 43, 0.35);
+      box-shadow: var(--shadow-float);
+      transform: translateY(-2px);
+    }
+
+    .grid-content {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .room-media {
+      position: relative;
+      height: 100%;
+      min-height: 224px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #16382B, #2C5C49);
+      cursor: pointer;
+    }
+
+    .room-card-grid .room-media {
+      height: 215px;
+      flex-shrink: 0;
+    }
+
+    .room-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .room-card-list:hover .room-media img,
+    .room-card-grid:hover .room-media img {
+      transform: scale(1.05);
+    }
+
+    .urgency-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+      max-width: calc(100% - 62px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .urgency-hot {
+      background: var(--amber-bg);
+      color: var(--amber-ink);
+    }
+
+    .urgency-calm {
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--pine);
+    }
+
+    .size-view-pill {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(16, 40, 31, 0.86);
+      backdrop-filter: blur(4px);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .heart-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 3px;
+      border: none;
+      background: rgba(255, 255, 255, 0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+      transition: transform 0.15s;
+    }
+
+    .heart-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .room-info {
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cat-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--pine);
+      background: var(--pine-tint);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .room-title {
+      font-family: var(--font-sans);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #111827;
+      margin: 7px 0 6px 0;
+      line-height: 1.28;
+      cursor: pointer;
+    }
+
+    .room-title:hover {
+      color: var(--pine);
+    }
+
+    .room-specs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .amenity-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .a-chip {
+      font-size: 11px;
+      font-weight: 600;
+      color: #111827;
+      background: var(--bg-mint);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    /* Stay Duration Pills */
+    .stay-tier-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tier-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: #111827;
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      line-height: 1.2;
+      user-select: none;
+    }
+
+    .tier-chip strong {
+      font-weight: 700;
+      color: var(--pine);
+    }
+
+    .tier-chip span {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .tier-chip:hover {
+      border-color: var(--pine);
+      background: var(--pine-tint);
+    }
+
+    .tier-chip.active {
+      background: var(--pine) !important;
+      border-color: var(--pine) !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 2px 6px rgba(22, 56, 43, 0.22);
+    }
+
+    .tier-chip.active strong {
+      color: #FFFFFF !important;
+    }
+
+    .tier-chip.active span {
+      color: #FDE047 !important;
+    }
+
+    .info-bottom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .details-link {
+      border: none !important;
+      background: none !important;
+      color: var(--pine) !important;
+      font-size: 13px !important;
+      font-weight: 700 !important;
+      cursor: pointer !important;
+      padding: 3px 0 !important;
+      text-decoration: underline !important;
+      text-underline-offset: 4px !important;
+      transition: color 0.15s ease !important;
+    }
+
+    .details-link:hover {
+      color: var(--pine-hover) !important;
+    }
+
+    .room-action-col {
+      padding: 18px 20px;
+      border-left: 1px solid var(--border);
+      background: #FCFDFC;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-end;
+      text-align: right;
+      gap: 12px;
+    }
+
+    .plan-indicator {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--pine);
+      background: var(--pine-tint);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .mrp-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .price-mrp {
+      font-size: 12.5px;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .disc-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--success-bg);
+      color: #166534;
+    }
+
+    .price-nightly {
+      font-size: 24px;
+      font-weight: 800;
+      color: #111827;
+      line-height: 1.1;
+      display: block;
+    }
+
+    .price-unit {
+      font-size: 11px;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .price-subtotal {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #111827;
+      display: block;
+      margin-top: 6px;
+      line-height: 1.35;
+    }
+
+    .book-room-btn {
+      width: 100%;
+      padding: 11px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border-radius: 3px;
+    }
+
+    .empty-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 56px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .empty-icon-box {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: var(--pine-tint);
+      color: var(--pine);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    /* ===================================================================== */
+    /* 7. MODALS, SLIDE-OVER DRAWERS & TOASTS                                */
+    /* ===================================================================== */
+    .overlay-layer {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 9999 !important;
+      display: none;
+    }
+
+    .overlay-layer.open {
+      display: flex !important;
+    }
+
+    .overlay-backdrop {
+      position: fixed !important;
+      inset: 0 !important;
+      background: rgba(14, 23, 20, 0.72) !important;
+      backdrop-filter: blur(5px) !important;
+      -webkit-backdrop-filter: blur(5px) !important;
+    }
+
+    .modal-center {
+      position: fixed !important;
+      inset: 0 !important;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      box-sizing: border-box;
+    }
+
+    .modal-box {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 940px;
+      max-height: min(92vh, 760px);
+      margin: auto;
+      background: #FFFFFF;
+      border-radius: 18px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-box-sm {
+      max-width: 440px;
+    }
+
+    .modal-head {
+      padding: 16px 22px;
+      background: var(--bg-mint);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: #111827;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      background: var(--pine-tint);
+      border-color: var(--pine);
+      color: var(--pine);
+    }
+
+    .modal-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      flex: 1;
+      min-height: 0;
+      overscroll-behavior: contain;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.98fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field-group {
+      margin-bottom: 11px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 5px;
+    }
+
+    .field-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--bg-mint);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #111827;
+      outline: none;
+    }
+
+    .field-input:focus {
+      border-color: var(--pine);
+      background: #FFFFFF;
+    }
+
+    .qty-stepper-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      border-radius: 10px;
+      padding: 4px 8px;
+      height: 38px;
+    }
+
+    .qty-step-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      background: var(--bg-mint);
+      color: var(--pine);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qty-step-btn:hover {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: #FFFFFF;
+    }
+
+    .coupon-box {
+      background: var(--gold-tint);
+      border: 1px dashed var(--gold);
+      border-radius: 11px;
+      padding: 11px 12px;
+      margin: 12px 0;
+    }
+
+    .hotel-offers-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hotel-offers-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .hotel-offers-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hotel-offers-badge-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      background: #ECFDF5;
+      color: #059669;
+      font-weight: 800;
+      font-size: 13px;
+      border-radius: 6px;
+    }
+
+    .hotel-offers-title {
+      font-weight: 800;
+      font-size: 13.5px;
+      color: #111827;
+    }
+
+    .hotel-offers-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .hotel-offers-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hotel-coupon-ticket {
+      background: #FFFFFF;
+      border: 1px dashed #CBD5E1;
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: inline-flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .hotel-coupon-ticket:hover {
+      border-color: var(--pine);
+      background: #F8FAFC;
+    }
+
+    .hotel-coupon-ticket.active {
+      border-color: #059669;
+      background: #F0FDF4;
+      box-shadow: 0 0 0 1px #059669;
+    }
+
+    .coupon-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 7px 0 9px;
+    }
+
+    .coupon-pill {
+      border: 1px solid rgba(200, 162, 82, 0.55);
+      background: #FFFFFF;
+      color: #7A5714;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .coupon-pill.active {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: #FFFFFF;
+    }
+
+    .coupon-manual-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .coupon-manual-row input {
+      flex: 1;
+      height: 32px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      border-radius: 8px;
+      padding: 0 10px;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      outline: none;
+    }
+
+    .fare-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 7px;
+      gap: 10px;
+    }
+
+    .fare-row strong {
+      color: #111827;
+      text-align: right;
+    }
+
+    .fare-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 10px;
+      margin: 10px 0 14px;
+      border-top: 1px solid var(--border);
+      font-weight: 800;
+    }
+
+    .pay-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .pay-opt {
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 9px 8px;
+      border-radius: 3px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .pay-opt.active,
+    .pay-opt:hover {
+      background: var(--pine-tint);
+      border-color: var(--pine);
+      color: var(--pine);
+    }
+
+    .drawer-right {
+      justify-content: flex-end;
+    }
+
+    .drawer-panel {
+      position: relative;
+      z-index: 2;
+      width: 420px;
+      max-width: 100%;
+      height: 100%;
+      background: #FFFFFF;
+      border-left: 1px solid var(--border);
+      box-shadow: -16px 0 48px rgba(0, 0, 0, 0.24);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-tab {
+      border: none;
+      padding: 9px;
+      border-radius: 3px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--bg-mint);
+      color: var(--muted);
+    }
+
+    .drawer-tab.active {
+      background: var(--pine);
+      color: #FFFFFF;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px;
+    }
+
+    .drawer-card {
+      background: var(--bg-mint);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 13px;
+      margin-bottom: 11px;
+    }
+
+    .status-badge {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    .status-confirmed {
+      background: var(--success-bg);
+      color: #166534;
+    }
+
+    .status-cancelled {
+      background: var(--danger-bg);
+      color: #991B1B;
+    }
+
+    #toast-wrap {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+      width: max-content;
+      max-width: 92vw;
+    }
+
+    .toast-item {
+      pointer-events: auto;
+      background: var(--pine);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stay-tier-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      width: 100%;
+    }
+
+    .tier-pill {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 4px;
+      border-radius: 3px;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #0F172A;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .tier-pill.active {
+      background: #16382B !important;
+      border-color: #16382B !important;
+      color: #FFFFFF !important;
+    }
+
+    .room-rating-capsule {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #E0F2FE;
+      color: #0284C7;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* ===================================================================== */
+    /* 8. EDITORIAL DARK-PINE FOOTER                                         */
+    /* ===================================================================== */
+    .footer {
+      background: #102A20;
+      color: rgba(255, 255, 255, 0.85);
+      padding: 52px 0 32px;
+      margin-top: 40px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin: 0 0 14px 0;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .footer-links button {
+      background: none;
+      border: none;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+      cursor: pointer;
+      text-align: left;
+      transition: color 0.15s ease;
+    }
+
+    .footer-links button:hover {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.72);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ===================================================================== */
+    /* 9. FULL RESPONSIVE BREAKPOINTS (LAPTOP, TABLET & MOBILE)              */
+    /* ===================================================================== */
+    @media (max-width: 1060px) {
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .room-card-list {
+        grid-template-columns: 260px 1fr 215px;
+      }
+
+      .details-grid,
+      .checkout-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .container {
+        padding: 0 18px;
+      }
+
+      .stay-strip-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+      }
+
+      .stay-controls-right {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        width: 100%;
+      }
+
+      .inline-field,
+      .inline-field input,
+      .inline-field select {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .nights-pill {
+        width: 100%;
+      }
+
+      .room-card-list {
+        grid-template-columns: 1fr;
+      }
+
+      .room-media {
+        height: 215px;
+        min-height: 215px;
+      }
+
+      .room-info {
+        padding: 16px;
+      }
+
+      .room-action-col {
+        border-left: none;
+        border-top: 1px solid var(--border);
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        text-align: left;
+        padding: 14px 16px;
+      }
+
+      .room-action-col .plan-indicator {
+        display: none;
+      }
+
+      .book-room-btn {
+        width: auto;
+        min-width: 132px;
+        padding: 10px 18px;
+      }
+
+      .rooms-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-center {
+        padding: 12px 10px;
+        align-items: flex-start;
+      }
+
+      .modal-box {
+        max-height: calc(100vh - 24px);
+        margin: 8px auto;
+        border-radius: 14px;
+      }
+
+      .modal-head {
+        padding: 12px 16px;
+      }
+
+      .modal-body {
+        padding: 14px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        padding: 0 12px;
+      }
+
+      .navbar {
+        height: 58px;
+      }
+
+      .mobile-nav-drawer {
+        top: 58px;
+      }
+
+      .brand img {
+        height: 31px !important;
+        max-width: 132px !important;
+      }
+
+      .nav-actions {
+        gap: 6px;
+      }
+
+      .nav-pill {
+        height: 34px;
+        padding: 0 8px;
+        font-size: 11px;
+        gap: 4px;
+      }
+
+      .nav-pill > span:first-of-type {
+        display: none;
+      }
+
+      .count-badge {
+        min-width: 17px;
+        height: 17px;
+        font-size: 10px;
+      }
+
+      #btn-nav-auth {
+        height: 34px;
+        padding: 0 12px;
+        font-size: 11.5px;
+      }
+
+      .mobile-menu-btn {
+        width: 34px;
+        height: 34px;
+      }
+
+      .hotel-title-compact {
+        font-size: 20px;
+      }
+
+      .stay-controls-right {
+        grid-template-columns: 1fr;
+      }
+
+      .sort-strip-bar {
+        padding: 6px 8px;
+      }
+
+      .strip-tab-item {
+        padding: 8px 12px;
+        font-size: 12px;
+      }
+
+      .room-title {
+        font-size: 17.5px;
+      }
+
+      .stay-tier-pills {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        width: 100%;
+      }
+
+      .tier-chip {
+        justify-content: center;
+        padding: 7px 6px;
+      }
+
+      .info-bottom-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .room-action-col {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+
+      .book-room-btn {
+        width: 100%;
+      }
+
+      .price-nightly {
+        font-size: 22px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =============================================================== -->
+  <!-- 1. STICKY NAVBAR (MATCHING REFERENCE HOTELS PAGE DESIGN)        -->
+  <!-- =============================================================== -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.png" alt="Bharat Yatra Sathi"
+          style="height:36px;width:auto;max-width:240px;object-fit:contain;border:none;border-radius:0;box-shadow:none;background:transparent;"
+          onerror="this.src='assets/taskbar_icon_48.png'">
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html#our-services" class="nav-link">Our Services</a>
+        <a href="hotels.html" class="nav-link active">Hotels</a>
+        <a href="tours.html" class="nav-link">Tour Agencies</a>
+        <a href="index.html#popular-destinations" class="nav-link">Destinations</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="nav-pill" onclick="openDrawer('wishlist')" aria-label="Wishlist">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+            </path>
+          </svg>
+          <span>Wishlist</span>
+          <span id="badge-wishlist" class="count-badge">0</span>
+        </button>
+
+        <button type="button" class="nav-pill" onclick="openDrawer('bookings')" aria-label="My Bookings">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>My Bookings</span>
+          <span id="badge-bookings" class="count-badge">0</span>
+        </button>
+
+        <button type="button" id="btn-nav-auth" class="btn btn-pine" onclick="openAuthModal()">Sign In / Sign
+          Up</button>
+
+        <button type="button" id="btn-mobile-nav" class="mobile-menu-btn" onclick="togglePageMobileMenu()"
+          aria-label="Open menu">
+          <svg id="mobile-nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Dropdown Navigation -->
+  <nav id="page-mobile-drawer" class="mobile-nav-drawer" aria-label="Mobile navigation">
+    <a href="index.html" class="mobile-nav-link"><span>Home</span><span>&rarr;</span></a>
+    <a href="index.html#our-services" class="mobile-nav-link"><span>Our Services</span><span>&rarr;</span></a>
+    <a href="hotels.html" class="mobile-nav-link active"><span>Hotels</span><span>&rarr;</span></a>
+    <a href="tours.html" class="mobile-nav-link"><span>Tour Agencies</span><span>&rarr;</span></a>
+    <a href="index.html#popular-destinations" class="mobile-nav-link"><span>Destinations</span><span>&rarr;</span></a>
+  </nav>
+
+  <!-- =============================================================== -->
+  <!-- 2. SLIM STAY BAR & BREADCRUMB (REFERENCE DATE/GUEST BAR DESIGN) -->
+  <!-- =============================================================== -->
+  <section class="stay-strip" aria-label="Hotel and Stay Dates">
+    <div class="container">
+      <div class="stay-breadcrumb-row">
+        <a href="hotels.html" class="crumb-back">&larr; All Hotels</a>
+        <span>/</span>
+        <span id="crumb-hotel-name" class="crumb-hotel">Hotel Rooms</span>
+      </div>
+
+      <div class="stay-strip-inner">
+        <div class="hotel-meta-left">
+          <h1 id="strip-hotel-title" class="hotel-title-compact">Hotel Bharat</h1>
+          <span id="strip-partner-id" class="partner-pill">✓ Verified Partner #BYS-H-104</span>
+          <span id="strip-location" class="loc-pill">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#16382B" stroke-width="2.2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span id="strip-city">Kalna, West Bengal</span>
+          </span>
+          <span id="strip-rating" class="gold-rating-pill">Verified Property</span>
+        </div>
+
+        <div class="stay-controls-right">
+          <div class="inline-field">
+            <label for="stay-checkin">Check-in</label>
+            <input id="stay-checkin" type="date" value="2026-11-25" onchange="handleStayChange()" />
+          </div>
+
+          <div class="inline-field">
+            <label for="stay-checkout">Check-out</label>
+            <input id="stay-checkout" type="date" value="2026-11-27" onchange="handleStayChange()" />
+          </div>
+
+          <div class="inline-field">
+            <label for="stay-guests">Guests &amp; Rooms</label>
+            <select id="stay-guests" onchange="handleStayChange()">
+              <option value="1 Adult, 0 Children" selected>1 Guest &middot; 1 Room</option>
+              <option value="2 Adults, 0 Children">2 Guests &middot; 1 Room</option>
+              <option value="2 Adults, 1 Child">3 Guests &middot; 1 Room</option>
+              <option value="3 Adults, 0 Children">3 Adults &middot; 1 Room</option>
+              <option value="4 Adults, 1 Child">4 Guests &middot; 2 Rooms</option>
+            </select>
+          </div>
+
+          <span id="nights-pill" class="nights-pill">1 Night</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================================== -->
+  <!-- 3 & 4. HORIZONTAL FILTER/SORT TAB STRIP & ROOMS CATALOG         -->
+  <!-- =============================================================== -->
+  <main class="container rooms-main">
+    <!-- Available Offers matching Android cardHotelCoupons -->
+    <div id="cardHotelCoupons" class="hotel-offers-card" style="display:none;">
+      <div class="hotel-offers-header">
+        <div class="hotel-offers-title-wrap">
+          <span class="hotel-offers-badge-icon">%</span>
+          <span class="hotel-offers-title">Available Offers</span>
+        </div>
+        <span class="hotel-offers-sub">Apply at checkout</span>
+      </div>
+      <div id="layoutCouponPillsContainer" class="hotel-offers-pills"></div>
+    </div>
+
+    <!-- Horizontal Filter & Sort Tab Strip -->
+    <div class="sort-strip-bar">
+      <button type="button" class="strip-arrow-btn" onclick="scrollStripTabs(-180)" aria-label="Scroll left">&lsaquo;</button>
+
+      <div id="room-strip-tabs" class="strip-tabs-scroll">
+        <button type="button" class="strip-tab-item active" data-stab="all" onclick="handleRoomStripTab('all', 'recommended', this)">All Rooms</button>
+        <span class="strip-divider"></span>
+        <button type="button" class="strip-tab-item" data-stab="standard" onclick="handleRoomStripTab('standard', 'recommended', this)">Standard Rooms</button>
+        <span class="strip-divider"></span>
+        <button type="button" class="strip-tab-item" data-stab="free_cancel" onclick="handleRoomStripTab('free_cancel', 'recommended', this)">Free Cancellation</button>
+        <span class="strip-divider"></span>
+        <button type="button" class="strip-tab-item" data-stab="price-asc" onclick="handleRoomStripTab('all', 'price-asc', this)">Price (Low to High)</button>
+        <span class="strip-divider"></span>
+        <button type="button" class="strip-tab-item" data-stab="price-desc" onclick="handleRoomStripTab('all', 'price-desc', this)">Price (High to Low)</button>
+        <span class="strip-divider"></span>
+        <button type="button" class="strip-tab-item" data-stab="size-desc" onclick="handleRoomStripTab('all', 'size-desc', this)">Largest Area</button>
+      </div>
+
+      <button type="button" class="strip-arrow-btn" onclick="scrollStripTabs(180)" aria-label="Scroll right">&rsaquo;</button>
+    </div>
+
+    <!-- Result Count & View Switcher Row -->
+    <div class="rooms-sub-bar">
+      <div id="result-count" class="result-count">Showing <span>0</span> of 0 rooms</div>
+
+      <div class="view-toggle" role="group" aria-label="View layout">
+        <button type="button" id="btn-view-list" class="view-btn active" onclick="setViewMode('list')"
+          title="List View" aria-label="List View">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+          </svg>
+        </button>
+        <button type="button" id="btn-view-grid" class="view-btn" onclick="setViewMode('grid')"
+          title="2-Column Grid View" aria-label="Grid View">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Full-Width Rooms Catalog -->
+    <div id="rooms-container"></div>
+  </main>
+  <!-- =============================================================== -->
+  <!-- 5. EDITORIAL DARK-PINE FOOTER (MATCHING ALL WEB PAGES)          -->
+  <!-- =============================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand"
+            style="margin-bottom:14px;text-decoration:none;display:flex;align-items:center;">
+            <img src="assets/logo_footer.png" alt="Bharat Yatra Sathi"
+              style="height:36px;width:auto;max-width:210px;object-fit:contain;border:none;background:transparent;"
+              onerror="this.src='assets/logo.png'">
+          </a>
+          <p style="font-size:13px;line-height:1.65;margin:0;color:rgba(255,255,255,0.85);">
+            Curated partner hotels, Himalayan lodges, royal havelis, and coastal villas across India with direct tariffs
+            and instant confirmation.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Top Destinations</h4>
+          <ul class="footer-links">
+            <li><button type="button" onclick="window.location.href='hotels.html?city=Kalna'">Kalna Verified
+                Hotels</button></li>
+            <li><button type="button" onclick="window.location.href='hotels.html?city=Kolkata'">Kolkata Resorts &amp;
+                Stays</button></li>
+            <li><button type="button" onclick="window.location.href='hotels.html?city=West+Bengal'">West Bengal
+                Heritage</button></li>
+            <li><button type="button" onclick="window.location.href='hotels.html'">Browse All Hotels</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Traveler Support</h4>
+          <ul class="footer-links">
+            <li><button type="button" onclick="openDrawer('bookings')">My Hotel Bookings</button></li>
+            <li><button type="button" onclick="openDrawer('wishlist')">Saved Wishlist</button></li>
+            <li><button type="button"
+                onclick="showToast('Active coupon SAVE20 gives 20% OFF on Hotel Bharat!')">Seasonal Offers</button></li>
+            <li><button type="button" onclick="showToast('24/7 India Support: +91 1800-202-9876')">24/7
+                Helpline</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Booking Assurance</h4>
+          <p style="font-size:13px;line-height:1.65;margin:0;color:rgba(255,255,255,0.85);">
+            100% physically verified partner properties, transparent GST billing, and Razorpay-secured instant
+            e-vouchers.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Bharat Yatra Sathi. All rights reserved.</span>
+        <span id="footer-hotel-info">Partner Hotel Directory &middot; Instant Confirmation</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================================================================= -->
+  <!-- MODAL 1: BOOKING CHECKOUT MODAL                                   -->
+  <!-- ================================================================= -->
+  <div id="checkout-modal" class="overlay-layer modal-center" role="dialog" aria-modal="true">
+    <div class="overlay-backdrop" onclick="closeCheckoutModal()"></div>
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <div id="chk-eyebrow"
+            style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--pine);">
+          </div>
+          <h3 id="chk-title" style="font-family:var(--font-sans);font-weight:800;font-size:21px;margin:2px 0 0 0;color:#111827;">
+          </h3>
+        </div>
+        <button type="button" class="modal-close" onclick="closeCheckoutModal()" aria-label="Close">×</button>
+      </div>
+      <div id="chk-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ================================================================= -->
+  <!-- MODAL 2: ROOM DETAILS MODAL                                       -->
+  <!-- ================================================================= -->
+  <div id="room-details-modal" class="overlay-layer modal-center" role="dialog" aria-modal="true">
+    <div class="overlay-backdrop" onclick="closeRoomDetailsModal()"></div>
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <div id="rd-eyebrow"
+            style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--pine);line-height:1.4;display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
+          </div>
+          <h3 id="rd-title" style="font-family:var(--font-sans);font-weight:800;font-size:21px;margin:2px 0 0 0;color:#111827;">
+          </h3>
+        </div>
+        <button type="button" class="modal-close" onclick="closeRoomDetailsModal()" aria-label="Close">×</button>
+      </div>
+      <div id="rd-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ================================================================= -->
+  <!-- MODAL 3: AUTHENTICATION DIALOG (SIGN IN / SIGN UP MODAL)          -->
+  <!-- ================================================================= -->
+  <div id="auth-modal" class="overlay-layer modal-center" role="dialog" aria-modal="true">
+    <div class="overlay-backdrop" onclick="closeAuthModal()"></div>
+    <div class="modal-box modal-box-sm">
+      <div class="modal-head"
+        style="display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--border,#dde5e0);">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <img src="assets/logo.png" alt="Bharat Yatra Sathi"
+            style="height:32px;width:auto;max-width:110px;object-fit:contain;"
+            onerror="this.src='assets/taskbar_icon_48.png'">
+          <div>
+            <div
+              style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--pine,#0B3B2C);">
+              Bharat Yatra Sathi</div>
+            <h3 id="authModalTitle"
+              style="font-family:var(--font-sans);font-size:20px;margin:1px 0 0 0;font-weight:800;color:#111827;">
+              Sign In / Sign Up</h3>
+          </div>
+        </div>
+        <button type="button" class="modal-close" onclick="closeAuthModal()" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" style="padding:24px;">
+        <!-- STEP 1: MOBILE NUMBER -->
+        <div id="authModalStepMobile">
+          <p style="font-size:13px;color:var(--muted);margin:0 0 16px 0;line-height:1.5;">Enter your 10-digit
+            mobile number for instant SMS OTP verification &amp; instant sign up.</p>
+          <div class="field-group" style="margin-bottom:16px;">
+            <label class="field-label" for="authModalMobile"
+              style="display:block;font-size:12px;font-weight:700;color:#111827;margin-bottom:6px;">Mobile
+              Number</label>
+            <div
+              style="display:flex;align-items:center;border:1px solid var(--border,#d1ded6);border-radius:8px;overflow:hidden;background:#FFFFFF;">
+              <span
+                style="padding:10px 14px;background:#f3f6f4;color:var(--pine,#0B3B2C);font-weight:700;font-size:13.5px;border-right:1px solid var(--border,#d1ded6);">+91</span>
+              <input type="tel" id="authModalMobile" maxlength="10" placeholder="e.g. 9876543210"
+                style="width:100%;border:none;outline:none;padding:10px 14px;font-size:14px;font-weight:600;color:#111827;"
+                autocomplete="tel" />
+            </div>
+          </div>
+          <div
+            style="display:flex;align-items:center;gap:8px;background:#f0f7f3;border-radius:8px;padding:10px 12px;margin-bottom:20px;font-size:11.5px;color:#18543e;line-height:1.4;">
+            <span style="font-size:14px;">🛡️</span>
+            <span>New accounts are auto-registered instantly. 100% passwordless.</span>
+          </div>
+          <button type="button" id="btnModalSendOtp" class="btn btn-pine btn-rect"
+            style="width:100%;border-radius:3px;font-weight:700;font-size:14px;letter-spacing:0.02em;padding:12px 18px;display:flex;align-items:center;justify-content:center;gap:8px;"
+            onclick="handleModalSendOtp('SMS')">
+            <span>Get SMS OTP</span>
+            <span>&rarr;</span>
+          </button>
+          <button type="button" id="btnModalSendWaOtp" class="btn btn-rect"
+            style="width:100%;margin-top:10px;background:#16A34A;color:#FFFFFF;border:none;border-radius:3px;font-weight:700;font-size:14px;letter-spacing:0.02em;padding:12px 18px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;"
+            onclick="handleModalSendOtp('WHATSAPP')">
+            <span>Get WhatsApp OTP</span>
+            <span>&rarr;</span>
+          </button>
+        </div>
+
+        <!-- STEP 2: OTP VERIFICATION -->
+        <div id="authModalStepOtp" style="display:none;">
+          <button type="button" onclick="handleModalBackToMobile()"
+            style="background:none;border:none;padding:0;color:var(--pine,#0B3B2C);font-size:12px;font-weight:700;cursor:pointer;margin-bottom:12px;display:inline-flex;align-items:center;gap:4px;">
+            &larr; Change Number
+          </button>
+          <p style="font-size:13px;color:var(--muted);margin:0 0 16px 0;">Enter the 6-digit code sent to <strong
+              id="authModalTargetMobile" style="color:var(--pine,#0B3B2C);font-weight:700;">+91</strong></p>
+          <div class="field-group" style="margin-bottom:16px;">
+            <label class="field-label" for="authModalOtp"
+              style="display:block;font-size:12px;font-weight:700;color:#111827;margin-bottom:6px;">6-Digit
+              SMS OTP</label>
+            <input type="tel" id="authModalOtp" maxlength="6" placeholder="• • • • • •" autocomplete="one-time-code"
+              style="width:100%;border:1px solid var(--border,#d1ded6);border-radius:8px;padding:10px 14px;font-size:22px;letter-spacing:8px;font-weight:700;text-align:center;color:#111827;background:#FFFFFF;outline:none;" />
+          </div>
+          <div class="field-group" id="authModalNameGroup" style="display:none;margin-bottom:20px;">
+            <label class="field-label" for="authModalName"
+              style="display:block;font-size:12px;font-weight:700;color:#111827;margin-bottom:6px;">Enter
+              Your Name (New Customer)</label>
+            <input type="text" id="authModalName" placeholder="e.g. Milan Mandal"
+              style="width:100%;border:1px solid var(--border,#d1ded6);border-radius:8px;padding:10px 14px;font-size:13.5px;color:#111827;background:#FFFFFF;outline:none;" />
+          </div>
+          <button type="button" id="btnModalVerifyOtp" class="btn btn-pine btn-rect"
+            style="width:100%;border-radius:3px;font-weight:700;font-size:14px;letter-spacing:0.02em;padding:12px 18px;display:flex;align-items:center;justify-content:center;gap:8px;"
+            onclick="handleModalVerifyOtp()">
+            <span>Verify &amp; Enter</span>
+            <span>&check;</span>
+          </button>
+          <div style="text-align:center;margin-top:16px;font-size:12px;">
+            <span id="authModalCountdown" style="color:#718096;font-weight:500;">Resend OTP in 60s</span>
+            <button type="button" id="btnModalResendOtp"
+              style="display:none;background:none;border:none;color:var(--pine,#0B3B2C);font-weight:700;cursor:pointer;text-decoration:underline;"
+              onclick="handleModalResendOtp()">Resend SMS OTP</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================= -->
+  <!-- SLIDE-OVER DRAWER: WISHLIST & MY BOOKINGS                         -->
+  <!-- ================================================================= -->
+  <div id="side-drawer" class="overlay-layer drawer-right" role="dialog" aria-modal="true">
+    <div class="overlay-backdrop" onclick="closeDrawer()"></div>
+    <aside class="drawer-panel">
+      <div class="modal-head">
+        <div>
+          <h3 id="drawer-title" style="font-family:var(--font-sans);font-weight:800;font-size:20px;margin:0;color:#111827;">My
+            Bookings</h3>
+          <p id="drawer-sub" style="font-size:12px;color:var(--muted);margin:3px 0 0 0;">Your confirmed room
+            reservations</p>
+        </div>
+        <button type="button" class="modal-close" onclick="closeDrawer()" aria-label="Close">×</button>
+      </div>
+      <div class="drawer-tabs">
+        <button type="button" id="dtab-bookings" class="drawer-tab active" onclick="openDrawer('bookings')">My
+          Bookings</button>
+        <button type="button" id="dtab-wishlist" class="drawer-tab" onclick="openDrawer('wishlist')">Saved
+          Wishlist</button>
+      </div>
+      <div id="drawer-body" class="drawer-body"></div>
+    </aside>
+  </div>
+
+  <!-- Toast Notifications Container -->
+  <div id="toast-wrap"></div>
+
+  <!-- API Integration -->
+  <script src="js/api.js"></script>
+  <script src="js/gst-client.js"></script>
+
+  <!-- Application Logic (Backend Connected — Untouched) -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ------------------------------------------------------------------- */
+      /* 0. MOBILE NAVBAR & HORIZONTAL STRIP TAB HELPERS                     */
+      /* ------------------------------------------------------------------- */
+      window.togglePageMobileMenu = function () {
+        const drawer = document.getElementById('page-mobile-drawer');
+        const icon = document.getElementById('mobile-nav-icon');
+        if (!drawer) return;
+        const isOpen = drawer.classList.toggle('open');
+        if (icon) {
+          icon.innerHTML = isOpen
+            ? '<line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>'
+            : '<line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>';
+        }
+      };
+
+      window.scrollStripTabs = function (offset) {
+        const el = document.getElementById('room-strip-tabs');
+        if (el) el.scrollBy({ left: offset, behavior: 'smooth' });
+      };
+
+      window.handleRoomStripTab = function (filterVal, sortVal, btnEl) {
+        state.filter = filterVal;
+        state.sort = sortVal;
+        document.querySelectorAll('#room-strip-tabs .strip-tab-item').forEach(function (btn) {
+          btn.classList.remove('active');
+        });
+        if (btnEl) btnEl.classList.add('active');
+        renderRooms();
+      };
+
+      /* ------------------------------------------------------------------- */
+      /* 1. SANDBOX-SAFE STORAGE                                             */
+      /* ------------------------------------------------------------------- */
+      const memStore = {};
+      const safeStorage = {
+        get: function (key, fallback) {
+          try {
+            const raw = window.localStorage.getItem(key);
+            return raw ? JSON.parse(raw) : fallback;
+          } catch (e) {
+            return key in memStore ? memStore[key] : fallback;
+          }
+        },
+        set: function (key, val) {
+          memStore[key] = val;
+          try {
+            window.localStorage.setItem(key, JSON.stringify(val));
+          } catch (e) {
+            /* In-memory fallback */
+          }
+        }
+      };
+
+      /* ------------------------------------------------------------------- */
+      /* 2. CONSTANTS & COUPONS                                              */
+      /* ------------------------------------------------------------------- */
+      const PLATFORM_FEE = 28;
+      let LIVE_HOTEL_GST_RULES = [];
+      (function fetchLiveHotelGstRules() {
+        fetch('https://bharatyatrasathi-backend.onrender.com/api/v1/gst/rules')
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            if (j && Array.isArray(j.data)) {
+              LIVE_HOTEL_GST_RULES = j.data.filter(function (x) {
+                return String(x.service_type || '').toUpperCase() === 'HOTEL' && x.active !== false;
+              });
+              if (typeof renderRooms === 'function') renderRooms();
+            }
+          })
+          .catch(function () { });
+      })();
+
+      function getHotelGstRatePercent(perNightPrice) {
+        const p = Number(perNightPrice || 0);
+        for (let i = 0; i < LIVE_HOTEL_GST_RULES.length; i++) {
+          const r = LIVE_HOTEL_GST_RULES[i];
+          const minV = r.threshold_min !== null && r.threshold_min !== undefined ? Number(r.threshold_min) : 0;
+          const maxV = r.threshold_max !== null && r.threshold_max !== undefined ? Number(r.threshold_max) : Infinity;
+          if (p >= minV && p <= maxV) return Number(r.gst_rate || 0);
+        }
+        return null;
+      }
+
+      function getHotelGstTag(perNightPrice) {
+        const rate = getHotelGstRatePercent(perNightPrice);
+        return rate !== null ? ('+ ' + rate + '% GST') : '+ applicable GST';
+      }
+
+      let CHECKOUT_COUPONS = [];
+
+      let CURRENT_HOTEL = {
+        id: 'hotel-bharat',
+        partnerId: 3,
+        name: 'Hotel Bharat',
+        city: 'Kalna',
+        state: 'West Bengal',
+        landmark: 'Kalna, West Bengal · 100% Physically Verified Partner Hotel',
+        partnerCode: '#BYS-H-104',
+        rating: 0,
+        reviewsCount: 0,
+        phone: '+91 98765 43210'
+      };
+
+      const REAL_DATABASE_ROOMS = [];
+
+      let ROOMS = [];
+      let isRoomsLoaded = false;
+
+      /* ------------------------------------------------------------------- */
+      /* 3. APPLICATION STATE                                                */
+      /* ------------------------------------------------------------------- */
+      const state = {
+        filter: 'all',
+        sort: 'recommended',
+        viewMode: 'list',
+        checkin: '',
+        checkout: '',
+        nights: 1,
+        guests: '1',
+        selectedCouponCode: '',
+        selectedNights: {},
+        tiers: {},
+        activeDrawer: null,
+        wishlist: safeStorage.get('by_hotel_wishlist', []),
+        bookings: safeStorage.get('by_hotel_bookings', []),
+        activeCheckout: null
+      };
+
+      function persist() {
+        safeStorage.set('bys_rooms_clean_wishlist_v1', state.wishlist);
+        safeStorage.set('bys_rooms_clean_bookings_v1', state.bookings);
+      }
+
+      /* ------------------------------------------------------------------- */
+      /* 4. HELPERS & TOASTS                                                 */
+      /* ------------------------------------------------------------------- */
+      function formatINR(num) {
+        return '₹' + Math.round(num).toLocaleString('en-IN');
+      }
+
+      function shortDate(iso) {
+        if (!iso) return '';
+        const d = new Date(iso + 'T00:00:00');
+        return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' });
+      }
+
+      function getRoomTierPrice(room, tierKey) {
+        if (!room) return 0;
+        const t = (tierKey || '1d').toLowerCase();
+        if (t === '2d') return room.price2Day || (room.priceINR * 2);
+        if (t === '3d') return room.price3Day || (room.priceINR * 3);
+        if (t === '7d') return room.price7Day || (room.priceINR * 7);
+        return room.price1Day || room.priceINR || 0;
+      }
+
+      function getRoomTierDays(tierKey) {
+        const t = (tierKey || '1d').toLowerCase();
+        if (t === '2d') return 2;
+        if (t === '3d') return 3;
+        if (t === '7d') return 7;
+        return 1;
+      }
+
+      function getDiscountPercent(mrp, price) {
+        return Math.max(5, Math.round(((mrp - price) / mrp) * 100));
+      }
+
+      window.showToast = function (msg) {
+        const wrap = document.getElementById('toast-wrap');
+        if (!wrap) return;
+        const el = document.createElement('div');
+        el.className = 'toast-item';
+        el.innerHTML = '<span style="color:#C8A252;">✦</span><span>' + msg + '</span>';
+        wrap.appendChild(el);
+        setTimeout(function () {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s';
+          setTimeout(function () { el.remove(); }, 250);
+        }, 2400);
+      };
+
+      function updateBadges() {
+        document.getElementById('badge-wishlist').textContent = state.wishlist.length;
+        const activeCount = state.bookings.filter(function (b) { return String(b.status || '').toUpperCase() !== 'LOCKED_PAYMENT'; }).length;
+        document.getElementById('badge-bookings').textContent = activeCount;
+      }
+
+      /* ------------------------------------------------------------------- */
+      /* 5. STAY BAR, FILTERS, SORT & VIEW CONTROLS                          */
+      /* ------------------------------------------------------------------- */
+      window.handleStayChange = function () {
+        const cin = document.getElementById('stay-checkin').value;
+        const cout = document.getElementById('stay-checkout').value;
+        const _gEl = document.getElementById('stay-guests'); if (_gEl && !_gEl.value) _gEl.selectedIndex = 0; state.guests = _gEl ? _gEl.value : '1 Adult, 0 Children';
+
+        if (cin && cout) {
+          const diff = Math.round((new Date(cout) - new Date(cin)) / 86400000);
+          if (diff >= 1 && diff <= 21) {
+            state.checkin = cin;
+            state.checkout = cout;
+            state.nights = diff;
+          } else if (diff > 21) {
+            showToast('Maximum stay duration is 21 nights.');
+            document.getElementById('stay-checkout').value = state.checkout;
+            return;
+          } else {
+            showToast('Check-out date must be at least 1 night after check-in.');
+            document.getElementById('stay-checkout').value = state.checkout;
+            return;
+          }
+        }
+
+        document.getElementById('nights-pill').textContent = state.nights + (state.nights === 1 ? ' Night' : ' Nights');
+        renderRooms();
+        if (state.activeCheckout) renderCheckoutModal();
+      };
+
+      window.setRoomFilter = function (f) {
+        state.filter = f;
+        document.querySelectorAll('#room-strip-tabs .strip-tab-item').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-stab') === f);
+        });
+        renderRooms();
+      };
+
+      window.setRoomSort = function (val) {
+        state.sort = val;
+        renderRooms();
+      };
+
+      window.setViewMode = function (mode) {
+        state.viewMode = mode;
+        document.getElementById('btn-view-list').classList.toggle('active', mode === 'list');
+        document.getElementById('btn-view-grid').classList.toggle('active', mode === 'grid');
+        renderRooms();
+      };
+
+      window.selectRoomTier = function (roomId, tierKey, e) {
+        if (e) e.stopPropagation();
+        state.tiers[roomId] = tierKey;
+        renderRooms();
+      };
+
+      window.toggleRoomWishlist = function (roomId, e) {
+        if (e) e.stopPropagation();
+        const idx = state.wishlist.indexOf(roomId);
+        const rm = ROOMS.find(function (r) { return String(r.id) === String(roomId); });
+        if (idx === -1) {
+          state.wishlist.push(roomId);
+          showToast('Saved "' + (rm ? rm.name : 'Room') + '" to Wishlist');
+        } else {
+          state.wishlist.splice(idx, 1);
+          showToast('Removed from Wishlist');
+        }
+        persist();
+        updateBadges();
+        renderRooms();
+        if (state.activeDrawer === 'wishlist') renderDrawer();
+      };
+
+      /* ------------------------------------------------------------------- */
+      /* 6. RENDER FULL-WIDTH UNIFORM ROOM CARDS (LIST & 2-COL GRID)         */
+      /* ------------------------------------------------------------------- */
+      function getFilteredRooms() {
+        let list = ROOMS.filter(function (r) {
+          if (state.filter === 'all') return true;
+          return r.filterTags && r.filterTags.indexOf(state.filter) !== -1;
+        });
+
+        if (state.sort === 'price-asc') {
+          list.sort(function (a, b) {
+            return getRoomTierPrice(a, state.tiers[a.id] || '1d') - getRoomTierPrice(b, state.tiers[b.id] || '1d');
+          });
+        } else if (state.sort === 'price-desc') {
+          list.sort(function (a, b) {
+            return getRoomTierPrice(b, state.tiers[b.id] || '1d') - getRoomTierPrice(a, state.tiers[a.id] || '1d');
+          });
+        } else if (state.sort === 'size-desc') {
+          list.sort(function (a, b) { return b.sqft - a.sqft; });
+        }
+
+        return list;
+      }
+
+      function renderRooms() {
+        const container = document.getElementById('rooms-container');
+        if (!container) return;
+
+        if (ROOMS.length === 0) {
+          document.getElementById('result-count').innerHTML = 'Showing <span>0</span> of 0 rooms';
+          if (!isRoomsLoaded) {
+            container.innerHTML = (
+              '<div class="empty-card" style="padding:52px 20px;text-align:center;grid-column:1/-1;">' +
+              '<div style="display:inline-block;width:32px;height:32px;border:3px solid var(--border);border-top-color:var(--pine);border-radius:50%;animation:spin 0.8s linear infinite;"></div>' +
+              '<h3 style="font-family:var(--font-sans);font-weight:700;margin:14px 0 6px 0;font-size:17px;color:#111827;">Loading rooms...</h3>' +
+              '</div>'
+            );
+          } else {
+            const safeHotelName = (CURRENT_HOTEL && CURRENT_HOTEL.name)
+              ? CURRENT_HOTEL.name.replace(/\b\w/g, function (c) { return c.toUpperCase(); })
+              : 'This hotel';
+            container.innerHTML = (
+              '<div class="empty-card" style="grid-column:1/-1;">' +
+              '<div class="empty-icon-box">' +
+              '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+              '<path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 13v.01M9 17v.01"></path>' +
+              '</svg>' +
+              '</div>' +
+              '<h3 style="font-family:var(--font-sans);font-weight:800;margin:0 0 8px 0;font-size:20px;color:#111827;">No Rooms Listed Yet</h3>' +
+              '<p style="font-size:13.5px;color:var(--muted);margin:0 0 20px 0;max-width:440px;margin-left:auto;margin-right:auto;line-height:1.55;">' +
+              safeHotelName + ' has not added any rooms yet. Please check back later or explore other verified hotels.</p>' +
+              '<a href="hotels.html" class="btn btn-pine">&larr; Browse All Hotels</a>' +
+              '</div>'
+            );
+          }
+          return;
+        }
+
+        const list = getFilteredRooms();
+        document.getElementById('result-count').innerHTML = 'Showing <span>' + list.length + '</span> of ' + ROOMS.length + ' rooms';
+
+        if (list.length === 0) {
+          container.innerHTML = (
+            '<div class="empty-card" style="grid-column:1/-1;">' +
+            '<h3 style="font-family:var(--font-sans);font-weight:800;margin:0 0 8px 0;color:#111827;">No rooms match this filter</h3>' +
+            '<p style="font-size:13px;color:var(--muted);margin:0 0 18px 0;">Clear your filter to explore all available rooms at ' + CURRENT_HOTEL.name + '.</p>' +
+            '<button type="button" class="btn btn-pine" onclick="setRoomFilter(\'all\')">Show All Rooms</button>' +
+            '</div>'
+          );
+          return;
+        }
+
+        if (state.viewMode === 'list') {
+          container.innerHTML = '<div class="rooms-list">' + list.map(renderListCard).join('') + '</div>';
+        } else {
+          container.innerHTML = '<div class="rooms-grid">' + list.map(renderGridCard).join('') + '</div>';
+        }
+      }
+
+      window.selectRoomDuration = function (roomId, nights, event) {
+        if (event) event.stopPropagation();
+        state.selectedNights[roomId] = nights;
+        state.nights = nights;
+        const nightPill = document.getElementById('nights-pill');
+        if (nightPill) nightPill.textContent = nights + (nights === 1 ? ' Day / Night' : ' Days / Nights');
+        renderRooms();
+        const rdModal = document.getElementById('room-details-modal');
+        if (rdModal && rdModal.classList.contains('open')) {
+          renderRoomDetailsModal(roomId);
+        }
+      };
+
+      function renderListCard(r) {
+        const p1 = Number(r.price1Day || r.priceINR || 510);
+        const p2 = Number(r.price2Day || Math.round(p1 * 1.95) || 1000);
+        const p3 = Number(r.price3Day || Math.round(p1 * 2.75) || 1400);
+        const p7 = Number(r.price7Day || Math.round(p1 * 5.75) || 2940);
+
+        const nights = state.selectedNights[r.id] || 1;
+        let currentPrice = p1;
+        if (nights === 2) currentPrice = p2;
+        else if (nights === 3) currentPrice = p3;
+        else if (nights === 7) currentPrice = p7;
+
+        const mrpCurrent = Math.round(currentPrice * 1.35);
+        const disc = getDiscountPercent(mrpCurrent, currentPrice);
+        const isSaved = state.wishlist.some(function (wId) { return String(wId) === String(r.id); });
+        const heartFill = isSaved ? '#E11D48' : 'none';
+        const heartStroke = isSaved ? '#E11D48' : '#111827';
+        const sqftVal = r.sqft ? r.sqft.toLocaleString('en-IN') : '340';
+        const viewVal = r.viewLabel || 'Courtyard & City View';
+        const amenitiesArr = Array.isArray(r.amenities) ? r.amenities : ['Free Wi-Fi', 'Attached Modern Bathroom', '24/7 Geyser / Hot Water', 'Daily Housekeeping'];
+
+        return (
+          '<article class="room-card-list">' +
+          '<div class="room-media" onclick="openRoomDetailsModal(\'' + r.id + '\')">' +
+          '<img src="' + r.image + '" alt="' + r.name + '" loading="lazy" onerror="this.src=\'assets/hotel_card_room.jpg\'" />' +
+          '<span class="urgency-badge ' + (r.urgencyHot ? 'urgency-hot' : 'urgency-calm') + '">' + r.urgency + '</span>' +
+          '<button type="button" class="heart-btn" onclick="toggleRoomWishlist(\'' + r.id + '\', event)" aria-label="Save room to wishlist">' +
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="' + heartFill + '" stroke="' + heartStroke + '" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>' +
+          '</button>' +
+          '<span class="size-view-pill">' + sqftVal + ' sq ft &middot; ' + viewVal + '</span>' +
+          '</div>' +
+
+          '<div class="room-info">' +
+          '<div>' +
+          '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+          '<span class="cat-tag">' + (r.category || 'Standard Non-AC Room') + '</span>' +
+          getRoomRatingBadgeHtml(r) +
+          '</div>' +
+          '<h2 class="room-title" onclick="openRoomDetailsModal(\'' + r.id + '\')">' + r.name + '</h2>' +
+          '<div class="room-specs">' +
+          '<span>' + sqftVal + ' sq ft</span>' +
+          '<span>&bull;</span>' +
+          '<span>' + (r.bed || '1 Queen / King Bed') + '</span>' +
+          '<span>&bull;</span>' +
+          '<span>' + (r.maxGuests || 'Max 4 Guests') + '</span>' +
+          '</div>' +
+          '<div class="amenity-chips">' +
+          amenitiesArr.slice(0, 4).map(function (a) { return '<span class="a-chip">' + a + '</span>'; }).join('') +
+          '</div>' +
+          '<div class="room-cancellation-strip" style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--success);margin-top:8px;">' +
+          '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polyline points="20 6 9 17 4 12"></polyline></svg>' +
+          '<span>Free cancellation within 24 hours during booking</span>' +
+          '</div>' +
+          '</div>' +
+
+          '<div class="info-bottom-row">' +
+          '<div class="stay-tier-pills">' +
+          '<button type="button" class="tier-chip' + (nights === 1 ? ' active' : '') + '" onclick="selectRoomDuration(\'' + r.id + '\', 1, event)"><strong>1 Day</strong> <span>' + formatINR(p1) + '</span></button>' +
+          '<button type="button" class="tier-chip' + (nights === 2 ? ' active' : '') + '" onclick="selectRoomDuration(\'' + r.id + '\', 2, event)"><strong>2 Days</strong> <span>' + formatINR(p2) + '</span></button>' +
+          '<button type="button" class="tier-chip' + (nights === 3 ? ' active' : '') + '" onclick="selectRoomDuration(\'' + r.id + '\', 3, event)"><strong>3 Days</strong> <span>' + formatINR(p3) + '</span></button>' +
+          '<button type="button" class="tier-chip' + (nights === 7 ? ' active' : '') + '" onclick="selectRoomDuration(\'' + r.id + '\', 7, event)"><strong>7 Days</strong> <span>' + formatINR(p7) + '</span></button>' +
+          '</div>' +
+          '<button type="button" class="details-link" onclick="openRoomDetailsModal(\'' + r.id + '\')">Room Details &rarr;</button>' +
+          '</div>' +
+          '</div>' +
+
+          '<div class="room-action-col">' +
+          '<span class="plan-indicator">Verified Partner</span>' +
+          '<div>' +
+          '<div class="mrp-row">' +
+          '<span class="price-mrp">' + formatINR(mrpCurrent) + '</span>' +
+          '<span class="disc-pill">' + disc + '% OFF</span>' +
+          '</div>' +
+          '<span class="price-nightly">' + formatINR(currentPrice) + '</span>' +
+          '<span class="price-unit">for ' + nights + ' ' + (nights === 1 ? 'day' : 'days') + '</span>' +
+          '<span class="price-subtotal">Total: ' + formatINR(currentPrice) + ' &bull; ' + getHotelGstTag(p1) + '</span>' +
+          '</div>' +
+          '<button type="button" class="btn btn-pine book-room-btn" onclick="openCheckoutModal(\'' + r.id + '\')">Book Room</button>' +
+          '</div>' +
+          '</article>'
+        );
+      }
+
+      function renderGridCard(r) {
+        const p1 = Number(r.price1Day || r.priceINR || 510);
+        const p2 = Number(r.price2Day || Math.round(p1 * 1.95) || 1000);
+        const p3 = Number(r.price3Day || Math.round(p1 * 2.75) || 1400);
+        const p7 = Number(r.price7Day || Math.round(p1 * 5.75) || 2940);
+
+        const nights = state.selectedNights[r.id] || 1;
+        let currentPrice = p1;
+        if (nights === 2) currentPrice = p2;
+        else if (nights === 3) currentPrice = p3;
+        else if (nights === 7) currentPrice = p7;
+
+        const mrpCurrent = Math.round(currentPrice * 1.35);
+        const disc = getDiscountPercent(mrpCurrent, currentPrice);
+        const isSaved = state.wishlist.some(function (wId) { return String(wId) === String(r.id); });
+        const heartFill = isSaved ? '#E11D48' : 'none';
+        const heartStroke = isSaved ? '#E11D48' : '#111827';
+        const sqftVal = r.sqft ? r.sqft.toLocaleString('en-IN') : '340';
+        const viewVal = r.viewLabel || 'Courtyard & City View';
+        const amenitiesArr = Array.isArray(r.amenities) ? r.amenities : ['Free Wi-Fi', 'Attached Bath', 'Hot Water'];
+
+        return (
+          '<article class="room-card-grid">' +
+          '<div class="room-media" onclick="openRoomDetailsModal(\'' + r.id + '\')">' +
+          '<img src="' + r.image + '" alt="' + r.name + '" loading="lazy" onerror="this.src=\'assets/hotel_card_room.jpg\'" />' +
+          '<span class="urgency-badge ' + (r.urgencyHot ? 'urgency-hot' : 'urgency-calm') + '">' + r.urgency + '</span>' +
+          '<button type="button" class="heart-btn" onclick="toggleRoomWishlist(\'' + r.id + '\', event)" aria-label="Save room to wishlist">' +
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="' + heartFill + '" stroke="' + heartStroke + '" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>' +
+          '</button>' +
+          '<span class="size-view-pill">' + sqftVal + ' sq ft &middot; ' + viewVal + '</span>' +
+          '</div>' +
+
+          '<div class="grid-content">' +
+          '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">' +
+          '<span class="cat-tag">' + (r.category || 'Standard Non-AC Room') + '</span>' +
+          getRoomRatingBadgeHtml(r) +
+          '</div>' +
+          '<h2 class="room-title" onclick="openRoomDetailsModal(\'' + r.id + '\')">' + r.name + '</h2>' +
+          '<div class="room-specs">' +
+          '<span>' + (r.bed || '1 Queen / King Bed') + '</span>' +
+          '<span>&bull;</span>' +
+          '<span>' + (r.maxGuests || 'Max 4 Guests') + '</span>' +
+          '</div>' +
+          '<div class="amenity-chips" style="margin-bottom:8px;">' +
+          amenitiesArr.slice(0, 3).map(function (a) { return '<span class="a-chip">' + a + '</span>'; }).join('') +
+          '</div>' +
+          '<div class="room-cancellation-strip" style="display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--success);margin-bottom:10px;">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polyline points="20 6 9 17 4 12"></polyline></svg>' +
+          '<span>Free cancellation within 24 hours during booking</span>' +
+          '</div>' +
+          '<div class="stay-tier-pills" style="margin-bottom:10px;">' +
+          '<button type="button" class="tier-chip' + (nights === 1 ? ' active' : '') + '" onclick="selectRoomDuration(\'' + r.id + '\', 1, event)"><strong>1D</strong> <span>' + formatINR(p1) + '</span></button>' +
+          '<button type="button" class="tier-chip' + (nights === 2 ? ' active' : '') + '" onclick="selectRoomDuration(\'' + r.id + '\', 2, event)"><strong>2D</strong> <span>' + formatINR(p2) + '</span></button>' +
+          '<button type="button" class="tier-chip' + (nights === 3 ? ' active' : '') + '" onclick="selectRoomDuration(\'' + r.id + '\', 3, event)"><strong>3D</strong> <span>' + formatINR(p3) + '</span></button>' +
+          '<button type="button" class="tier-chip' + (nights === 7 ? ' active' : '') + '" onclick="selectRoomDuration(\'' + r.id + '\', 7, event)"><strong>7D</strong> <span>' + formatINR(p7) + '</span></button>' +
+          '</div>' +
+
+          '<div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:auto;padding-top:10px;border-top:1px solid var(--border);gap:10px;flex-wrap:wrap;">' +
+          '<div>' +
+          '<div class="mrp-row">' +
+          '<span class="price-mrp">' + formatINR(mrpCurrent) + '</span>' +
+          '<span class="disc-pill">' + disc + '% OFF</span>' +
+          '</div>' +
+          '<span class="price-nightly">' + formatINR(currentPrice) + '</span>' +
+          '<span class="price-unit" style="display:block;font-size:11px;color:var(--muted);">for ' + nights + ' ' + (nights === 1 ? 'day' : 'days') + ' &bull; ' + getHotelGstTag(p1) + '</span>' +
+          '</div>' +
+          '<div style="display:flex;gap:8px;align-items:center;">' +
+          '<button type="button" class="details-link" onclick="openRoomDetailsModal(\'' + r.id + '\')">Details</button>' +
+          '<button type="button" class="btn btn-pine btn-rect" onclick="openCheckoutModal(\'' + r.id + '\')">Book</button>' +
+          '</div>' +
+          '</div>' +
+          '</div>' +
+          '</article>'
+        );
+      }
+
+      /* ------------------------------------------------------------------- */
+      /* 7. ROOM DETAILS MODAL                                               */
+      /* ------------------------------------------------------------------- */
+      window.openRoomDetailsModal = function (roomId) {
+        const r = ROOMS.find(function (x) { return String(x.id) === String(roomId); });
+        if (!r) return;
+        renderRoomDetailsModal(r.id);
+        const modal = document.getElementById('room-details-modal');
+        if (modal) modal.classList.add('open');
+      };
+
+      window.closeRoomDetailsModal = function () {
+        const modal = document.getElementById('room-details-modal');
+        if (modal) modal.classList.remove('open');
+      };
+
+      function renderRoomDetailsModal(roomId) {
+        const r = ROOMS.find(function (x) { return String(x.id) === String(roomId); });
+        if (!r) return;
+
+        const p1 = Number(r.price1Day || r.priceINR || 510);
+        const p2 = Number(r.price2Day || Math.round(p1 * 1.95) || 1000);
+        const p3 = Number(r.price3Day || Math.round(p1 * 2.75) || 1400);
+        const p7 = Number(r.price7Day || Math.round(p1 * 5.75) || 2940);
+
+        const nights = Number(state.selectedNights[r.id] || 1);
+        let currentPrice = p1;
+        if (nights === 2) currentPrice = p2;
+        else if (nights === 3) currentPrice = p3;
+        else if (nights === 7) currentPrice = p7;
+
+        const sqftVal = r.sqft ? r.sqft.toLocaleString('en-IN') : '340';
+        const viewVal = r.viewLabel || 'Courtyard & City View';
+
+        const eyebrowEl = document.getElementById('rd-eyebrow');
+        if (eyebrowEl) {
+          eyebrowEl.innerHTML = '<span style="color:#059669;font-weight:800;background:#ECFDF5;padding:2px 8px;border-radius:12px;margin-right:8px;">● AVAILABLE</span>' +
+            (r.category || 'Standard Non-AC Room') + ' &bull; ' + CURRENT_HOTEL.name + ' &bull; Verified Partner Listing';
+        }
+
+        const titleEl = document.getElementById('rd-title');
+        if (titleEl) titleEl.textContent = r.name;
+
+        const amenitiesList = (r.fullAmenities && r.fullAmenities.length > 0)
+          ? r.fullAmenities
+          : (r.amenities && r.amenities.length > 0 ? r.amenities : ['Free High-Speed Wi-Fi', 'Attached Modern Bathroom', '24/7 Geyser / Hot Water', 'Daily Housekeeping', 'Intercom & Room Service', '100% Power Backup']);
+
+        const bodyEl = document.getElementById('rd-body');
+        if (bodyEl) {
+          bodyEl.innerHTML = (
+            '<div class="details-grid">' +
+            '<div>' +
+            '<div style="height:220px;max-height:240px;border-radius:12px;overflow:hidden;margin-bottom:12px;background:#F8FAFC;border:1px solid var(--border);position:relative;display:flex;align-items:center;justify-content:center;">' +
+            '<img src="' + r.image + '" alt="' + r.name + '" style="width:100%;height:100%;object-fit:contain;" onerror="this.src=\'assets/hotel_card_room.jpg\'" />' +
+            '<span style="position:absolute;bottom:10px;left:10px;background:rgba(15,23,42,0.82);color:#fff;padding:4px 9px;border-radius:6px;font-size:11px;font-weight:600;">' + sqftVal + ' sq ft &bull; ' + viewVal + '</span>' +
+            '</div>' +
+
+            '<div style="background:var(--bg-mint);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:14px;">' +
+            '<div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--pine);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;">' +
+            '<span>Room Overview &amp; Specifications</span>' +
+            '<span style="font-size:11px;color:#059669;background:#ECFDF5;padding:2px 8px;border-radius:6px;font-weight:700;">1 Room Ready</span>' +
+            '</div>' +
+            '<div class="fare-row"><span>Accommodation</span><strong>' + (r.category || 'Standard Non-AC Room') + '</strong></div>' +
+            '<div class="fare-row"><span>Room Identifier</span><strong>' + (r.name.includes('Room') ? r.name.split('—')[0].trim() : 'Room 4') + '</strong></div>' +
+            '<div class="fare-row"><span>Bed Type</span><strong>' + (r.bed || '1 Queen / King Bed') + '</strong></div>' +
+            '<div class="fare-row"><span>Maximum Capacity</span><strong>' + (r.maxGuests || 'Max 4 Guests') + ' per room</strong></div>' +
+            '<div class="fare-row" style="margin-bottom:0;"><span>Schedule / Confirmation</span><strong style="color:var(--success);">All Dates Open (1h Auto-Confirm)</strong></div>' +
+            '</div>' +
+
+            '<div style="border:1px solid #BBF7D0;background:#F0FDF4;border-radius:12px;padding:14px 16px;">' +
+            '<div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:#166534;margin-bottom:6px;display:flex;align-items:center;gap:6px;">' +
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' +
+            '<span>Cancellation Policy</span>' +
+            '</div>' +
+            '<p style="font-size:12.5px;color:#14532D;line-height:1.55;margin:0 0 10px 0;font-weight:600;">Free cancellation within 24 hours during booking with 100% instant refund to original payment source.</p>' +
+            '<div style="border-top:1px dashed #86EFAC;padding-top:8px;">' +
+            '<div style="font-size:11px;font-weight:700;text-transform:uppercase;color:#374151;margin-bottom:3px;">Room Description</div>' +
+            '<p style="font-size:12px;color:#4B5563;line-height:1.55;margin:0;">' + (r.description || 'Original verified room at Hotel Bharat featuring comfortable queen/king bedding, attached modern bathroom with running hot water, and tranquil surroundings.') + '</p>' +
+            '</div>' +
+            '</div>' +
+            '</div>' +
+
+            '<div>' +
+            '<div style="background:var(--bg-mint);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:14px;">' +
+            '<div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--pine);margin-bottom:10px;">Pricing Structure &amp; Deals (Multi-tier)</div>' +
+            '<div class="fare-row"><span>&bull; 1 Day (Daily Rate)</span><strong>' + formatINR(p1) + ' <span style="font-size:11px;font-weight:500;color:var(--muted);">(' + getHotelGstTag(p1) + ')</span></strong></div>' +
+            '<div class="fare-row"><span>&bull; 2 Days Stay</span><strong>' + formatINR(p2) + ' <span style="font-size:11px;color:#059669;font-weight:600;">(Special Stay Discount)</span></strong></div>' +
+            '<div class="fare-row"><span>&bull; 3 Days Package</span><strong>' + formatINR(p3) + ' <span style="font-size:11px;color:#059669;font-weight:600;">(10% Stay Discount)</span></strong></div>' +
+            '<div class="fare-row" style="margin-bottom:0;"><span>&bull; 7 Days Weekly Deal</span><strong>' + formatINR(p7) + ' <span style="font-size:11px;color:#059669;font-weight:600;">(Special Weekly Discount)</span></strong></div>' +
+            '</div>' +
+
+            '<div style="background:var(--bg-mint);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:14px;">' +
+            '<div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--pine);margin-bottom:10px;">Included Amenities &amp; Facilities</div>' +
+            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">' +
+            amenitiesList.map(function (am) {
+              return '<div style="font-size:12px;color:#111827;display:flex;align-items:center;gap:6px;"><span style="color:#059669;font-weight:700;">✓</span><span>' + am + '</span></div>';
+            }).join('') +
+            '</div>' +
+            '</div>' +
+
+            '<div style="background:#FFFFFF;border:1.5px solid var(--pine);border-radius:14px;padding:14px 16px;">' +
+            '<div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:var(--pine);margin-bottom:8px;">Select Duration &amp; Book</div>' +
+            '<div class="stay-tier-pills" style="margin-bottom:12px;width:100%;">' +
+            '<button type="button" class="tier-chip' + (nights === 1 ? ' active' : '') + '" onclick="selectRoomDuration(\'' + r.id + '\', 1, event)"><strong>1 Day</strong> <span>' + formatINR(p1) + '</span></button>' +
+            '<button type="button" class="tier-chip' + (nights === 2 ? ' active' : '') + '" onclick="selectRoomDuration(\'' + r.id + '\', 2, event)"><strong>2 Days</strong> <span>' + formatINR(p2) + '</span></button>' +
+            '<button type="button" class="tier-chip' + (nights === 3 ? ' active' : '') + '" onclick="selectRoomDuration(\'' + r.id + '\', 3, event)"><strong>3 Days</strong> <span>' + formatINR(p3) + '</span></button>' +
+            '<button type="button" class="tier-chip' + (nights === 7 ? ' active' : '') + '" onclick="selectRoomDuration(\'' + r.id + '\', 7, event)"><strong>7 Days</strong> <span>' + formatINR(p7) + '</span></button>' +
+            '</div>' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:10px;border-top:1px dashed var(--border);">' +
+            '<div>' +
+            '<div id="rd-duration-price" style="font-size:22px;font-weight:800;color:var(--pine);line-height:1.1;">' + formatINR(currentPrice) + '<span style="font-size:11.5px;font-weight:500;color:var(--muted);"> for ' + nights + ' ' + (nights === 1 ? 'day' : 'days') + '</span></div>' +
+            '<div id="rd-duration-sub" style="font-size:11.5px;color:#059669;font-weight:700;margin-top:2px;">Calculating backend total...</div>' +
+            '</div>' +
+            '<button type="button" class="btn btn-pine btn-rect" style="border-radius:3px;padding:10px 18px;font-size:13px;font-weight:700;" onclick="closeRoomDetailsModal(); openCheckoutModal(\'' + r.id + '\');">Book Room Now &rarr;</button>' +
+            '</div>' +
+            '</div>' +
+            '</div>' +
+            '</div>'
+          );
+        }
+
+        const refId = Number(r.backendRoomId || r.id || 0);
+        if (window.api && typeof window.api.calculatePrice === 'function' && refId > 0) {
+          const reqId = String(r.id) + ':' + nights;
+          state._lastPriceQuoteReq = reqId;
+          window.api.calculatePrice({
+            bookingType: 'HOTEL',
+            referenceId: refId,
+            partnerId: Number(CURRENT_HOTEL.partnerId || 0),
+            nights: nights,
+            couponCode: state.selectedCouponCode || ''
+          }).then(function (res) {
+            if (state._lastPriceQuoteReq !== reqId) return;
+            const priceEl = document.getElementById('rd-duration-price');
+            const subEl = document.getElementById('rd-duration-sub');
+            if (res && res.success && res.data && typeof res.data.verifiedTotal === 'number') {
+              const pFee = Number(res.data.platformFee || 28);
+              if (priceEl) {
+                priceEl.innerHTML = formatINR(res.data.verifiedTotal) + '<span style="font-size:11.5px;font-weight:500;color:var(--muted);"> for ' + nights + ' ' + (nights === 1 ? 'day' : 'days') + '</span>';
+              }
+              if (subEl) {
+                subEl.textContent = '✓ Backend verified total (incl. ₹' + Math.round(pFee) + ' platform fee)';
+              }
+            } else if (subEl) {
+              subEl.textContent = '✓ Room tariff for ' + nights + ' ' + (nights === 1 ? 'day' : 'days');
+            }
+          }).catch(function () {
+            const subEl = document.getElementById('rd-duration-sub');
+            if (subEl) subEl.textContent = '✓ Room tariff for ' + nights + ' ' + (nights === 1 ? 'day' : 'days');
+          });
+        }
+      }
+      window.renderRoomDetailsModal = renderRoomDetailsModal;
+
+      /* ------------------------------------------------------------------- */
+      /* 8. DYNAMIC COUPONS MATCHING ANDROID HOTEL_DETAIL_ACTIVITY           */
+      /* ------------------------------------------------------------------- */
+      let HOTEL_COUPONS = [];
+
+      async function fetchCouponsForHotel(partnerId, hotelName) {
+        HOTEL_COUPONS = [];
+        CHECKOUT_COUPONS = [];
+        try {
+          if (window.api && typeof window.api.getCoupons === 'function') {
+            const res = await window.api.getCoupons(partnerId, hotelName);
+            if (res && res.success && Array.isArray(res.data)) {
+              HOTEL_COUPONS = res.data;
+              CHECKOUT_COUPONS = HOTEL_COUPONS
+                .filter(c => !c.status || c.status === 'ACTIVE')
+                .map(cp => ({
+                  code: cp.couponCode,
+                  label: cp.couponCode + ' (' + (cp.discountType === 'PERCENTAGE' ? (cp.discountValue + '% off') : ('₹' + Math.round(cp.discountValue) + ' off')) + ')',
+                  type: cp.discountType === 'PERCENTAGE' ? 'percent' : 'flat',
+                  value: Number(cp.discountValue || 0),
+                  cap: Number(cp.maxDiscountLimit || 0),
+                  minNights: 1
+                }));
+            }
+          }
+        } catch (e) {
+          console.warn('Coupon fetch error:', e);
+        }
+        renderHotelOffers();
+        if (state.activeCheckout) renderCheckoutModal();
+      }
+
+      function renderHotelOffers() {
+        const card = document.getElementById('cardHotelCoupons');
+        const container = document.getElementById('layoutCouponPillsContainer');
+        if (!card || !container) return;
+
+        const activeList = (HOTEL_COUPONS || []).filter(c => !c.status || c.status === 'ACTIVE');
+        if (activeList.length === 0) {
+          card.style.display = 'none';
+          return;
+        }
+
+        card.style.display = 'block';
+        container.innerHTML = activeList.map(cp => {
+          const isSel = state.selectedCouponCode === cp.couponCode;
+          const badge = cp.discountType === 'PERCENTAGE'
+            ? (cp.discountValue + '% OFF')
+            : ('Flat ₹' + Math.round(cp.discountValue) + ' OFF');
+          const sub = cp.minBookingAmount > 0
+            ? ('Min booking ₹' + Math.round(cp.minBookingAmount))
+            : 'Valid on stays';
+
+          return (
+            '<div class="hotel-coupon-ticket' + (isSel ? ' active' : '') + '" onclick="selectHotelOffer(\'' + cp.couponCode + '\')">' +
+            '<div style="display:flex;align-items:center;gap:8px;">' +
+            '<span style="font-weight:800;font-size:12.5px;color:#0284C7;">' + cp.couponCode + '</span>' +
+            '<span style="background:#ECFDF5;border:1px solid #A7F3D0;color:#059669;font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;">' + badge + '</span>' +
+            '<button type="button" style="background:#F1F5F9;border:1px solid #CBD5E1;color:#475569;font-size:10px;font-weight:700;padding:2px 8px;border-radius:3px;cursor:pointer;" onclick="copyHotelOffer(\'' + cp.couponCode + '\', event)">Copy</button>' +
+            '</div>' +
+            '<div style="font-size:10.5px;color:#64748B;margin-top:2px;">' + sub + '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      window.selectHotelOffer = function (code) {
+        if (state.selectedCouponCode === code) {
+          state.selectedCouponCode = '';
+          showToast('Coupon ' + code + ' deselected');
+        } else {
+          state.selectedCouponCode = code;
+          showToast('Coupon ' + code + ' selected! Applied at checkout.');
+        }
+        renderHotelOffers();
+      };
+
+      window.copyHotelOffer = function (code, e) {
+        if (e) e.stopPropagation();
+        state.selectedCouponCode = code;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).catch(() => { });
+        }
+        showToast('Coupon ' + code + ' copied to clipboard!');
+        renderHotelOffers();
+      };
+
+      /* ------------------------------------------------------------------- */
+      /* 9. BOOKING CHECKOUT REDIRECT & MODAL                                */
+      /* ------------------------------------------------------------------- */
+      window.openCheckoutModal = function (roomId) {
+        const r = ROOMS.find(function (x) { return String(x.id) === String(roomId); });
+        if (!r) return;
+
+        const nights = Number(state.selectedNights[r.id] || 1);
+        const hotelId = CURRENT_HOTEL.id || 'hotel-live-3';
+        const partnerId = CURRENT_HOTEL.partnerId || '';
+        const hotelName = CURRENT_HOTEL.name || 'Hotel Bharat';
+        const city = CURRENT_HOTEL.city || 'Kalna, West Bengal';
+        const roomType = r.category || r.roomType || 'Standard Non-AC Room';
+        const p1 = Number(r.price1Day || r.priceINR || 510);
+        const p2 = Number(r.price2Day || Math.round(p1 * 1.95) || 1000);
+        const p3 = Number(r.price3Day || Math.round(p1 * 2.75) || 1400);
+        const p7 = Number(r.price7Day || Math.round(p1 * 5.75) || 2940);
+
+        const roomImg = r.image || 'assets/hotel_card_room.jpg';
+        try {
+          sessionStorage.setItem('bys_checkout_image', roomImg);
+        } catch (e) { }
+        const safeUrlImg = roomImg.indexOf('data:') === 0 ? 'assets/hotel_card_room.jpg' : roomImg;
+
+        const _pad2 = function (n) { return String(n).padStart(2, '0'); };
+        const _toLocalISO = function (d) { return d.getFullYear() + '-' + _pad2(d.getMonth() + 1) + '-' + _pad2(d.getDate()); };
+        const _tom = new Date();
+        _tom.setHours(0, 0, 0, 0);
+        _tom.setDate(_tom.getDate() + 1);
+        const checkinStr = state.checkin || _toLocalISO(_tom);
+        let checkoutStr = state.checkout || '';
+        try {
+          const _parts = String(checkinStr).split('-').map(Number);
+          if (_parts.length === 3 && !isNaN(_parts[0]) && !isNaN(_parts[1]) && !isNaN(_parts[2])) {
+            const _cinLocal = new Date(_parts[0], _parts[1] - 1, _parts[2]);
+            _cinLocal.setDate(_cinLocal.getDate() + nights);
+            checkoutStr = _toLocalISO(_cinLocal);
+          }
+        } catch (e) { }
+        const _guestNum = parseInt(state.guests, 10) || 1;
+
+        const checkoutUrl = 'hotel-checkout.html?hotelId=' + encodeURIComponent(hotelId) +
+          '&partnerId=' + encodeURIComponent(partnerId) +
+          '&hotelName=' + encodeURIComponent(hotelName) +
+          '&city=' + encodeURIComponent(city) +
+          '&roomId=' + encodeURIComponent(r.backendRoomId || r.id) +
+          '&roomName=' + encodeURIComponent(r.name) +
+          '&roomType=' + encodeURIComponent(roomType) +
+          '&image=' + encodeURIComponent(safeUrlImg) +
+          '&p1=' + p1 +
+          '&p2=' + p2 +
+          '&p3=' + p3 +
+          '&p7=' + p7 +
+          '&adv=' + Number(r.advancePaymentAmount || 0) +
+          '&checkin=' + encodeURIComponent(checkinStr) +
+          '&checkout=' + encodeURIComponent(checkoutStr) +
+          '&guests=' + encodeURIComponent(_guestNum) +
+          '&nights=' + encodeURIComponent(nights) +
+          (state.selectedCouponCode ? ('&coupon=' + encodeURIComponent(state.selectedCouponCode)) : '');
+
+        window.location.href = checkoutUrl;
+      };
+
+      window.closeCheckoutModal = function () {
+        state.activeCheckout = null;
+        document.getElementById('checkout-modal').classList.remove('open');
+      };
+
+      function syncCheckoutForm() {
+        const c = state.activeCheckout;
+        if (!c) return;
+        const n = document.getElementById('chk-name');
+        const p = document.getElementById('chk-phone');
+        const e = document.getElementById('chk-email');
+        const q = document.getElementById('chk-req');
+        const m = document.getElementById('chk-manual-promo');
+        if (n) c.guestName = n.value;
+        if (p) c.guestPhone = p.value;
+        if (e) c.guestEmail = e.value;
+        if (q) c.requests = q.value;
+        if (m) c.manualPromo = m.value;
+      }
+
+      window.setCheckoutTier = function (tierKey) {
+        if (!state.activeCheckout) return;
+        syncCheckoutForm();
+        state.activeCheckout.tier = tierKey;
+        state.tiers[state.activeCheckout.roomId] = tierKey;
+        renderRooms();
+        renderCheckoutModal();
+      };
+
+      window.stepCheckoutQty = function (delta) {
+        if (!state.activeCheckout) return;
+        syncCheckoutForm();
+        state.activeCheckout.qty = Math.max(1, Math.min(5, state.activeCheckout.qty + delta));
+        renderCheckoutModal();
+      };
+
+      window.toggleCheckoutCoupon = function (code) {
+        if (!state.activeCheckout) return;
+        syncCheckoutForm();
+        const def = CHECKOUT_COUPONS.find(function (x) { return x.code === code; });
+        if (!def) return;
+
+        if (state.activeCheckout.coupon === code) {
+          state.activeCheckout.coupon = '';
+          showToast('Coupon ' + code + ' removed');
+        } else {
+          state.activeCheckout.coupon = code;
+          showToast('Coupon ' + code + ' applied!');
+        }
+        renderCheckoutModal();
+      };
+
+      window.applyManualCheckoutPromo = function () {
+        if (!state.activeCheckout) return;
+        syncCheckoutForm();
+        const code = (state.activeCheckout.manualPromo || '').trim().toUpperCase();
+        const def = CHECKOUT_COUPONS.find(function (x) { return x.code === code; });
+        if (!def) {
+          showToast('Invalid coupon code. Try SAVE20.');
+          return;
+        }
+        state.activeCheckout.coupon = code;
+        state.activeCheckout.manualPromo = '';
+        showToast('Promo code ' + code + ' applied!');
+        renderCheckoutModal();
+      };
+
+      window.removeCheckoutCoupon = function () {
+        if (!state.activeCheckout) return;
+        syncCheckoutForm();
+        state.activeCheckout.coupon = '';
+        showToast('Coupon removed');
+        renderCheckoutModal();
+      };
+
+      window.setCheckoutPay = function (method) {
+        if (!state.activeCheckout) return;
+        syncCheckoutForm();
+        state.activeCheckout.payment = method;
+        renderCheckoutModal();
+      };
+
+      function calculateCheckoutFare() {
+        const c = state.activeCheckout;
+        const r = ROOMS.find(function (x) { return String(x.id) === String(c.roomId); });
+        const roomCharges = (r ? r.priceINR : 510) * c.qty * state.nights;
+        const subtotal = roomCharges;
+
+        let discount = 0;
+        const def = CHECKOUT_COUPONS.find(function (x) { return x.code === c.coupon; });
+        if (def) {
+          discount = def.type === 'percent'
+            ? Math.min(def.cap, Math.round(subtotal * (def.value / 100)))
+            : Math.min(subtotal, def.value);
+        }
+
+        const taxable = Math.max(0, subtotal - discount);
+        const _srv = (window.bysGstClient && window.bysGstClient.getLastBreakdown && window.bysGstClient.getLastBreakdown()) || null;
+        const gst = _srv && String(_srv.bookingType).toUpperCase() === 'HOTEL' ? Math.round(Number(_srv.supplierGstAmount || 0) + Number(_srv.platformGstAmount || 0) + Number(_srv.platformFee || 0)) : 0;
+        return {
+          room: r,
+          roomCharges: roomCharges,
+          discount: discount,
+          gst: gst,
+          grandTotal: (_srv && String(_srv.bookingType).toUpperCase() === 'HOTEL' && Number(_srv.taxableValue) === taxable) ? Math.round(Number(_srv.grandTotal)) : (taxable + gst)
+        };
+      }
+
+      window.submitRoomBooking = async function (e) {
+        e.preventDefault();
+        if (!window.api || !window.api.requireLoginOrRedirect()) return;
+        const c = state.activeCheckout;
+        if (!c) return;
+        syncCheckoutForm();
+
+        const fare = calculateCheckoutFare();
+        const bid = '#BYS-H-' + Math.floor(1000 + Math.random() * 8999);
+        const booking = {
+          bookingId: bid,
+          hotelId: CURRENT_HOTEL.id,
+          hotelName: CURRENT_HOTEL.name,
+          city: CURRENT_HOTEL.city,
+          roomName: fare.room.name,
+          tierLabel: (c.tier || '1d').toUpperCase() + ' Package (' + getRoomTierDays(c.tier) + ' Days)',
+          qty: c.qty,
+          checkin: state.checkin,
+          checkout: state.checkout,
+          nights: state.nights,
+          guests: state.guests,
+          guestName: c.guestName,
+          guestPhone: c.guestPhone,
+          guestEmail: c.guestEmail,
+          requests: c.requests,
+          payment: c.payment,
+          total: fare.grandTotal,
+          status: 'Confirmed',
+          createdAt: new Date().toISOString()
+        };
+
+        if (window.api && typeof window.api.createBooking === 'function') {
+          try {
+            await window.api.createBooking({
+              bookingType: 'HOTEL',
+              targetId: fare.room.backendRoomId || 4,
+              hotelName: CURRENT_HOTEL.name,
+              roomType: fare.room.name,
+              checkInDate: state.checkin,
+              checkOutDate: state.checkout,
+              nights: state.nights,
+              guestsCount: c.qty * 2,
+              totalAmount: fare.grandTotal,
+              paymentMethod: c.payment,
+              status: 'CONFIRMED'
+            });
+          } catch (err) {
+            console.warn('Backend booking sync notice:', err);
+          }
+        }
+
+        state.bookings.unshift(booking);
+        c.booking = booking;
+        c.step = 'confirmed';
+        persist();
+        updateBadges();
+        renderCheckoutModal();
+        showToast('Reservation ' + bid + ' confirmed!');
+      };
+
+      function renderCheckoutModal() {
+        const c = state.activeCheckout;
+        if (!c) return;
+        const fare = calculateCheckoutFare();
+        const r = fare.room;
+        const body = document.getElementById('chk-body');
+
+        if (c.step === 'confirmed' && c.booking) {
+          const b = c.booking;
+          document.getElementById('chk-eyebrow').textContent = 'Instant Confirmation · Voucher Generated';
+          document.getElementById('chk-title').textContent = 'Booking Confirmed!';
+
+          body.innerHTML = (
+            '<div style="text-align:center;max-width:520px;margin:0 auto;padding:8px 0;">' +
+            '<div style="width:56px;height:56px;border-radius:50%;background:var(--pine-tint);color:var(--pine);display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 12px;">✓</div>' +
+            '<div style="font-family:monospace;font-size:13px;font-weight:700;display:inline-block;padding:4px 12px;border-radius:8px;background:var(--pine);color:#fff;margin-bottom:8px;">' + b.bookingId + '</div>' +
+            '<h3 style="font-family:var(--font-sans);font-weight:800;font-size:24px;margin:0 0 6px;">Thank you, ' + b.guestName + '!</h3>' +
+            '<p style="font-size:13px;color:var(--muted);margin:0 0 18px;">Your hotel voucher has been emailed to <strong>' + b.guestEmail + '</strong> &amp; WhatsApp updates enabled for <strong>' + b.guestPhone + '</strong>.</p>' +
+
+            '<div style="text-align:left;background:var(--bg-mint);border:1px solid var(--border);border-radius:14px;padding:15px 16px;margin-bottom:18px;">' +
+            '<div style="font-size:11px;font-weight:700;color:var(--pine);text-transform:uppercase;">' + b.hotelName + ' &middot; ' + b.city + '</div>' +
+            '<div style="font-family:var(--font-sans);font-size:18px;font-weight:800;margin:3px 0 10px;">' + b.qty + '× ' + b.roomName + '</div>' +
+            '<div class="fare-row"><span>Rate Plan</span><strong>' + b.tierLabel + '</strong></div>' +
+            '<div class="fare-row"><span>Stay Dates</span><strong>' + shortDate(b.checkin) + ' – ' + shortDate(b.checkout) + ' (' + b.nights + 'N &middot; ' + b.guests + ')</strong></div>' +
+            '<div class="fare-row"><span>Payment Method</span><strong>' + b.payment + '</strong></div>' +
+            '<div class="fare-total" style="margin-bottom:0;"><span>Total Paid (incl. GST)</span><span style="font-size:20px;color:var(--pine);">' + formatINR(b.total) + '</span></div>' +
+            '</div>' +
+
+            '<div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">' +
+            '<button type="button" class="btn btn-pine" style="border-radius:3px;" onclick="closeCheckoutModal(); openDrawer(\'bookings\');">View in My Bookings</button>' +
+            '<button type="button" class="btn btn-outline" style="border-radius:3px;" onclick="closeCheckoutModal()">Back to Rooms</button>' +
+            '</div>' +
+            '</div>'
+          );
+          return;
+        }
+
+        document.getElementById('chk-eyebrow').textContent = CURRENT_HOTEL.name + ' · ' + CURRENT_HOTEL.partnerCode;
+        document.getElementById('chk-title').textContent = 'Complete Your Room Booking';
+
+        body.innerHTML = (
+          '<form class="checkout-grid" onsubmit="submitRoomBooking(event)">' +
+          '<div>' +
+          '<div style="display:flex;gap:13px;align-items:center;padding:12px;border-radius:12px;background:var(--bg-mint);border:1px solid var(--border);margin-bottom:14px;">' +
+          '<img src="' + r.image + '" alt="' + r.name + '" style="width:78px;height:64px;border-radius:9px;object-fit:cover;flex-shrink:0;" onerror="this.src=\'assets/hotel_card_room.jpg\'" />' +
+          '<div style="flex:1;min-width:0;">' +
+          '<div style="font-size:11px;font-weight:700;color:var(--pine);">' + shortDate(state.checkin) + ' – ' + shortDate(state.checkout) + ' &bull; ' + state.nights + (state.nights === 1 ? ' Night' : ' Nights') + ' &bull; ' + state.guests + '</div>' +
+          '<div style="font-family:var(--font-sans);font-size:17px;font-weight:800;color:#111827;margin-top:2px;">' + r.name + '</div>' +
+          '</div>' +
+          '</div>' +
+
+          '<div class="form-grid-2" style="margin-bottom:12px;">' +
+          '<div>' +
+          '<label class="field-label">Stay Duration Package</label>' +
+          '<div class="stay-tier-row" style="margin-bottom:0;">' +
+          '<button type="button" class="tier-pill' + (c.tier === '1d' ? ' active' : '') + '" onclick="setCheckoutTier(\'1d\')">1D &bull; ' + formatINR(getRoomTierPrice(r, '1d')) + '</button>' +
+          '<button type="button" class="tier-pill' + (c.tier === '2d' ? ' active' : '') + '" onclick="setCheckoutTier(\'2d\')">2D &bull; ' + formatINR(getRoomTierPrice(r, '2d')) + '</button>' +
+          '<button type="button" class="tier-pill' + (c.tier === '3d' ? ' active' : '') + '" onclick="setCheckoutTier(\'3d\')">3D &bull; ' + formatINR(getRoomTierPrice(r, '3d')) + '</button>' +
+          '<button type="button" class="tier-pill' + (c.tier === '7d' ? ' active' : '') + '" onclick="setCheckoutTier(\'7d\')">7D &bull; ' + formatINR(getRoomTierPrice(r, '7d')) + '</button>' +
+          '</div>' +
+          '</div>' +
+
+          '<div>' +
+          '<label class="field-label">Room Quantity</label>' +
+          '<div class="qty-stepper-box">' +
+          '<button type="button" class="qty-step-btn" onclick="stepCheckoutQty(-1)" aria-label="Decrease quantity">−</button>' +
+          '<strong style="font-size:13px;">' + c.qty + ' ' + (c.qty === 1 ? 'Room' : 'Rooms') + '</strong>' +
+          '<button type="button" class="qty-step-btn" onclick="stepCheckoutQty(1)" aria-label="Increase quantity">+</button>' +
+          '</div>' +
+          '</div>' +
+          '</div>' +
+
+          '<div class="form-grid-2">' +
+          '<div class="field-group">' +
+          '<label class="field-label" for="chk-name">Full Name *</label>' +
+          '<input id="chk-name" type="text" required class="field-input" placeholder="e.g., Milan Mandal" value="' + c.guestName + '" />' +
+          '</div>' +
+          '<div class="field-group">' +
+          '<label class="field-label" for="chk-phone">Phone Number *</label>' +
+          '<input id="chk-phone" type="tel" required class="field-input" placeholder="+91 98765 43210" value="' + c.guestPhone + '" />' +
+          '</div>' +
+          '</div>' +
+
+          '<div class="field-group">' +
+          '<label class="field-label" for="chk-email">Email Address *</label>' +
+          '<input id="chk-email" type="email" required class="field-input" placeholder="you@example.com" value="' + c.guestEmail + '" />' +
+          '</div>' +
+
+          '<div class="field-group" style="margin-bottom:0;">' +
+          '<label class="field-label" for="chk-req">Special Requests (Optional)</label>' +
+          '<textarea id="chk-req" rows="2" class="field-input" placeholder="Early check-in, extra pillow, quiet room...">' + c.requests + '</textarea>' +
+          '</div>' +
+          '</div>' +
+
+          '<div style="background:var(--bg-mint);border:1px solid var(--border);border-radius:14px;padding:16px;">' +
+          '<h4 style="font-family:var(--font-sans);font-weight:800;font-size:18px;margin:0 0 4px;">Fare Summary (INR)</h4>' +
+
+          '<div class="coupon-box">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+          '<span style="font-size:11px;font-weight:700;color:#111827;">Available Coupons (Tap to Apply):</span>' +
+          (c.coupon ? '<button type="button" style="border:none;background:none;color:var(--danger);font-size:11px;font-weight:700;cursor:pointer;" onclick="removeCheckoutCoupon()">Remove</button>' : '') +
+          '</div>' +
+          '<div class="coupon-strip">' +
+          (CHECKOUT_COUPONS.length > 0
+            ? CHECKOUT_COUPONS.map(function (cp) {
+              return '<button type="button" class="coupon-pill' + (c.coupon === cp.code ? ' active' : '') + '" onclick="toggleCheckoutCoupon(\'' + cp.code + '\')">' + cp.label + '</button>';
+            }).join('')
+            : '<span style="font-size:11.5px;color:var(--muted);">No coupons available for this hotel.</span>') +
+          '</div>' +
+          '<div class="coupon-manual-row">' +
+          '<input id="chk-manual-promo" type="text" placeholder="Enter promo code" value="' + c.manualPromo + '" />' +
+          '<button type="button" class="btn btn-outline btn-rect" style="border-radius:3px;height:32px;padding:0 11px;font-size:11px;" onclick="applyManualCheckoutPromo()">Apply</button>' +
+          '</div>' +
+          '</div>' +
+
+          '<div class="fare-row"><span>Room Charges (' + c.qty + 'R × ' + state.nights + 'N)</span><strong>' + formatINR(fare.roomCharges) + '</strong></div>' +
+          '<div class="fare-row"><span>GST &amp; Platform Fees' + (typeof getHotelGstRatePercent === 'function' && fare.room ? (getHotelGstRatePercent(fare.room.priceINR) !== null ? ' (' + getHotelGstRatePercent(fare.room.priceINR) + '% GST)' : '') : '') + '</span><strong>' + formatINR(fare.gst) + '</strong></div>' +
+          '<div class="fare-total"><span>Grand Total</span><span style="font-size:21px;color:var(--pine);">' + formatINR(fare.grandTotal) + '</span></div>' +
+
+          '<div style="margin-bottom:13px;">' +
+          '<label class="field-label">Payment Method</label>' +
+          '<div class="pay-grid">' +
+          '<button type="button" class="pay-opt' + (c.payment === 'Razorpay UPI' ? ' active' : '') + '" onclick="setCheckoutPay(\'Razorpay UPI\')">Razorpay UPI</button>' +
+          '<button type="button" class="pay-opt' + (c.payment === 'Credit/Debit Card' ? ' active' : '') + '" onclick="setCheckoutPay(\'Credit/Debit Card\')">Credit/Debit Card</button>' +
+          '<button type="button" class="pay-opt' + (c.payment === 'NetBanking' ? ' active' : '') + '" onclick="setCheckoutPay(\'NetBanking\')">NetBanking</button>' +
+          '<button type="button" class="pay-opt' + (c.payment === 'Pay at Hotel' ? ' active' : '') + '" onclick="setCheckoutPay(\'Pay at Hotel\')">Pay at Hotel</button>' +
+          '</div>' +
+          '</div>' +
+
+          '<button type="submit" class="btn btn-pine btn-rect" style="border-radius:3px;width:100%;padding:12px;font-size:13.5px;">Confirm &amp; Pay ' + formatINR(fare.grandTotal) + '</button>' +
+          '<div style="margin-top:8px;text-align:center;font-size:11px;color:var(--muted);font-weight:600;">Razorpay Secured &bull; Instant #BYS-H Voucher</div>' +
+          '</div>' +
+          '</form>'
+        );
+      }
+
+      /* ------------------------------------------------------------------- */
+      /* 10. SLIDE-OVER DRAWERS                                              */
+      /* ------------------------------------------------------------------- */
+      window.openDrawer = function (tab) {
+        if (!tab || tab === 'bookings') {
+          window.location.href = 'bookings.html';
+          return;
+        }
+        if (tab === 'wishlist') {
+          window.location.href = 'wishlist.html';
+          return;
+        }
+        state.activeDrawer = tab;
+        document.getElementById('side-drawer').classList.add('open');
+        renderDrawer();
+      };
+
+      window.closeDrawer = function () {
+        state.activeDrawer = null;
+        document.getElementById('side-drawer').classList.remove('open');
+      };
+
+      window.cancelBooking = function (bid) {
+        const bk = state.bookings.find(function (b) { return b.bookingId === bid; });
+        if (bk) {
+          bk.status = 'Cancelled';
+          persist();
+          updateBadges();
+          renderDrawer();
+          showToast('Booking ' + bid + ' cancelled.');
+        }
+      };
+
+      function renderDrawer() {
+        const isBk = state.activeDrawer === 'bookings';
+        document.getElementById('dtab-bookings').classList.toggle('active', isBk);
+        document.getElementById('dtab-wishlist').classList.toggle('active', !isBk);
+        document.getElementById('drawer-title').textContent = isBk ? 'My Bookings' : 'Saved Wishlist';
+        document.getElementById('drawer-sub').textContent = isBk ? 'Your confirmed room reservations' : 'Rooms you saved for quick booking';
+
+        const body = document.getElementById('drawer-body');
+        if (isBk) {
+          if (state.bookings.length === 0) {
+            body.innerHTML = '<div style="text-align:center;padding:42px 16px;"><h4 style="font-family:var(--font-sans);font-weight:800;margin:0 0 6px;">No bookings yet</h4><p style="font-size:12px;color:var(--muted);margin:0;">Click “Book Room” on any room card to confirm a stay and receive your #BYS-H voucher.</p></div>';
+            return;
+          }
+          body.innerHTML = state.bookings.map(function (b) {
+            const isCan = b.status === 'Cancelled';
+            return (
+              '<div class="drawer-card">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">' +
+              '<span style="font-family:monospace;font-size:12px;font-weight:700;background:var(--pine);color:#fff;padding:3px 8px;border-radius:6px;">' + b.bookingId + '</span>' +
+              '<span class="status-badge ' + (isCan ? 'status-cancelled' : 'status-confirmed') + '">' + b.status + '</span>' +
+              '</div>' +
+              '<div style="font-family:var(--font-sans);font-size:15.5px;font-weight:800;margin-bottom:3px;">' + b.qty + '× ' + b.roomName + '</div>' +
+              '<div style="font-size:12px;color:var(--muted);margin-bottom:4px;">' + b.tierLabel + ' &middot; ' + b.hotelName + '</div>' +
+              '<div style="font-size:11.5px;color:var(--muted);margin-bottom:10px;">' + shortDate(b.checkin) + ' – ' + shortDate(b.checkout) + ' (' + b.nights + 'N) &middot; ' + b.payment + '</div>' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;padding-top:9px;border-top:1px solid var(--border);">' +
+              '<strong style="color:var(--pine);font-size:15px;">' + formatINR(b.total) + '</strong>' +
+              (!isCan ? '<button type="button" style="border:none;background:none;color:var(--danger);font-size:12px;font-weight:700;cursor:pointer;" onclick="cancelBooking(\'' + b.bookingId + '\')">Cancel Booking</button>' : '<span style="font-size:11px;color:var(--muted);">Refund Initiated</span>') +
+              '</div>' +
+              '</div>'
+            );
+          }).join('');
+        } else {
+          if (state.wishlist.length === 0) {
+            body.innerHTML = '<div style="text-align:center;padding:42px 16px;"><h4 style="font-family:var(--font-sans);font-weight:800;margin:0 0 6px;">Your wishlist is empty</h4><p style="font-size:12px;color:var(--muted);margin:0;">Tap the heart icon on any room photo to save it here.</p></div>';
+            return;
+          }
+          body.innerHTML = state.wishlist.map(function (id) {
+            const r = ROOMS.find(function (x) { return String(x.id) === String(id); });
+            if (!r) return '';
+            return (
+              '<div class="drawer-card" style="display:flex;gap:12px;align-items:center;">' +
+              '<img src="' + r.image + '" alt="' + r.name + '" style="width:68px;height:68px;border-radius:9px;object-fit:cover;flex-shrink:0;" onerror="this.src=\'assets/hotel_card_room.jpg\'" />' +
+              '<div style="flex:1;min-width:0;">' +
+              '<div style="font-family:var(--font-sans);font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + r.name + '</div>' +
+              '<div style="font-size:11px;color:var(--muted);margin-top:2px;">' + r.sqft.toLocaleString('en-IN') + ' sq ft &middot; ' + r.bed + '</div>' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:7px;">' +
+              '<strong style="font-size:13.5px;color:var(--pine);">' + formatINR(r.priceINR) + '<span style="font-size:11px;font-weight:500;color:var(--muted);">/night</span></strong>' +
+              '<div style="display:flex;gap:8px;align-items:center;">' +
+              '<button type="button" style="border:none;background:none;font-size:11px;color:var(--muted);cursor:pointer;" onclick="toggleRoomWishlist(\'' + r.id + '\')">Remove</button>' +
+              '<button type="button" class="btn btn-pine btn-rect" style="border-radius:3px;padding:5px 10px;font-size:11px;" onclick="closeDrawer(); openCheckoutModal(\'' + r.id + '\');">Book Room</button>' +
+              '</div>' +
+              '</div>' +
+              '</div>' +
+              '</div>'
+            );
+          }).join('');
+        }
+      }
+
+      /* ------------------------------------------------------------------- */
+      /* 11. AUTH MODAL & BACKEND OTP HANDLERS                               */
+      /* ------------------------------------------------------------------- */
+      let modalAuthMobile = '';
+      let modalAuthTimer = null;
+
+      window.openAuthModal = function () {
+        const modal = document.getElementById('auth-modal');
+        if (!modal) return;
+        const step1 = document.getElementById('authModalStepMobile');
+        const step2 = document.getElementById('authModalStepOtp');
+        if (step1) step1.style.display = 'block';
+        if (step2) step2.style.display = 'none';
+        const mobileInp = document.getElementById('authModalMobile');
+        if (mobileInp) {
+          mobileInp.value = '';
+          setTimeout(() => mobileInp.focus(), 100);
+        }
+        modal.classList.add('open');
+      };
+
+      window.closeAuthModal = function () {
+        const modal = document.getElementById('auth-modal');
+        if (modal) modal.classList.remove('open');
+        if (modalAuthTimer) clearInterval(modalAuthTimer);
+      };
+
+      window.handleModalBackToMobile = function () {
+        const step1 = document.getElementById('authModalStepMobile');
+        const step2 = document.getElementById('authModalStepOtp');
+        if (step2) step2.style.display = 'none';
+        if (step1) step1.style.display = 'block';
+        const mobileInp = document.getElementById('authModalMobile');
+        if (mobileInp) mobileInp.focus();
+      };
+
+      window.handleModalSendOtp = async function (channel = 'WHATSAPP') {
+        const ch = (channel === 'SMS') ? 'SMS' : 'WHATSAPP';
+        const mobileInp = document.getElementById('authModalMobile');
+        const mobile = mobileInp ? mobileInp.value.trim().replace(/\D/g, '') : '';
+        if (!/^[6-9]\d{9}$/.test(mobile)) {
+          showToast('Please enter a valid 10-digit Indian mobile number.');
+          return;
+        }
+
+        modalAuthMobile = mobile;
+        window._bysModalOtpChannel = ch;
+        const btn = document.getElementById('btnModalSendOtp');
+        const btnWa = document.getElementById('btnModalSendWaOtp');
+        if (btn) btn.disabled = true;
+        if (btnWa) btnWa.disabled = true;
+        if (ch === 'WHATSAPP' && btnWa) {
+          btnWa.innerHTML = '<span>Sending WhatsApp OTP...</span>';
+        } else if (btn) {
+          btn.innerHTML = '<span>Sending SMS OTP...</span>';
+        }
+
+        let res = null;
+        try {
+          if (window.api && typeof window.api.sendOtp === 'function') {
+            res = await window.api.sendOtp(mobile, ch);
+          }
+        } catch (err) {
+          console.error('API sendOtp error:', err);
+          res = { success: false, message: err.message || 'Network issue. Could not reach backend.' };
+        }
+
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = '<span>Get SMS OTP</span> <span>&rarr;</span>';
+        }
+        if (btnWa) {
+          btnWa.disabled = false;
+          btnWa.innerHTML = '<span>Get WhatsApp OTP</span> <span>&rarr;</span>';
+        }
+
+        if (!res || res.success !== true) {
+          const errMsg = (res && res.message) ? res.message : 'Failed to dispatch OTP. Please check mobile number or try again.';
+          showToast(errMsg);
+          return;
+        }
+
+        const targetMobileEl = document.getElementById('authModalTargetMobile');
+        if (targetMobileEl) targetMobileEl.textContent = '+91 ' + mobile + (ch === 'WHATSAPP' ? ' (WhatsApp)' : ' (SMS)');
+        const resendBtnEl = document.getElementById('btnModalResendOtp');
+        if (resendBtnEl) resendBtnEl.textContent = ch === 'WHATSAPP' ? 'Resend WhatsApp OTP' : 'Resend SMS OTP';
+        const isNewUser = Boolean(res && res.data && res.data.isNewUser === true);
+        const nameGroup = document.getElementById('authModalNameGroup');
+        const nameInp = document.getElementById('authModalName');
+        if (nameGroup) nameGroup.style.display = isNewUser ? 'block' : 'none';
+        if (nameInp && !isNewUser) nameInp.value = '';
+        const step1 = document.getElementById('authModalStepMobile');
+        const step2 = document.getElementById('authModalStepOtp');
+        if (step1) step1.style.display = 'none';
+        if (step2) step2.style.display = 'block';
+        const otpInp = document.getElementById('authModalOtp');
+        if (otpInp) {
+          otpInp.value = '';
+          setTimeout(() => otpInp.focus(), 100);
+        }
+
+        startModalResendTimer(180);
+        showToast(res.message || ('SMS OTP dispatched to +91 ' + mobile));
+      };
+
+      function startModalResendTimer(seconds) {
+        if (modalAuthTimer) clearInterval(modalAuthTimer);
+        window._bysModalOtpExpired = false;
+        let rem = seconds || 180;
+        const fmt = (s) => String(Math.floor(Math.max(0, s) / 60)).padStart(2, '0') + ':' + String(Math.max(0, s) % 60).padStart(2, '0');
+        const cd = document.getElementById('authModalCountdown');
+        const resendBtn = document.getElementById('btnModalResendOtp');
+        if (cd) {
+          cd.style.display = 'inline';
+          cd.style.color = '';
+          cd.textContent = 'OTP valid for ' + fmt(rem);
+        }
+        if (resendBtn) resendBtn.style.display = 'none';
+
+        modalAuthTimer = setInterval(() => {
+          rem--;
+          if (rem <= 0) {
+            clearInterval(modalAuthTimer);
+            window._bysModalOtpExpired = true;
+            if (cd) {
+              cd.style.display = 'inline';
+              cd.style.color = '#DC2626';
+              cd.textContent = 'OTP expired. ';
+            }
+            if (resendBtn) resendBtn.style.display = 'inline';
+          } else {
+            if (cd) cd.textContent = 'OTP valid for ' + fmt(rem);
+          }
+        }, 1000);
+      }
+
+      window.handleModalResendOtp = async function () {
+        const resendBtn = document.getElementById('btnModalResendOtp');
+        if (resendBtn) resendBtn.style.display = 'none';
+        try {
+          if (window.api && typeof window.api.sendOtp === 'function') {
+            const res = await window.api.sendOtp(modalAuthMobile, window._bysModalOtpChannel || 'SMS');
+            if (res && res.success === true) {
+              startModalResendTimer(180);
+              showToast(res.message || ('New OTP dispatched to +91 ' + modalAuthMobile));
+            } else {
+              if (resendBtn) resendBtn.style.display = 'inline';
+              showToast((res && res.message) ? res.message : 'Failed to resend SMS OTP.');
+            }
+          }
+        } catch (err) {
+          if (resendBtn) resendBtn.style.display = 'inline';
+          showToast('Failed to resend SMS OTP: ' + (err.message || 'Network issue'));
+        }
+      };
+
+      window.handleModalVerifyOtp = async function () {
+        if (window._bysModalOtpExpired) {
+          showToast('OTP has expired after 3 minutes. Please click Resend OTP.');
+          return;
+        }
+        const otpInp = document.getElementById('authModalOtp');
+        const otp = otpInp ? otpInp.value.trim() : '';
+        if (otp.length < 4) {
+          showToast('Please enter the verification code received via SMS.');
+          return;
+        }
+
+        const nameInp = document.getElementById('authModalName');
+        const name = nameInp ? nameInp.value.trim() : '';
+        const btn = document.getElementById('btnModalVerifyOtp');
+        if (btn) {
+          btn.disabled = true;
+          btn.innerHTML = '<span>Authenticating...</span>';
+        }
+
+        let res = null;
+        try {
+          if (window.api && typeof window.api.verifyOtp === 'function') {
+            res = await window.api.verifyOtp(modalAuthMobile, otp, name);
+          }
+        } catch (err) {
+          console.error('verifyOtp error:', err);
+          res = { success: false, message: err.message || 'Verification failed.' };
+        }
+
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = '<span>Verify &amp; Enter</span> <span>&check;</span>';
+        }
+
+        if (!res || res.success !== true) {
+          const errMsg = (res && res.message) ? res.message : 'Invalid or expired OTP. Please enter the correct code.';
+          showToast(errMsg);
+          return;
+        }
+
+        const user = (res.data && res.data.user) ? res.data.user : res.data;
+        const token = (res.data && res.data.token) ? res.data.token : null;
+        const finalName = (user && (user.fullName || user.name)) ? (user.fullName || user.name) : (name || 'Explorer');
+
+        localStorage.setItem('bys_user_phone', (user && (user.phone || user.mobile)) ? (user.phone || user.mobile) : modalAuthMobile);
+        localStorage.setItem('bys_user_name', finalName);
+        if (user) localStorage.setItem('bys_user', JSON.stringify(user));
+        if (token) localStorage.setItem('bys_auth_token', token);
+
+        closeAuthModal();
+        updateNavAuth();
+        showToast('Welcome back, ' + finalName + '!');
+      };
+
+      function updateNavAuth() {
+        const btn = document.getElementById('btn-nav-auth');
+        if (!btn) return;
+        if (typeof window.applyNavProfileButton === 'function') {
+          window.applyNavProfileButton(btn);
+          return;
+        }
+        const userJson = localStorage.getItem('bys_user');
+        const userPhone = localStorage.getItem('bys_user_phone');
+        if (userJson || userPhone) {
+          let name = localStorage.getItem('bys_user_name') || userPhone || 'Profile';
+          try {
+            if (userJson) {
+              const u = JSON.parse(userJson);
+              name = (u.fullName || u.name || name).split(' ')[0];
+            }
+          } catch (e) { }
+          btn.textContent = '👤 ' + name;
+          btn.onclick = function () { window.location.href = 'profile.html'; };
+        } else {
+          btn.textContent = 'Sign In / Sign Up';
+          btn.onclick = openAuthModal;
+        }
+      }
+      window.updateNavAuth = updateNavAuth;
+      window.updateAuthNavButton = updateNavAuth;
+
+      /* ------------------------------------------------------------------- */
+      /* 12. DYNAMIC HOTEL & ROOM DATA RESOLUTION VIA BACKEND                */
+      /* ------------------------------------------------------------------- */
+      function getRoomRatingBadgeHtml(r) {
+        if (r && r.reviewCount > 0 && r.avgRating > 0) {
+          return '<span class="room-rating-capsule" style="background:#E0F2FE;color:#0284C7;border:1px solid #BAE6FD;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;">★ ' + Number(r.avgRating).toFixed(1) + ' (' + r.reviewCount + ')</span>';
+        }
+        return '<span class="room-rating-capsule" style="background:#F1F5F9;color:#475569;border:1px solid #E2E8F0;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;">New Room • No ratings yet</span>';
+      }
+
+      function applyHotelMetadata(h) {
+        CURRENT_HOTEL.id = h.id || CURRENT_HOTEL.id;
+        CURRENT_HOTEL.name = h.name || h.businessName || CURRENT_HOTEL.name;
+        CURRENT_HOTEL.city = h.city || CURRENT_HOTEL.city;
+        CURRENT_HOTEL.state = h.state || CURRENT_HOTEL.state;
+        CURRENT_HOTEL.rating = Number(h.rating || h.avgRating || 0);
+        CURRENT_HOTEL.reviewsCount = Number(h.reviewCount || h.reviewsCount || 0);
+        CURRENT_HOTEL.partnerCode = '#BYS-H-' + (h.backendId || h.id || '104').toString().replace(/\D/g, '').padStart(3, '0');
+
+        const pt = document.getElementById('page-title');
+        if (pt) pt.textContent = 'Hotel Rooms — ' + CURRENT_HOTEL.name + ' | Bharat Yatra Sathi';
+        const ch = document.getElementById('crumb-hotel-name');
+        if (ch) ch.textContent = CURRENT_HOTEL.name;
+        const st = document.getElementById('strip-hotel-title');
+        if (st) st.textContent = CURRENT_HOTEL.name;
+        const sp = document.getElementById('strip-partner-id');
+        if (sp) sp.textContent = '✓ Verified Partner ' + CURRENT_HOTEL.partnerCode;
+        const sc = document.getElementById('strip-city');
+        if (sc) sc.textContent = CURRENT_HOTEL.city + (CURRENT_HOTEL.state ? ', ' + CURRENT_HOTEL.state : '');
+        const sr = document.getElementById('strip-rating');
+        if (sr) {
+          if (CURRENT_HOTEL.reviewsCount > 0 && CURRENT_HOTEL.rating > 0) {
+            sr.innerHTML = Number(CURRENT_HOTEL.rating).toFixed(1) + ' <span class="star-gold">★</span> (' + CURRENT_HOTEL.reviewsCount + ' review' + (CURRENT_HOTEL.reviewsCount > 1 ? 's' : '') + ')';
+          } else {
+            sr.innerHTML = 'Verified Property <span style="opacity:0.7;">(No reviews yet)</span>';
+          }
+        }
+        const fh = document.getElementById('footer-hotel-info');
+        if (fh) fh.textContent = '© 2026 Bharat Yatra Sathi · Verified Partner Property ' + CURRENT_HOTEL.partnerCode + ' (' + CURRENT_HOTEL.name + ')';
+      }
+
+      async function resolveHotelAndRooms() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const queryId = urlParams.get('id') || urlParams.get('hotelId');
+        const queryName = urlParams.get('name') || urlParams.get('hotelName');
+        const queryCity = urlParams.get('city');
+        const queryCheckin = urlParams.get('checkIn') || urlParams.get('checkin');
+        const queryCheckout = urlParams.get('checkOut') || urlParams.get('checkout');
+        const queryGuests = urlParams.get('guests');
+
+        if (queryCheckin) {
+          state.checkin = queryCheckin;
+          const el = document.getElementById('stay-checkin');
+          if (el) el.value = queryCheckin;
+        }
+        if (queryCheckout) {
+          state.checkout = queryCheckout;
+          const el = document.getElementById('stay-checkout');
+          if (el) el.value = queryCheckout;
+        }
+        if (queryGuests) {
+          const el = document.getElementById('stay-guests');
+          if (el) {
+            const rawG = String(queryGuests).trim();
+            // Match exact option value OR map numeric/short guest strings cleanly (never leave select blank!)
+            let matchedVal = '';
+            const opts = Array.from(el.options);
+            const exact = opts.find(function (o) { return o.value.toLowerCase() === rawG.toLowerCase(); });
+            if (exact) {
+              matchedVal = exact.value;
+            } else {
+              const num = parseInt(rawG, 10);
+              if (num === 1) matchedVal = '1 Adult, 0 Children';
+              else if (num === 2) matchedVal = '2 Adults, 0 Children';
+              else if (num === 3) matchedVal = '3 Adults, 0 Children';
+              else if (num >= 4) matchedVal = '4 Adults, 1 Child';
+              else matchedVal = '1 Adult, 0 Children';
+            }
+            el.value = matchedVal;
+            state.guests = matchedVal;
+          }
+        }
+
+        const diff = Math.round((new Date(state.checkout) - new Date(state.checkin)) / 86400000);
+        state.nights = (diff >= 1) ? diff : 1;
+        const nightPill = document.getElementById('nights-pill');
+        if (nightPill) nightPill.textContent = state.nights + (state.nights === 1 ? ' Night' : ' Nights');
+
+        if (queryName) {
+          CURRENT_HOTEL.name = decodeURIComponent(queryName);
+        }
+        if (queryCity) {
+          CURRENT_HOTEL.city = decodeURIComponent(queryCity);
+        }
+
+        applyHotelMetadata(CURRENT_HOTEL);
+
+        try {
+          let hotelsList = [];
+          let allBackendRooms = [];
+
+          if (window.api) {
+            const [hotelsRes, roomsRes] = await Promise.all([
+              (typeof window.api.getHotels === 'function') ? window.api.getHotels().catch(function () { return { success: false, data: [] }; }) : Promise.resolve({ success: false, data: [] }),
+              (typeof window.api.getRooms === 'function') ? window.api.getRooms().catch(function () { return { success: false, data: [] }; }) : Promise.resolve({ success: false, data: [] })
+            ]);
+
+            hotelsList = (hotelsRes && hotelsRes.success && Array.isArray(hotelsRes.data)) ? hotelsRes.data : [];
+            allBackendRooms = (roomsRes && roomsRes.success && Array.isArray(roomsRes.data)) ? roomsRes.data : [];
+          }
+
+          if (hotelsList.length > 0) {
+            let matched = null;
+            if (queryId) {
+              matched = hotelsList.find(function (x) {
+                return String(x.id) === String(queryId) ||
+                  String(x.backendId) === String(queryId) ||
+                  (x.name && x.name.toLowerCase().includes(String(queryId).toLowerCase()));
+              });
+            }
+            if (!matched && queryName) {
+              matched = hotelsList.find(function (x) {
+                return x.name && x.name.toLowerCase() === queryName.toLowerCase();
+              });
+            }
+            if (!matched) {
+              matched = hotelsList[0];
+            }
+            if (matched) {
+              applyHotelMetadata(matched);
+              CURRENT_HOTEL.partnerId = matched.partnerId || matched.id || 3;
+              CURRENT_HOTEL.name = matched.name || matched.businessName || CURRENT_HOTEL.name;
+              CURRENT_HOTEL.city = matched.city || CURRENT_HOTEL.city;
+            }
+          }
+
+          let hotelRooms = [];
+          if (allBackendRooms.length > 0) {
+            hotelRooms = allBackendRooms.filter(function (r) {
+              const partnerMatch = CURRENT_HOTEL.partnerId && (String(r.partnerId) === String(CURRENT_HOTEL.partnerId) || String(r.hotelId) === String(CURRENT_HOTEL.partnerId));
+              const st = String((r && r.status) || 'AVAILABLE').toUpperCase();
+              if (st === 'DELETED' || st === 'REMOVED') return false;
+              return Boolean(partnerMatch);
+            });
+          }
+
+          if (hotelRooms.length > 0) {
+            ROOMS = hotelRooms.map(function (bRoom, i) {
+              const baseP = Number(bRoom.price1Day || bRoom.pricePerNight || bRoom.basePrice || 510);
+              const mrpP = Math.round(baseP * 1.35);
+              const rType = bRoom.roomType || 'Standard Non-AC Room';
+              const rawNum = bRoom.roomNumber ? String(bRoom.roomNumber) : ('Room ' + (i + 1));
+              const rNum = rawNum.toLowerCase().startsWith('room') ? rawNum : ('Room ' + rawNum);
+              const rName = rNum + ' — ' + rType;
+              const rawImgSource = bRoom.imageUrl || bRoom.photoPath || (Array.isArray(bRoom.images) ? bRoom.images.join(';;;') : '') || '';
+              const rawImgList = String(rawImgSource).split(/;{2,}/).map(function (s) { return s.replace(/^;+|;+$/g, '').trim(); }).filter(function (s) { return s && !s.includes('null'); });
+              const rImg = (typeof window.resolveBysImageUrl === 'function')
+                ? window.resolveBysImageUrl(rawImgList, 'assets/hotel_card_room.jpg')
+                : (rawImgList[0] || 'assets/hotel_card_room.jpg');
+
+              const tags = ['all', 'free_cancel'];
+              if (rType.toLowerCase().includes('ac') && !rType.toLowerCase().includes('non-ac')) {
+                tags.push('ac');
+              } else {
+                tags.push('standard');
+              }
+
+              const amenitiesArr = (bRoom.amenities && bRoom.amenities.trim())
+                ? bRoom.amenities.split(',').map(function (s) { return s.trim(); }).filter(Boolean)
+                : ['Free Wi-Fi', 'Attached Modern Bathroom', '24/7 Geyser / Hot Water', 'Daily Housekeeping', 'Free Cancellation'];
+
+              return {
+                id: String(bRoom.id || ('live-rm-' + (i + 1))),
+                backendRoomId: bRoom.id,
+                category: rType,
+                name: rName,
+                sqft: bRoom.sqft || (300 + i * 40),
+                bed: bRoom.bedType || '1 Queen / King Bed',
+                maxGuests: 'Max ' + (bRoom.maxGuests || 4) + ' Guests',
+                viewLabel: bRoom.viewLabel || 'Courtyard & City View',
+                priceINR: baseP,
+                price1Day: Number(bRoom.effective1DayPrice || bRoom.price1Day || baseP),
+                price2Day: Number(bRoom.effective2DayPrice || bRoom.price2Day || 0),
+                price3Day: Number(bRoom.effective3DayPrice || bRoom.price3Day || 0),
+                price7Day: Number(bRoom.effective7DayPrice || bRoom.price7Day || 0),
+                advancePaymentAmount: Number(bRoom.advancePaymentAmount || bRoom.advanceAmount || 0),
+                mrpINR: mrpP,
+                urgency: (bRoom.availableInventory && bRoom.availableInventory <= 2) ? ('Only ' + bRoom.availableInventory + ' left') : 'Verified Partner Room · Instant Confirmation',
+                urgencyHot: (bRoom.availableInventory && bRoom.availableInventory <= 2),
+                freeCancel: true,
+                filterTags: tags,
+                amenities: amenitiesArr,
+                fullAmenities: [
+                  'Private Attached Modern Bathroom',
+                  '24/7 Running Hot Water & Geyser',
+                  'High-Speed Wi-Fi',
+                  'Daily Housekeeping',
+                  'Intercom & Room Service',
+                  '100% Power Backup'
+                ],
+                description: bRoom.description || ('Certified clean & sanitised room at ' + CURRENT_HOTEL.name + ' verified under Bharat Yatra Sathi quality assurance guidelines.'),
+                policy: 'Free cancellation up to 24 hours prior to check-in with 100% instant refund.',
+                image: rImg,
+                avgRating: Number(bRoom.avgRating || 0),
+                reviewCount: Number(bRoom.reviewCount || 0)
+              };
+            });
+          } else {
+            ROOMS = [];
+            isRoomsLoaded = true;
+          }
+        } catch (err) {
+          console.warn('[BYS Web] Error resolving live backend rooms:', err);
+          ROOMS = [];
+          isRoomsLoaded = true;
+        }
+
+        try {
+          const pIdForFb = Number(CURRENT_HOTEL.partnerId || 0);
+          if (pIdForFb > 0 && window.api && typeof window.api.getHotelFeedbacks === 'function') {
+            const fbRes = await window.api.getHotelFeedbacks(pIdForFb);
+            if (fbRes && fbRes.success && Array.isArray(fbRes.data)) {
+              const fbList = fbRes.data;
+              const byRoom = {};
+              let totalSum = 0;
+              let totalCnt = 0;
+              fbList.forEach(function (f) {
+                const rScore = Number(f.rating || 0);
+                if (rScore > 0) {
+                  totalSum += rScore;
+                  totalCnt += 1;
+                  const rmId = Number(f.room_id || f.roomId || 0);
+                  if (rmId > 0) {
+                    if (!byRoom[rmId]) byRoom[rmId] = { sum: 0, cnt: 0 };
+                    byRoom[rmId].sum += rScore;
+                    byRoom[rmId].cnt += 1;
+                  }
+                }
+              });
+              if (totalCnt > 0) {
+                CURRENT_HOTEL.rating = Math.round((totalSum / totalCnt) * 10) / 10;
+                CURRENT_HOTEL.reviewsCount = totalCnt;
+              } else {
+                CURRENT_HOTEL.rating = 0;
+                CURRENT_HOTEL.reviewsCount = 0;
+              }
+              applyHotelMetadata(CURRENT_HOTEL);
+              ROOMS.forEach(function (rm) {
+                const rmKey = Number(rm.backendRoomId || String(rm.id || '').replace(/\D/g, '') || 0);
+                const stat = byRoom[rmKey];
+                if (stat && stat.cnt > 0) {
+                  rm.avgRating = Math.round((stat.sum / stat.cnt) * 10) / 10;
+                  rm.reviewCount = stat.cnt;
+                } else {
+                  rm.avgRating = 0;
+                  rm.reviewCount = 0;
+                }
+              });
+            }
+          }
+        } catch (fbErr) {
+          console.warn('[BYS Web] Feedback fetch error:', fbErr);
+        }
+
+        isRoomsLoaded = true;
+        renderRooms();
+        fetchCouponsForHotel(CURRENT_HOTEL.partnerId || 3, CURRENT_HOTEL.name || 'Hotel Bharat');
+      }
+
+      function init() {
+        const now = new Date();
+        const tomorrow = new Date(now.getTime() + 86400000);
+        const dayAfter = new Date(now.getTime() + 2 * 86400000);
+        state.checkin = tomorrow.toISOString().split('T')[0];
+        state.checkout = dayAfter.toISOString().split('T')[0];
+
+        document.getElementById('stay-checkin').value = state.checkin;
+        document.getElementById('stay-checkout').value = state.checkout;
+        handleStayChange();
+
+        updateBadges();
+        updateNavAuth();
+        resolveHotelAndRooms();
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            closeRoomDetailsModal();
+            closeCheckoutModal();
+            closeAuthModal();
+            closeDrawer();
+            const mobileDrawer = document.getElementById('page-mobile-drawer');
+            if (mobileDrawer && mobileDrawer.classList.contains('open')) {
+              togglePageMobileMenu();
+            }
+          }
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+  <script src="js/otp-lockout.js"></script>
+  <script src="js/responsive-nav.js"></script>
+</body>
+
+</html>

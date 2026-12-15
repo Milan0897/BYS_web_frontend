@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Invoice - Bharat Yatra Sathi</title>
+  <link rel="icon" type="image/png" href="assets/app_launcher_icon.png?v=3">
+  <style>
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+      margin: 0;
+      padding: 20px 16px 36px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-action-bar {
+      max-width: 680px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .btn-action {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+    .btn-action:hover { opacity: 0.9; }
+    .btn-back { background: #e2e8f0; color: #1e293b; }
+    .btn-print { background: #0f766e; color: #ffffff; box-shadow: 0 2px 8px rgba(15, 118, 110, 0.25); }
+
+    .invoice-card {
+      max-width: 680px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 14px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+      padding: 24px;
+    }
+    /* 1. Top Header Bar */
+    .header-bar {
+      background: #0f172a !important;
+      border-radius: 12px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 72px;
+      flex-wrap: wrap;
+    }
+    .brand-left { display: flex; align-items: center; gap: 14px; }
+    .logo-box {
+      width: 54px;
+      height: 54px;
+      background: #ffffff;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+    .logo-box img { width: 100%; height: 100%; object-fit: contain; }
+    .brand-text h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+    .brand-text p { margin: 4px 0 0 0; font-size: 10px; color: #94a3b8; line-height: 1.2; }
+    .header-tag {
+      color: #38bdf8;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    /* 2. Metadata Columns */
+    .meta-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+    .meta-col { flex: 1; min-width: 220px; }
+    .meta-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #0f172a;
+      text-transform: uppercase;
+      margin: 0 0 6px 0;
+      letter-spacing: 0.3px;
+    }
+    .cust-name { font-size: 13.5px; font-weight: 700; color: #1e293b; margin: 0 0 4px 0; }
+    .cust-address { font-size: 10.5px; color: #475569; margin: 0 0 4px 0; line-height: 1.4; }
+    .book-ref { font-size: 11px; font-weight: 700; color: #334155; margin: 0 0 4px 0; }
+    .txn-id { font-size: 10.5px; color: #475569; margin: 0; word-break: break-all; }
+    .meta-row { font-size: 10.5px; color: #475569; margin: 0 0 4px 0; line-height: 1.4; }
+    .meta-status { font-size: 10.5px; font-weight: 700; margin: 0 0 4px 0; line-height: 1.4; }
+    .meta-issuer { font-size: 9.5px; font-style: italic; color: #64748b; margin: 0; line-height: 1.4; }
+    /* 3. Service Box */
+    .service-box {
+      margin-top: 20px;
+      background: #f8fafc !important;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+    .service-title { font-size: 11.5px; font-weight: 700; color: #0f172a; margin: 0; }
+    .service-provider { font-size: 10.5px; color: #64748b; margin: 3px 0 0 0; }
+    /* 4. Tables */
+    .section-heading {
+      font-size: 11px;
+      font-weight: 700;
+      color: #0f172a;
+      text-transform: uppercase;
+      margin: 20px 0 8px 0;
+      letter-spacing: 0.3px;
+    }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    th {
+      background: #f1f5f9 !important;
+      color: #475569;
+      font-size: 10px;
+      font-weight: 700;
+      text-align: left;
+      padding: 7px 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    td {
+      padding: 7px 12px;
+      font-size: 10.5px;
+      color: #1e293b;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+      word-wrap: break-word;
+    }
+    tr.even { background: #f8fafc !important; }
+    /* 5. Total Pod */
+    .total-pod-container { margin-top: 10px; display: flex; justify-content: flex-end; }
+    .total-pod {
+      min-width: 54%;
+      background: #0f172a !important;
+      border-radius: 8px;
+      padding: 9px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      min-height: 36px;
+    }
+    .total-pod-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+    .total-pod-value { font-size: 14px; font-weight: 700; color: #38bdf8; white-space: nowrap; }
+    /* 6. Banner */
+    .banner-box { margin-top: 18px; border-radius: 8px; padding: 10px 14px; }
+    .banner-box.spot { background: #fef2f2 !important; border: 1px solid #fecaca; color: #b91c1c; }
+    .banner-box.paid { background: #f0fdf4 !important; border: 1px solid #bbf7d0; color: #15803d; }
+    .banner-line1 { font-size: 10.5px; font-weight: 700; margin: 0; line-height: 1.4; }
+    .banner-line2 { font-size: 9.5px; margin: 3px 0 0 0; line-height: 1.4; opacity: 0.95; }
+    /* 7. Footer */
+    .footer-divider { margin-top: 18px; border-top: 1px solid #e2e8f0; padding-top: 12px; }
+    .footer-p { font-size: 9px; color: #94a3b8; margin: 0 0 3px 0; line-height: 1.6; }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; padding: 0 !important; margin: 0 !important; }
+      .invoice-card {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+      }
+      @page { size: A4 portrait; margin: 12mm 15mm; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-action-bar no-print">
+    <a href="bookings.html" class="btn-action btn-back">← Back to My Bookings</a>
+    <button type="button" onclick="window.print()" class="btn-action btn-print">🖨️ Print / Save PDF</button>
+  </div>
+
+  <div class="invoice-card" id="invoiceCard">
+    <!-- 1. Top Header Bar -->
+    <div class="header-bar">
+      <div class="brand-left">
+        <div class="logo-box">
+          <img src="assets/logo.png" alt="Logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;color:#0284c7;font-weight:900;font-size:22px;&quot;>B</span>'">
+        </div>
+        <div class="brand-text">
+          <h1>BHARAT YATRA SATHI</h1>
+          <p>India's Premier Smart Travel &amp; Hospitality Gateway</p>
+        </div>
+      </div>
+      <div class="header-tag">BOOKING INVOICE &amp; VOUCHER</div>
+    </div>
+
+    <!-- 2. Metadata Columns -->
+    <div class="meta-grid">
+      <div class="meta-col">
+        <div class="meta-title">BILLED TO / PRIMARY GUEST:</div>
+        <div class="cust-name" id="invCustomerName">Loading...</div>
+        <div class="cust-address" id="invCustomerAddress" style="display:none;"></div>
+        <div class="book-ref" id="invBookingRef">Booking Ref: #BYS-00000001</div>
+        <div class="txn-id" id="invTxnId">Transaction ID: —</div>
+      </div>
+
+      <div class="meta-col">
+        <div class="meta-title">INVOICE DETAILS:</div>
+        <div class="meta-row" id="invBookDate">Booking Date: —</div>
+        <div class="meta-row" id="invStayDates">Dates: —</div>
+        <div class="meta-row" id="invDuration">Duration: —</div>
+        <div class="meta-status" id="invStatus" style="color:#059669;">Status: CONFIRMED</div>
+        <div class="meta-issuer">Issued via: Customer Booking Portal (BYS)</div>
+      </div>
+    </div>
+
+    <!-- 3. Service / Accommodation Box -->
+    <div class="service-box">
+      <div class="service-title" id="invServiceTitle">Accommodation / Service: —</div>
+      <div class="service-provider" id="invServiceProvider">Verified Partner Provider: —</div>
+    </div>
+
+    <!-- 4. Guest Manifest Table -->
+    <div class="section-heading" id="invManifestHeading">GUEST MANIFEST (1 PERSONS / TRAVELERS)</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:12%;">SL NO</th>
+          <th style="width:52%;">GUEST / PERSON FULL NAME</th>
+          <th style="width:18%;">AGE</th>
+          <th style="width:18%;">GENDER</th>
+        </tr>
+      </thead>
+      <tbody id="invGuestTbody"></tbody>
+    </table>
+
+    <!-- 5. Booking & Billing Breakdown Table -->
+    <div class="section-heading">BOOKING &amp; BILLING BREAKDOWN</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:46%;">DESCRIPTION</th>
+          <th style="width:20%;">QTY / UNITS</th>
+          <th style="width:17%;">RATE</th>
+          <th style="width:17%;">AMOUNT (₹)</th>
+        </tr>
+      </thead>
+      <tbody id="invBreakdownTbody"></tbody>
+    </table>
+
+    <!-- Total Pod -->
+    <div class="total-pod-container">
+      <div class="total-pod">
+        <div class="total-pod-label">TOTAL PAYABLE AMOUNT:</div>
+        <div class="total-pod-value" id="invTotalValue">₹ 0.00</div>
+      </div>
+    </div>
+
+    <!-- 6. Payment Instruction / Policy Banner -->
+    <div class="banner-box paid" id="invBannerBox">
+      <div class="banner-line1" id="invBannerLine1">• PAYMENT VERIFIED</div>
+      <div class="banner-line2" id="invBannerLine2">Valid Government Photo ID mandatory for all guests upon arrival.</div>
+    </div>
+
+    <!-- 7. Footer Terms & Conditions -->
+    <div class="footer-divider">
+      <div class="footer-p">1. Standard check-in is 10:00 AM and check-out is 10:00 AM unless specified by hotel partner.</div>
+      <div class="footer-p">2. Free cancellation is permitted up to 24 hours prior to scheduled check-in time.</div>
+      <div class="footer-p">3. For customer support, inquiries, or modifications: support@bharatyatrasathi.com | +91 1800 123 4567</div>
+      <div class="footer-p">This is a computer-generated official tax invoice voucher issued by Bharat Yatra Sathi Technology Platform.</div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/gst-client.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function fmtMoney(n) {
+      return '₹ ' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function formatDatePretty(raw) {
+      if (!raw) return 'Confirmed';
+      if (Array.isArray(raw) && raw.length >= 3) {
+        const dd = String(raw[2]).padStart(2, '0');
+        const mm = String(raw[1]).padStart(2, '0');
+        return `${dd}-${mm}-${raw[0]}`;
+      }
+      let s = String(raw).trim();
+      if (s.includes(' to ')) s = s.split(' to ')[0].trim();
+      if (/^\d{4}-\d{2}-\d{2}/.test(s)) {
+        return `${s.substring(8, 10)}-${s.substring(5, 7)}-${s.substring(0, 4)}`;
+      }
+      return s.substring(0, 20);
+    }
+
+    function parseGuests(raw, fallbackCount, fallbackName) {
+      const list = [];
+      if (raw) {
+        if (Array.isArray(raw)) {
+          raw.forEach((o, i) => list.push({
+            name: (o && (o.name || o.fullName)) || `Traveler ${i + 1}`,
+            age: Number((o && o.age) || 25) || 25,
+            gender: (o && o.gender) || 'Male'
+          }));
+        } else if (typeof raw === 'string') {
+          const s = raw.trim();
+          if (s.startsWith('[') && s.endsWith(']')) {
+            try {
+              const arr = JSON.parse(s);
+              if (Array.isArray(arr)) {
+                arr.forEach((o, i) => list.push({
+                  name: (o && (o.name || o.fullName)) || `Traveler ${i + 1}`,
+                  age: Number((o && o.age) || 25) || 25,
+                  gender: (o && o.gender) || 'Male'
+                }));
+              }
+            } catch (e) {}
+          }
+          if (list.length === 0 && s) {
+            s.split(/[;,]/).forEach((part) => {
+              const clean = part.trim();
+              if (!clean) return;
+              const sub = clean.split('|');
+              if (sub.length >= 3) {
+                list.push({ name: sub[0].trim(), age: parseInt(sub[1].trim(), 10) || 25, gender: sub[2].trim() });
+              } else {
+                list.push({ name: clean, age: 25, gender: 'Male' });
+              }
+            });
+          }
+        }
+      }
+      if (list.length === 0) {
+        const cnt = Math.max(1, Number(fallbackCount || 1));
+        for (let i = 1; i <= cnt; i++) {
+          list.push({
+            name: (i === 1 && fallbackName) ? fallbackName : `Traveler ${i}`,
+            age: 25,
+            gender: 'Male'
+          });
+        }
+      }
+      return list;
+    }
+
+    function renderInvoice(b) {
+      if (!b) return;
+      const user = app.getUser() || {};
+      const idNum = Number(String(b._rawId || b.id || b.bookingId || 1).replace(/\D/g, '')) || 1;
+      const bookingRef = '#BYS-' + String(idNum).padStart(8, '0');
+      document.title = 'Booking Invoice - ' + bookingRef;
+
+      const bType = String(b.bookingType || b.itemType || 'HOTEL').toUpperCase();
+      const isTour = bType === 'TOUR';
+      const nights = Math.max(1, Number(b.durationNights || b.nights || b.days || 1));
+      const guestsCount = Math.max(1, Number(b.totalGuests || b.guests || b.guestCount || 1));
+      const refName = b.referenceName || b.title || (isTour ? 'Tour Package' : 'Hotel Stay Reservation');
+      const partnerName = b.partnerName || b.hotelName || (refName.includes('—') ? refName.split('—')[0].trim() : 'Verified Partner');
+
+      const custNameFallback = b.customerName || b.guestName || user.fullName || 'Valued Guest';
+      const guestList = parseGuests(b.guestDetails, guestsCount, custNameFallback);
+      const primaryGuestName = (guestList[0] && guestList[0].name && !/^Traveler 1$/i.test(guestList[0].name))
+        ? guestList[0].name
+        : custNameFallback;
+
+      const addrStr = b.userAddress || [user.address, user.city, user.state, user.pincode].filter(Boolean).join(', ');
+      const txnId = (b.transactionId && String(b.transactionId).trim()) || ('BYS-TXN-' + idNum);
+
+      document.getElementById('invCustomerName').textContent = primaryGuestName;
+      const addrEl = document.getElementById('invCustomerAddress');
+      if (addrStr) {
+        addrEl.textContent = 'Address: ' + addrStr;
+        addrEl.style.display = 'block';
+      } else {
+        addrEl.style.display = 'none';
+      }
+      document.getElementById('invBookingRef').textContent = 'Booking Ref: ' + bookingRef;
+      document.getElementById('invTxnId').textContent = 'Transaction ID: ' + txnId;
+
+      const checkIn = b.checkInDate || b.checkIn || '';
+      const checkOut = b.checkOutDate || b.checkOut || '';
+      const stayRange = checkIn ? (checkIn + (checkOut ? ' to ' + checkOut : '')) : 'Confirmed Reservation';
+      const durationText = isTour
+        ? `${nights} Traveler(s)`
+        : `${nights} Day(s) | ${guestsCount} Traveler(s)`;
+
+      document.getElementById('invBookDate').textContent = 'Booking Date: ' + formatDatePretty(b.bookingDate || b.createdAt);
+      document.getElementById('invStayDates').textContent = 'Dates: ' + stayRange;
+      document.getElementById('invDuration').textContent = 'Duration: ' + durationText;
+
+      const rawSt = String(b.status || 'CONFIRMED').toUpperCase().trim();
+      let statusLabel = 'CONFIRMED';
+      let statusColor = '#059669';
+      if (rawSt.includes('PENDING')) { statusLabel = 'PENDING APPROVAL'; statusColor = '#d97706'; }
+      else if (rawSt === 'CHECKED_IN') { statusLabel = 'GUEST CHECKED IN'; statusColor = '#0284c7'; }
+      else if (rawSt === 'COMPLETED' || rawSt === 'CHECKED_OUT') { statusLabel = 'STAY COMPLETED'; statusColor = '#7c3aed'; }
+      else if (rawSt === 'REJECTED' || rawSt.includes('CANCEL')) { statusLabel = 'REJECTED / CANCELLED'; statusColor = '#dc2626'; }
+
+      const totalAmount = Number(b.totalAmount ?? b.totalPrice ?? b.grandTotal ?? 0);
+      const advAmount = Number(b.advanceAmount ?? 0);
+      const payMethod = String(b.paymentMethod || 'ONLINE').toUpperCase();
+      const payStatus = String(b.paymentStatus || '').toUpperCase();
+      const isSpot = payMethod.includes('SPOT') || payMethod.includes('ARRIVAL') || payStatus.includes('SPOT') || payStatus.includes('CHECKIN');
+      const dueAmount = isSpot ? Math.max(0, Number(b.balanceAmount ?? (totalAmount - advAmount))) : 0;
+
+      const payNote = isSpot
+        ? ` • PAY ON ARRIVAL (${fmtMoney(dueAmount)} Due at Desk)`
+        : ` • PAID ONLINE (${payMethod})`;
+
+      const statusEl = document.getElementById('invStatus');
+      statusEl.style.color = statusColor;
+      statusEl.textContent = `Status: ${statusLabel}${payNote}`;
+
+      document.getElementById('invServiceTitle').textContent = 'Accommodation / Service: ' + refName;
+      document.getElementById('invServiceProvider').textContent = 'Verified Partner Provider: ' + partnerName;
+
+      // Guest Manifest
+      document.getElementById('invManifestHeading').textContent = `GUEST MANIFEST (${guestList.length} PERSONS / TRAVELERS)`;
+      document.getElementById('invGuestTbody').innerHTML = guestList.map((g, i) => {
+        const cls = ((i + 1) % 2 === 0) ? ' class="even"' : '';
+        const nm = g.name + (i === 0 && !String(g.name).toLowerCase().includes('primary') ? ' (Primary Traveler)' : '');
+        return `<tr${cls}><td>${i + 1}</td><td>${esc(nm)}</td><td>${g.age} Yrs</td><td>${esc(g.gender)}</td></tr>`;
+      }).join('');
+
+      // Billing Breakdown matching Android InvoiceGenerator.java
+      const platformFee = totalAmount >= 28 ? 28.0 : 0.0;
+      const staySub = Math.max(0, totalAmount - platformFee);
+      const units = isTour ? guestsCount : nights;
+      const ratePerUnit = staySub / Math.max(1, units);
+      const shortDesc = refName.length > 36 ? (refName.substring(0, 33) + '...') : refName;
+      const qtyLabel = `${units} ${isTour ? 'Travellers' : 'Day(s)'}`;
+
+      document.getElementById('invBreakdownTbody').innerHTML = `
+        <tr>
+          <td>${esc(shortDesc)}</td>
+          <td>${esc(qtyLabel)}</td>
+          <td>${fmtMoney(ratePerUnit)}</td>
+          <td>${fmtMoney(staySub)}</td>
+        </tr>
+        <tr>
+          <td>Platform &amp; Facilitation Charge</td>
+          <td>1 Booking</td>
+          <td>${fmtMoney(platformFee)}</td>
+          <td>${fmtMoney(platformFee)}</td>
+        </tr>
+      `;
+
+      document.getElementById('invTotalValue').textContent = fmtMoney(totalAmount);
+
+      const bannerBox = document.getElementById('invBannerBox');
+      const line1 = document.getElementById('invBannerLine1');
+      const line2 = document.getElementById('invBannerLine2');
+      if (isSpot) {
+        bannerBox.className = 'banner-box spot';
+        line1.textContent = advAmount > 0
+          ? `• PAYMENT INSTRUCTION: Advance Paid ${fmtMoney(advAmount)}. Present this voucher at front desk to pay balance ${fmtMoney(dueAmount)}`
+          : `• PAYMENT INSTRUCTION: ZERO ADVANCE CHARGED. Present this voucher at front desk to pay ${fmtMoney(totalAmount)}`;
+        line2.textContent = 'Accepted desk methods: Cash, Debit/Credit Cards, UPI QR Scan. Valid Government Photo ID mandatory for all guests.';
+      } else {
+        bannerBox.className = 'banner-box paid';
+        line1.textContent = `• PAYMENT VERIFIED: 100% PAID ONLINE VIA ${payMethod}. Txn ID: ${txnId}`;
+        line2.textContent = 'No additional charges due at check-in. Valid Government Photo ID mandatory for all guests upon arrival.';
+      }
+    }
+
+    async function initInvoicePage() {
+      let booking = app.getTargetBooking();
+      const params = new URLSearchParams(window.location.search);
+      const qId = params.get('bookingId');
+      if ((!booking || (qId && String(booking.id || booking._rawId) !== String(qId))) && qId && window.api && window.api.isAuthenticated()) {
+        const uid = (typeof api.getJwtUserId === 'function' ? api.getJwtUserId() : null) || (app.getUser() && app.getUser().id);
+        if (uid) {
+          try {
+            const res = await api.getUserBookings(uid);
+            if (res && res.success && Array.isArray(res.data)) {
+              const found = res.data.find(x => String(x.id) === String(qId));
+              if (found) booking = found;
+            }
+          } catch (e) {}
+        }
+      }
+      if (booking) {
+        renderInvoice(booking);
+      }
+    }
+
+    initInvoicePage();
+  </script>
+  <script>
+    (async function () {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const bookingId = params.get('bookingId') || params.get('id');
+        if (!bookingId || !window.bysGstClient) return;
+        const invoices = await window.bysGstClient.fetchInvoicesByBooking(bookingId);
+        if (!invoices.length) return;
+        const bar = document.createElement('div');
+        bar.style.cssText = 'position:fixed;bottom:16px;right:16px;display:flex;gap:8px;z-index:9999;';
+        invoices.slice(0, 3).forEach(inv => {
+          const a = document.createElement('a');
+          a.href = window.bysGstClient.getInvoicePdfUrl(inv.id);
+          a.target = '_blank';
+          a.textContent = `Download PDF (${inv.invoice_type.replace(/_/g, ' ')})`;
+          a.style.cssText = 'background:#0B3B2C;color:#fff;padding:10px 14px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.18);';
+          bar.appendChild(a);
+        });
+        document.body.appendChild(bar);
+      } catch (e) { /* keep standard invoice view */ }
+    })();
+  </script>
+</body>
+</html>

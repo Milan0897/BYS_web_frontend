@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>My Bookings • Bharat Yatra Sathi</title>
+  <link rel="icon" type="image/png" href="assets/app_launcher_icon.png?v=3">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0d9488">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-900 pb-24 md:pb-12">
+
+  <!-- TOP HEADER matching Android fragment_bookings.xml -->
+  <header class="sticky top-0 z-40 bg-white border-b border-slate-100 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="explore.html" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+        <div>
+          <h1 class="text-base font-extrabold text-slate-900 leading-none">My Bookings</h1>
+          <p class="text-[11px] text-slate-500 font-medium mt-0.5">Confirmed Stays & Curated Tours</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="loadBookings()" title="Refresh Bookings" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 text-xs font-bold transition">↻</button>
+        <span id="badgeBookingCount" class="bg-teal-50 text-teal-800 font-extrabold text-xs px-3 py-1 rounded-full border border-teal-200">
+          Loading...
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 pt-4 space-y-4">
+
+    <!-- Search & Status Tabs Row matching Android BookingsFragment -->
+    <div class="relative">
+      <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
+      <input id="bookingSearchInput" type="search" oninput="onBookingSearch(this.value)" placeholder="Search by hotel, tour, or booking ID..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white border border-slate-200 text-xs font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-teal-600 shadow-xs">
+    </div>
+
+    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 text-xs font-bold" id="bookingStatusTabs">
+      <button data-filter="ALL" class="chip-btn active px-4 py-2 rounded-xl bg-teal-700 text-white border border-teal-700 whitespace-nowrap shadow-sm" onclick="filterStatus('ALL')">All</button>
+      <button data-filter="HOTELS" class="chip-btn px-4 py-2 rounded-xl bg-white text-slate-700 border border-slate-200 whitespace-nowrap hover:border-teal-500 transition" onclick="filterStatus('HOTELS')">Hotels</button>
+      <button data-filter="TOURS" class="chip-btn px-4 py-2 rounded-xl bg-white text-slate-700 border border-slate-200 whitespace-nowrap hover:border-teal-500 transition" onclick="filterStatus('TOURS')">Tours</button>
+      <button data-filter="COMPLETED" class="chip-btn px-4 py-2 rounded-xl bg-white text-slate-700 border border-slate-200 whitespace-nowrap hover:border-teal-500 transition" onclick="filterStatus('COMPLETED')">Completed</button>
+      <button data-filter="CANCELLED" class="chip-btn px-4 py-2 rounded-xl bg-white text-slate-700 border border-slate-200 whitespace-nowrap hover:border-teal-500 transition" onclick="filterStatus('CANCELLED')">Cancelled</button>
+    </div>
+
+    <!-- Bookings List Container matching item_booking.xml -->
+    <div id="bookingsList" class="space-y-4">
+      <div class="app-card h-48 skeleton-shimmer rounded-3xl"></div>
+      <div class="app-card h-48 skeleton-shimmer rounded-3xl"></div>
+    </div>
+
+    <!-- Empty State Container -->
+    <div id="emptyBookings" class="hidden text-center py-20 space-y-3">
+      <div class="text-4xl">🧳</div>
+      <h3 class="text-base font-bold text-slate-800">No bookings found in this category</h3>
+      <p class="text-xs text-slate-500">Explore verified hotels and tour packages across India.</p>
+      <a href="explore.html" class="inline-block bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-xs px-5 py-2.5 rounded-xl shadow-md transition">
+        Explore Destinations
+      </a>
+    </div>
+
+  </main>
+
+  <!-- Cancel Confirmation Modal -->
+  <div id="cancelModal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl text-center">
+      <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 text-xl font-black mx-auto flex items-center justify-center">
+        ⚠️
+      </div>
+      <div>
+        <h3 class="text-base font-black text-slate-900">Cancel Booking?</h3>
+        <p id="cancelModalDesc" class="text-xs text-slate-500 mt-1">
+          Are you sure you want to cancel this reservation? 100% refund of ₹<span id="cancelRefundAmount" class="font-bold text-slate-800">0</span> will be processed back to your original payment method.
+        </p>
+      </div>
+      <div class="flex items-center gap-2 pt-2">
+        <button onclick="closeCancelModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs py-3 rounded-2xl">
+          Keep Booking
+        </button>
+        <button onclick="confirmCancelAction()" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs py-3 rounded-2xl shadow-md">
+          Yes, Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rate & Feedback Modal matching Android BookingsFragment -->
+  <div id="feedbackModal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <span id="fbBannerTag" class="text-[10px] font-black text-teal-700 uppercase tracking-wider block">POST-STAY FEEDBACK</span>
+          <h3 id="fbTitle" class="text-sm font-black text-slate-900 truncate max-w-[240px]">Rate your stay</h3>
+        </div>
+        <button onclick="closeFeedbackModal()" class="text-slate-400 hover:text-slate-600 text-lg font-bold">✕</button>
+      </div>
+
+      <div class="text-center space-y-2">
+        <div class="flex items-center justify-center gap-2" id="fbStarsRow">
+          <button type="button" onclick="setFeedbackRating(1)" class="fb-star text-2xl transition">★</button>
+          <button type="button" onclick="setFeedbackRating(2)" class="fb-star text-2xl transition">★</button>
+          <button type="button" onclick="setFeedbackRating(3)" class="fb-star text-2xl transition">★</button>
+          <button type="button" onclick="setFeedbackRating(4)" class="fb-star text-2xl transition">★</button>
+          <button type="button" onclick="setFeedbackRating(5)" class="fb-star text-2xl transition">★</button>
+        </div>
+        <p id="fbMoodLabel" class="text-xs font-extrabold text-teal-700">Loved it! (5/5)</p>
+      </div>
+
+      <div>
+        <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1.5">Quick Tags</label>
+        <div class="flex flex-wrap gap-1.5" id="fbTagsGroup">
+          <button type="button" onclick="toggleFbTag(this)" class="fb-tag px-2.5 py-1 rounded-xl text-[11px] font-bold border border-slate-200 text-slate-600 bg-slate-50">Clean Room</button>
+          <button type="button" onclick="toggleFbTag(this)" class="fb-tag px-2.5 py-1 rounded-xl text-[11px] font-bold border border-slate-200 text-slate-600 bg-slate-50">Great Staff</button>
+          <button type="button" onclick="toggleFbTag(this)" class="fb-tag px-2.5 py-1 rounded-xl text-[11px] font-bold border border-slate-200 text-slate-600 bg-slate-50">Good Location</button>
+          <button type="button" onclick="toggleFbTag(this)" class="fb-tag px-2.5 py-1 rounded-xl text-[11px] font-bold border border-slate-200 text-slate-600 bg-slate-50">Value for Money</button>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Your Review</label>
+        <textarea id="fbCommentInput" rows="3" placeholder="Share your experience..." class="w-full bg-slate-50 text-xs font-semibold text-slate-800 p-3 rounded-2xl border border-slate-200 focus:outline-none focus:border-teal-600"></textarea>
+      </div>
+
+      <div class="flex gap-2">
+        <button type="button" onclick="closeFeedbackModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs py-3 rounded-2xl">Cancel</button>
+        <button type="button" id="btnSubmitFeedback" onclick="submitBookingFeedback()" class="flex-1 bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-xs py-3 rounded-2xl shadow-md">Submit Review</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    let myBookings = [];
+    let currentFilter = 'ALL';
+    let currentSearch = '';
+    let cancelTargetId = null;
+    const roomImageMap = {};
+    const tourImageMap = {};
+    const hotelFeedbackMap = {};
+
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getDestinationFallbackImg(name, isHotel) {
+      const n = String(name || '').toLowerCase();
+      if (n.includes('darjeeling')) return 'assets/dest_darjeeling.jpg';
+      if (n.includes('sundarban')) return 'assets/dest_sundarban.jpg';
+      if (n.includes('manali')) return 'assets/dest_manali.jpg';
+      if (n.includes('kashmir')) return 'assets/dest_kashmir.jpg';
+      if (n.includes('goa')) return 'assets/dest_goa.jpg';
+      if (n.includes('kerala')) return 'assets/dest_kerala.jpg';
+      if (n.includes('rajasthan') || n.includes('jaipur')) return 'assets/dest_rajasthan.jpg';
+      if (n.includes('kolkata') || n.includes('calcutta')) return 'assets/dest_kolkata.jpg';
+      return isHotel ? 'assets/hotel_card_facade.jpg' : 'assets/dest_darjeeling.jpg';
+    }
+
+    function parseGuestSummary(guestDetails) {
+      if (!guestDetails) return '';
+      try {
+        const arr = typeof guestDetails === 'string' ? JSON.parse(guestDetails) : guestDetails;
+        if (Array.isArray(arr) && arr.length > 0) {
+          return arr.map(g => {
+            const nm = g.name || g.fullName || '';
+            const age = g.age ? `${g.age}y` : '';
+            const gen = g.gender || '';
+            const meta = [age, gen].filter(Boolean).join(', ');
+            return meta ? `${nm} (${meta})` : nm;
+          }).filter(Boolean).join(', ');
+        }
+      } catch (e) {}
+      return typeof guestDetails === 'string' ? guestDetails : '';
+    }
+
+    function normalizeBooking(b) {
+      const rawType = (b.bookingType || b.itemType || 'HOTEL').toString().toUpperCase();
+      const isHotel = rawType === 'HOTEL' || rawType === 'ROOM';
+      const idNum = b.id || b.bookingId || '';
+      const displayRef = (typeof b.bookingId === 'string' && b.bookingId.startsWith('BYS-'))
+        ? b.bookingId
+        : (idNum ? ('BYS-' + String(idNum).padStart(8, '0')) : 'BYS-BOOKING');
+      const refId = Number(b.referenceId || b.roomId || b.tourId || 0);
+      const rawTitle = b.referenceName || b.title || b.hotelName || (isHotel ? 'Hotel Stay' : 'Tour Package');
+      const roomMatch = rawTitle.match(/room\s*#?\s*([a-z0-9-]+)/i);
+      const roomNumber = b.roomNumber || (roomMatch ? roomMatch[1] : '');
+      const fallbackImg = getDestinationFallbackImg(rawTitle, isHotel);
+      const resolvedImg = b.imageUrl
+        || (isHotel ? roomImageMap[refId] : tourImageMap[refId])
+        || fallbackImg;
+      const totalAmount = Number(b.totalAmount ?? b.totalPrice ?? b.grandTotal ?? 0);
+      const advanceAmount = Number(b.advanceAmount ?? 0);
+      let balanceAmount = Number(b.balanceAmount ?? 0);
+      const payMethod = (b.paymentMethod || 'ONLINE').toUpperCase();
+      const payStatus = (b.paymentStatus || '').toUpperCase();
+      if (balanceAmount <= 0 && (payMethod === 'PAY_ON_SPOT' || payMethod === 'SPOT' || payStatus === 'PENDING_SPOT')) {
+        balanceAmount = Math.max(0, totalAmount - advanceAmount);
+      }
+      const nights = Number(b.durationNights || b.nights || b.days || 1);
+      const guests = Number(b.totalGuests || b.guests || b.guestCount || 1);
+      const user = app.getUser() || {};
+      return {
+        ...b,
+        title: rawTitle,
+        subtitle: b.subtitle || b.bookingRangeText || (isHotel ? `${nights} Night${nights > 1 ? 's' : ''} Stay` : `${nights} Day${nights > 1 ? 's' : ''} Tour`),
+        customerName: b.customerName || b.guestName || user.fullName || '',
+        customerPhone: b.customerPhone || b.guestPhone || user.mobile || '',
+        _rawId: idNum,
+        _refId: refId,
+        _displayRef: displayRef,
+        _isHotel: isHotel,
+        _roomNumber: roomNumber,
+        _title: rawTitle,
+        _subtitle: b.subtitle || b.bookingRangeText || (isHotel ? `${nights} Night${nights > 1 ? 's' : ''} Stay` : `${nights} Day${nights > 1 ? 's' : ''} Tour`),
+        _checkIn: b.checkInDate || b.checkIn || '—',
+        _checkOut: b.checkOutDate || b.checkOut || '—',
+        _nights: nights,
+        _guests: guests,
+        _guestSummary: parseGuestSummary(b.guestDetails),
+        _totalAmount: totalAmount,
+        _advanceAmount: advanceAmount,
+        _balanceAmount: balanceAmount,
+        _paymentMethod: payMethod,
+        _paymentStatus: payStatus,
+        _status: (b.status || 'CONFIRMED').toUpperCase(),
+        _cancelledBy: (b.cancelledBy || '').toUpperCase(),
+        _cancellationReason: b.cancellationReason || '',
+        _createdAt: b.createdAt || '',
+        _imageUrl: resolvedImg,
+        _fallbackImg: fallbackImg
+      };
+    }
+
+    async function loadBookings() {
+      try {
+        localStorage.removeItem('bys_bookings');
+        localStorage.removeItem('bys_bookings_v3');
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => {});
+        }
+        if (window.caches && caches.keys) {
+          caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
+        }
+      } catch (e) {}
+      const user = app.getUser();
+      const jwtUserId = (window.api && typeof window.api.getJwtUserId === 'function') ? window.api.getJwtUserId() : null;
+      const effectiveUserId = Number(jwtUserId || (user && user.id) || 0);
+      if (!window.api || !window.api.isAuthenticated() || effectiveUserId <= 0) {
+        if (window.api && typeof window.api.requireLoginOrRedirect === 'function') {
+          window.api.requireLoginOrRedirect();
+        } else {
+          window.location.href = 'login.html?redirect=' + encodeURIComponent(window.location.href);
+        }
+        return;
+      }
+
+      if (user && jwtUserId && Number(user.id) !== jwtUserId) {
+        user.id = jwtUserId;
+        app.setUser(user);
+      }
+
+      try {
+        const bookRes = await api.getUserBookings(effectiveUserId);
+
+        if (bookRes && bookRes.success && Array.isArray(bookRes.data)) {
+          myBookings = bookRes.data
+            .filter(b => (b.status || '').toUpperCase() !== 'LOCKED_PAYMENT')
+            .sort((a, b) => Number(b.id || 0) - Number(a.id || 0))
+            .map(normalizeBooking);
+          renderBookings();
+
+          // Enrich real room/tour thumbnails & user feedbacks in background without blocking initial render
+          Promise.all([
+            api.getRooms().catch(() => null),
+            api.getTours().catch(() => null),
+            api.getUserHotelFeedbacks(effectiveUserId).catch(() => null)
+          ]).then(([roomsRes, toursRes, fbRes]) => {
+            let changed = false;
+            if (roomsRes && roomsRes.success && Array.isArray(roomsRes.data)) {
+              roomsRes.data.forEach(r => { if (r && r.id && r.imageUrl) roomImageMap[Number(r.id)] = r.imageUrl; });
+              changed = true;
+            }
+            if (toursRes && toursRes.success && Array.isArray(toursRes.data)) {
+              toursRes.data.forEach(t => { if (t && t.id && t.imageUrl) tourImageMap[Number(t.id)] = t.imageUrl; });
+              changed = true;
+            }
+            if (fbRes && fbRes.success && Array.isArray(fbRes.data)) {
+              fbRes.data.forEach(f => { if (f && f.bookingId) hotelFeedbackMap[Number(f.bookingId)] = f; });
+              changed = true;
+            }
+            if (changed && myBookings.length > 0) {
+              myBookings = myBookings.map(b => normalizeBooking(b));
+              renderBookings();
+            }
+          });
+          return;
+        } else {
+          myBookings = [];
+          const errMsg = (bookRes && bookRes.message) ? bookRes.message : 'Unable to fetch bookings from server.';
+          if (/auth|token|unauthorized/i.test(errMsg)) {
+            app.showToast('Session expired. Please sign in again.', 'warning');
+            setTimeout(() => { window.location.href = 'login.html?redirect=' + encodeURIComponent(window.location.href); }, 600);
+            return;
+          }
+          renderBookings();
+          const listContainer = document.getElementById('bookingsList');
+          const emptyState = document.getElementById('emptyBookings');
+          if (emptyState) emptyState.classList.add('hidden');
+          if (listContainer) {
+            listContainer.innerHTML = `
+              <div class="bg-rose-50 border border-rose-200 rounded-3xl p-6 text-center space-y-3">
+                <div class="text-2xl">⚠️</div>
+                <h3 class="text-sm font-black text-rose-800">${esc(errMsg)}</h3>
+                <div class="flex justify-center gap-2">
+                  <button onclick="loadBookings()" class="bg-teal-700 text-white text-xs font-extrabold px-4 py-2 rounded-xl">Retry</button>
+                  <a href="login.html?redirect=${encodeURIComponent(window.location.href)}" class="bg-white border border-slate-200 text-slate-700 text-xs font-extrabold px-4 py-2 rounded-xl">Re-Login</a>
+                </div>
+              </div>`;
+          }
+          return;
+        }
+      } catch (e) {
+        myBookings = [];
+        app.showToast('Could not load your bookings from server. Please try again.', 'error');
+      }
+
+      renderBookings();
+    }
+
+    function onBookingSearch(val) {
+      currentSearch = (val || '').trim().toLowerCase();
+      renderBookings();
+    }
+
+    function filterStatus(status) {
+      currentFilter = status;
+      document.querySelectorAll('#bookingStatusTabs .chip-btn').forEach(btn => {
+        if ((btn.getAttribute('data-filter') || '') === status) {
+          btn.className = 'chip-btn active px-4 py-2 rounded-xl bg-teal-700 text-white border border-teal-700 whitespace-nowrap shadow-sm';
+        } else {
+          btn.className = 'chip-btn px-4 py-2 rounded-xl bg-white text-slate-700 border border-slate-200 whitespace-nowrap hover:border-teal-500 transition';
+        }
+      });
+      renderBookings();
+    }
+
+    function openBookingTarget(index) {
+      if (myBookings[index]) {
+        app.setTargetBooking(myBookings[index]);
+      }
+    }
+
+    function parseCreatedAtMs(raw) {
+      if (!raw) return NaN;
+      if (Array.isArray(raw) && raw.length >= 5) {
+        return Date.UTC(raw[0], (raw[1] || 1) - 1, raw[2] || 1, raw[3] || 0, raw[4] || 0, raw[5] || 0);
+      }
+      if (typeof raw === 'string') {
+        return Date.parse(raw.endsWith('Z') ? raw : raw + 'Z');
+      }
+      return NaN;
+    }
+
+    function isCancelledOrRejected(status) {
+      const s = String(status || '').toUpperCase();
+      return s === 'CANCELLED' || s === 'REJECTED' || s.includes('CANCEL');
+    }
+
+    function isAcceptedStatus(status) {
+      const s = String(status || '').toUpperCase();
+      return ['ACCEPTED', 'CONFIRMED', 'PAID', 'PENDING_CHECKIN', 'CHECKED_IN', 'CHECKED_OUT',
+        'COMPLETED', 'BOARDED', 'ONGOING', 'IN_TRANSIT', 'STARTED', 'CONTINUE'].includes(s);
+    }
+
+    function isPendingApprovalStatus(status) {
+      const s = String(status || '').toUpperCase();
+      return ['PENDING', 'PENDING_APPROVAL', 'PENDING_CONFIRMATION', 'PENDING_VERIFICATION', 'PENDING_SPOT'].includes(s);
+    }
+
+    function isCompletedStatus(status) {
+      const s = String(status || '').toUpperCase();
+      return s === 'COMPLETED' || s === 'CHECKED_OUT';
+    }
+
+    function isBeforeCheckInDate(checkInStr) {
+      if (!checkInStr || checkInStr === '—') return true;
+      const m = String(checkInStr).match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (!m) return true;
+      const today = new Date();
+      const todayMid = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
+      const inMid = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).getTime();
+      return todayMid < inMid;
+    }
+
+    function canUserCancelBooking(b) {
+      if (isCancelledOrRejected(b._status)) return false;
+      if (['CHECKED_IN', 'CHECKED_OUT', 'COMPLETED', 'BOARDED', 'ONGOING', 'IN_TRANSIT', 'STARTED'].includes(b._status)) {
+        return false;
+      }
+      if (isPendingApprovalStatus(b._status)) return true;
+      return isBeforeCheckInDate(b._checkIn);
+    }
+
+    function isWithin24Hours(createdAtRaw) {
+      const ms = parseCreatedAtMs(createdAtRaw);
+      if (isNaN(ms)) return true;
+      return (Date.now() - ms) <= 24 * 60 * 60 * 1000;
+    }
+
+    function getStatusBadgeInfo(b) {
+      const status = b._status;
+      if (isCancelledOrRejected(status)) {
+        let label = '✕ CANCELLED';
+        if (b._cancelledBy === 'SYSTEM' || b._cancelledBy === 'AUTO_CANCEL' || b._cancelledBy === 'SYSTEM_NOSHOW') label = '✕ AUTO-CANCELLED';
+        else if (b._cancelledBy === 'AGENCY') label = '✕ CANCELLED BY AGENCY';
+        else if (b._cancelledBy === 'HOTEL' || b._cancelledBy === 'PARTNER') label = '✕ CANCELLED BY HOTEL';
+        return { cls: 'bg-rose-50 text-rose-700 border border-rose-200', label };
+      }
+      if (isCompletedStatus(status)) {
+        return { cls: 'bg-emerald-50 text-emerald-700 border border-emerald-200', label: '✓ COMPLETED' };
+      }
+      if (status === 'BOARDED' || status === 'ONGOING' || status === 'IN_TRANSIT' || status === 'STARTED') {
+        return { cls: 'bg-cyan-50 text-cyan-800 border border-cyan-200', label: '● BOARDED / ACTIVE' };
+      }
+      if (isAcceptedStatus(status)) {
+        return { cls: 'bg-emerald-50 text-emerald-700 border border-emerald-200', label: '● CONFIRMED' };
+      }
+      if (status === 'PENDING_APPROVAL' && b._isHotel && b._createdAt) {
+        const createdMs = parseCreatedAtMs(b._createdAt);
+        if (!isNaN(createdMs)) {
+          const minsLeft = Math.ceil((createdMs + 60 * 60 * 1000 - Date.now()) / 60000);
+          if (minsLeft > 0 && minsLeft <= 60) {
+            return { cls: 'bg-amber-50 text-amber-700 border border-amber-200', label: `⏳ PENDING (~${minsLeft}m)` };
+          }
+        }
+      }
+      return { cls: 'bg-amber-50 text-amber-700 border border-amber-200', label: '⏳ ' + status.replace(/_/g, ' ') };
+    }
+
+    function renderBookings() {
+      const listContainer = document.getElementById('bookingsList');
+      const emptyState = document.getElementById('emptyBookings');
+      const badge = document.getElementById('badgeBookingCount');
+
+      const filteredWithIdx = myBookings
+        .map((b, idx) => ({ b, idx }))
+        .filter(({ b }) => {
+          if (currentFilter === 'HOTELS' && !b._isHotel) return false;
+          if (currentFilter === 'TOURS' && b._isHotel) return false;
+          if (currentFilter === 'COMPLETED' && !isCompletedStatus(b._status)) return false;
+          if (currentFilter === 'CANCELLED' && !isCancelledOrRejected(b._status)) return false;
+          if (currentSearch) {
+            const hay = `${b._title} ${b._subtitle} ${b._displayRef} ${b._rawId} ${b._status} ${b._guestSummary}`.toLowerCase();
+            if (!hay.includes(currentSearch)) return false;
+          }
+          return true;
+        });
+
+      badge.textContent = `${filteredWithIdx.length} Booking${filteredWithIdx.length === 1 ? '' : 's'}`;
+
+      if (filteredWithIdx.length === 0) {
+        listContainer.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      listContainer.innerHTML = filteredWithIdx.map(({ b, idx }) => {
+        const badgeInfo = getStatusBadgeInfo(b);
+        const isCancelled = isCancelledOrRejected(b._status);
+        const isCompleted = isCompletedStatus(b._status);
+        const canTrack = !isCancelled;
+        const canChat = !isCancelled;
+        const canPrint = !isCancelled && isAcceptedStatus(b._status);
+        const canCancel = canUserCancelBooking(b);
+        const showActionsRow = canTrack || canChat || canPrint || isCompleted || canCancel;
+
+        const existingFb = hotelFeedbackMap[Number(b._rawId)] || null;
+        const fbRating = existingFb ? Number(existingFb.rating || 5) : 0;
+
+        const isSpot = b._paymentMethod === 'PAY_ON_SPOT' || b._paymentMethod === 'SPOT' || b._balanceAmount > 0;
+        const typePill = b._isHotel
+          ? (b._roomNumber ? `HOTEL • ROOM ${esc(b._roomNumber)}` : 'HOTEL ROOM')
+          : 'TOUR PACKAGE';
+
+        return `
+          <div class="app-card overflow-hidden bg-white border border-slate-200/80 rounded-3xl p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-[10px] font-black px-2.5 py-0.5 rounded-full ${b._isHotel ? 'bg-sky-50 text-sky-700 border border-sky-200' : 'bg-amber-50 text-amber-800 border border-amber-200'}">
+                  ${typePill}
+                </span>
+                <span class="font-mono text-xs font-black text-slate-800">#${esc(b._displayRef)}</span>
+              </div>
+              <span class="text-[10px] font-black px-2.5 py-0.5 rounded-full ${badgeInfo.cls}">
+                ${esc(badgeInfo.label)}
+              </span>
+            </div>
+
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-slate-100 flex-shrink-0">
+                <img src="${esc(b._imageUrl)}" alt="${esc(b._title)}" onerror="this.src='${esc(b._fallbackImg)}'" class="w-full h-full object-cover">
+              </div>
+
+              <div class="flex-1 min-w-0">
+                <h3 class="text-sm sm:text-base font-black text-slate-900 truncate">${esc(b._title)}</h3>
+                <p class="text-xs text-slate-500 truncate mt-0.5">${esc(b._checkIn)} → ${esc(b._checkOut)} • ${b._nights} ${b._isHotel ? (b._nights > 1 ? 'Nights' : 'Night') : (b._nights > 1 ? 'Days' : 'Day')}</p>
+                <div class="flex flex-wrap items-center gap-1.5 mt-1 text-xs text-slate-600 font-medium">
+                  <span>👤 ${b._guests} Guest${b._guests > 1 ? 's' : ''}${b._guestSummary ? ' • ' + esc(b._guestSummary) : ''}</span>
+                </div>
+                <div class="mt-1.5 flex flex-wrap items-center gap-2">
+                  ${isSpot ? `
+                    <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-orange-50 text-orange-700 border border-orange-200">PAY ON SPOT</span>
+                    <span class="text-[11px] font-bold text-orange-700">Paid Adv: ₹${b._advanceAmount.toLocaleString('en-IN')} • Due: ₹${b._balanceAmount.toLocaleString('en-IN')}</span>
+                  ` : `
+                    <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">${esc(b._paymentMethod.replace(/_/g, ' '))} • ${b._paymentStatus === 'PAID' ? 'Paid in Full' : esc(b._paymentStatus || 'ONLINE')}</span>
+                    <span class="text-[11px] font-bold text-emerald-700">Due: ₹0</span>
+                  `}
+                </div>
+              </div>
+
+              <div class="text-right flex-shrink-0">
+                <span class="text-[10px] text-slate-400 font-bold block uppercase">${b._balanceAmount > 0 ? 'Total Amount' : 'Total Paid'}</span>
+                <span class="text-base font-black text-teal-700">₹${b._totalAmount.toLocaleString('en-IN')}</span>
+              </div>
+            </div>
+
+            ${isCancelled && b._cancellationReason ? `
+              <div class="bg-rose-50/70 border border-rose-200 rounded-2xl p-3 text-xs space-y-1">
+                <div class="font-extrabold text-rose-700">Reason: ${esc(b._cancellationReason)}</div>
+                ${(b._advanceAmount > 0 || b._paymentStatus === 'PAID' || b._paymentStatus.includes('REFUND')) ? `
+                  <div class="text-[11px] font-bold ${b._paymentStatus.includes('REFUND') ? 'text-emerald-700' : 'text-amber-700'}">
+                    ${b._paymentStatus.includes('REFUND') ? '✓ Refund Tracker: Requested → Processing → Refunded to Bank/UPI' : '⏳ Refund Tracker: Requested → Processing (3-5 working days) → Bank/UPI'}
+                  </div>
+                ` : ''}
+              </div>
+            ` : ''}
+
+            ${isCompleted && existingFb ? `
+              <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5 text-xs">
+                <span class="px-2 py-0.5 rounded-lg font-black text-white ${fbRating >= 4 ? 'bg-emerald-600' : (fbRating === 3 ? 'bg-amber-600' : 'bg-rose-600')}">${fbRating}.0 ★</span>
+                <span class="font-semibold text-slate-700 truncate">${esc([existingFb.remarkTags, existingFb.feedbackText ? '"' + existingFb.feedbackText + '"' : ''].filter(Boolean).join(' • ') || 'Verified Rating Submitted')}</span>
+              </div>
+            ` : ''}
+
+            ${showActionsRow ? `
+              <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  ${canChat ? `
+                    <a href="chat.html?bookingId=${encodeURIComponent(b._rawId)}" onclick="openBookingTarget(${idx})" class="bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 text-xs font-extrabold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 shadow-xs">
+                      <span>💬</span> <span>Host Chat</span>
+                    </a>
+                  ` : ''}
+                  ${canPrint ? `
+                    <a href="invoice.html?bookingId=${encodeURIComponent(b._rawId)}" onclick="openBookingTarget(${idx})" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 shadow-xs">
+                      <span>📄</span> <span>View Bill</span>
+                    </a>
+                  ` : ''}
+                  ${canTrack ? `
+                    <a href="tracking.html?bookingId=${encodeURIComponent(b._rawId)}&type=${b._isHotel ? 'HOTEL' : 'TOUR'}&tourId=${encodeURIComponent(b._refId || 0)}&dest=${encodeURIComponent(b._title)}" class="bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs font-extrabold px-3 py-2 rounded-xl transition flex items-center gap-1 shadow-xs">
+                      <span>🗺️</span> <span>${b._isHotel ? 'Live Map' : 'Track Driver'}</span>
+                    </a>
+                  ` : ''}
+                </div>
+
+                ${isCompleted ? `
+                  <button type="button" onclick="openFeedbackModal(${idx})" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold px-4 py-2 rounded-xl transition flex items-center gap-1 shadow-xs">
+                    <span>★</span> <span>${existingFb ? `Rated ${fbRating}★` : (b._isHotel ? 'Rate Stay' : 'Rate Tour')}</span>
+                  </button>
+                ` : (canCancel ? `
+                  <button type="button" onclick="requestCancelBooking(${idx})" class="border border-rose-200 bg-white hover:bg-rose-50 text-xs font-extrabold text-rose-600 px-3.5 py-2 rounded-xl transition">
+                    Cancel Booking
+                  </button>
+                ` : '')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function requestCancelBooking(index) {
+      const b = myBookings[index];
+      if (!b) return;
+      cancelTargetId = b._rawId;
+      const isSpot = b._paymentMethod === 'PAY_ON_SPOT' || b._paymentMethod === 'SPOT' || b._balanceAmount > 0;
+      const paidAmt = isSpot ? b._advanceAmount : (b._paymentStatus === 'PAID' || b._paymentStatus === 'PAID_ESCROW' ? b._totalAmount : 0);
+      const refundAmt = isWithin24Hours(b._createdAt) ? paidAmt : 0;
+      const descEl = document.getElementById('cancelModalDesc');
+      if (descEl) {
+        descEl.innerHTML = refundAmt > 0
+          ? `Are you sure you want to cancel this reservation? Since you are cancelling within 24 hours, a refund of <strong class="text-slate-800">₹${Number(refundAmt).toLocaleString('en-IN')}</strong> will be processed back to your original payment method.`
+          : `Are you sure you want to cancel this reservation? Standard 24-hour free cancellation window has passed (₹0 refund eligible).`;
+      }
+      document.getElementById('cancelModal').classList.remove('hidden');
+    }
+
+    let fbTargetIdx = null;
+    let fbCurrentRating = 5;
+
+    function openFeedbackModal(index) {
+      const b = myBookings[index];
+      if (!b) return;
+      fbTargetIdx = index;
+      const existing = hotelFeedbackMap[Number(b._rawId)] || null;
+      fbCurrentRating = existing ? Number(existing.rating || 5) : 5;
+      document.getElementById('fbBannerTag').textContent = b._isHotel ? 'POST-STAY HOTEL FEEDBACK' : 'POST-TRIP FEEDBACK';
+      document.getElementById('fbTitle').textContent = b._title;
+      document.getElementById('fbCommentInput').value = existing && existing.feedbackText ? existing.feedbackText : '';
+      document.querySelectorAll('#fbTagsGroup .fb-tag').forEach(btn => {
+        const active = existing && existing.remarkTags && existing.remarkTags.includes(btn.textContent.trim());
+        btn.className = active
+          ? 'fb-tag px-2.5 py-1 rounded-xl text-[11px] font-bold border border-teal-600 text-teal-800 bg-teal-50'
+          : 'fb-tag px-2.5 py-1 rounded-xl text-[11px] font-bold border border-slate-200 text-slate-600 bg-slate-50';
+      });
+      setFeedbackRating(fbCurrentRating);
+      document.getElementById('feedbackModal').classList.remove('hidden');
+    }
+
+    function closeFeedbackModal() {
+      document.getElementById('feedbackModal').classList.add('hidden');
+    }
+
+    function setFeedbackRating(r) {
+      fbCurrentRating = r;
+      const moods = { 1: 'Poor (1/5)', 2: 'Fair (2/5)', 3: 'Good (3/5)', 4: 'Very Good (4/5)', 5: 'Loved it! (5/5)' };
+      document.getElementById('fbMoodLabel').textContent = moods[r] || `${r}/5`;
+      document.querySelectorAll('#fbStarsRow .fb-star').forEach((el, i) => {
+        el.style.color = (i < r) ? '#F59E0B' : '#CBD5E1';
+      });
+    }
+
+    function toggleFbTag(btn) {
+      const isSelected = btn.classList.contains('border-teal-600');
+      btn.className = !isSelected
+        ? 'fb-tag px-2.5 py-1 rounded-xl text-[11px] font-bold border border-teal-600 text-teal-800 bg-teal-50'
+        : 'fb-tag px-2.5 py-1 rounded-xl text-[11px] font-bold border border-slate-200 text-slate-600 bg-slate-50';
+    }
+
+    async function submitBookingFeedback() {
+      const b = myBookings[fbTargetIdx];
+      if (!b || !window.api) return;
+      const user = app.getUser() || {};
+      const tags = Array.from(document.querySelectorAll('#fbTagsGroup .fb-tag.border-teal-600'))
+        .map(el => el.textContent.trim()).join(', ');
+      const comment = document.getElementById('fbCommentInput').value.trim();
+      const btn = document.getElementById('btnSubmitFeedback');
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+      try {
+        const res = await api.submitHotelFeedback({
+          bookingId: Number(b._rawId),
+          roomId: Number(b.referenceId || 0),
+          partnerId: Number(b.partnerId || 0),
+          userId: Number(api.getJwtUserId() || user.id || 0),
+          customerName: user.fullName || b.customerName || 'Guest',
+          hotelName: b._title,
+          roomName: b._subtitle,
+          rating: fbCurrentRating,
+          remarkTags: tags,
+          feedbackText: comment
+        });
+        if (res && res.success) {
+          hotelFeedbackMap[Number(b._rawId)] = res.data || { rating: fbCurrentRating, remarkTags: tags, feedbackText: comment };
+          closeFeedbackModal();
+          renderBookings();
+          app.showToast('Thank you for your feedback!', 'success');
+        } else {
+          app.showToast((res && res.message) || 'Could not submit feedback.', 'error');
+        }
+      } catch (e) {
+        app.showToast('Failed to submit feedback.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Submit Review';
+      }
+    }
+
+    function closeCancelModal() {
+      document.getElementById('cancelModal').classList.add('hidden');
+    }
+
+    async function confirmCancelAction() {
+      closeCancelModal();
+      try {
+        const res = await api.cancelBooking(cancelTargetId, 'User requested cancellation');
+        if (res && res.success) {
+          app.showToast(res.message || 'Booking cancelled successfully.', 'info');
+          await loadBookings();
+          return;
+        }
+        app.showToast((res && res.message) || 'Could not cancel booking.', 'error');
+      } catch (e) {
+        app.showToast('Failed to cancel booking. Please try again.', 'error');
+      }
+    }
+
+    app.injectBottomNav('bookings');
+    loadBookings();
+  </script>
+</body>
+</html>

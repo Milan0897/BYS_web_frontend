@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In &bull; Bharat Yatra Sathi</title>
+  <link rel="icon" type="image/png" href="assets/app_launcher_icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+  <style>
+    :root {
+      --pine: #0B3B2C;
+      --pine-hover: #134e3b;
+      --gold: #C5A880;
+      --canvas: #F8F9F8;
+      --ink: #1C2D27;
+      --muted: #556B62;
+      --border: #DDE5E0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--canvas);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Navigation Bar */
+    .auth-nav {
+      height: 72px;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: #FFFFFF;
+    }
+
+    .auth-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .auth-brand-logo {
+      height: 38px;
+      width: auto;
+      max-width: 130px;
+      object-fit: contain;
+    }
+
+    .auth-brand-meta {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .auth-brand-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--pine);
+      letter-spacing: -0.01em;
+    }
+
+    .auth-brand-sub {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+    }
+
+    .auth-nav-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+
+    .auth-nav-link:hover {
+      color: var(--pine);
+    }
+
+    /* Main Container */
+    .auth-main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    /* Luxury Auth Card */
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 20px 45px rgba(11, 59, 44, 0.08);
+      overflow: hidden;
+    }
+
+    .auth-card-head {
+      padding: 28px 28px 20px 28px;
+      border-bottom: 1px solid #EEF2F0;
+      text-align: center;
+    }
+
+    .auth-card-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--pine);
+      margin-bottom: 6px;
+    }
+
+    .auth-card-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .auth-card-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .auth-card-body {
+      padding: 28px;
+    }
+
+    .field-group {
+      margin-bottom: 18px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .phone-input-wrap {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #FFFFFF;
+      transition: all 0.2s;
+    }
+
+    .phone-input-wrap:focus-within {
+      border-color: var(--pine);
+      box-shadow: 0 0 0 3px rgba(11, 59, 44, 0.1);
+    }
+
+    .phone-prefix {
+      padding: 12px 14px;
+      background: #F4F7F5;
+      color: var(--pine);
+      font-weight: 700;
+      font-size: 14px;
+      border-right: 1px solid var(--border);
+      user-select: none;
+    }
+
+    .phone-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      font-family: inherit;
+    }
+
+    .input-field {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      font-family: inherit;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .input-field:focus {
+      border-color: var(--pine);
+      box-shadow: 0 0 0 3px rgba(11, 59, 44, 0.1);
+    }
+
+    .otp-field {
+      text-align: center;
+      font-size: 24px;
+      letter-spacing: 8px;
+      font-weight: 700;
+    }
+
+    .info-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #F0F6F3;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 20px;
+      font-size: 12px;
+      color: #17523D;
+      line-height: 1.4;
+    }
+
+    .btn-luxury-pine {
+      width: 100%;
+      background: var(--pine);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 14px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s;
+      box-shadow: 0 4px 14px rgba(11, 59, 44, 0.2);
+    }
+
+    .btn-luxury-pine:hover {
+      background: var(--pine-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(11, 59, 44, 0.25);
+    }
+
+    .btn-luxury-pine:active {
+      transform: translateY(0);
+    }
+
+    .btn-luxury-pine:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-change-number {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--pine);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-change-number:hover {
+      text-decoration: underline;
+    }
+
+    .resend-row {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 12.5px;
+    }
+
+    .resend-btn {
+      background: none;
+      border: none;
+      color: var(--pine);
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+      display: none;
+    }
+
+    .guest-link-row {
+      text-align: center;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid #EEF2F0;
+    }
+
+    .guest-link {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .guest-link:hover {
+      color: var(--pine);
+    }
+
+    .auth-card-foot {
+      padding: 16px 24px;
+      background: #FAFBF9;
+      border-top: 1px solid #EEF2F0;
+      text-align: center;
+      font-size: 11px;
+      color: #7A8E85;
+    }
+
+    /* Toast Notification */
+    #toastWrap {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast-msg {
+      background: #1C2D27;
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast-msg.success {
+      background: #0B3B2C;
+    }
+
+    .toast-msg.error {
+      background: #991B1B;
+    }
+
+    .toast-msg.info {
+      background: #1C2D27;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Top Navigation Bar -->
+  <nav class="auth-nav">
+    <a href="index.html" class="auth-brand">
+      <img src="assets/logo.png" alt="Bharat Yatra Sathi" class="auth-brand-logo"
+        onerror="this.src='assets/taskbar_icon_48.png'">
+      <div class="auth-brand-meta">
+        <span class="auth-brand-name">Bharat Yatra Sathi</span>
+        <span class="auth-brand-sub">Curated Stays &bull; Heritage Tours</span>
+      </div>
+    </a>
+    <a href="index.html" class="auth-nav-link">
+      &larr; Back to Home
+    </a>
+  </nav>
+
+  <!-- Main Luxury Auth Card -->
+  <main class="auth-main">
+    <div class="auth-card">
+      <div class="auth-card-head">
+        <div class="auth-card-tag">Welcome to Bharat Yatra Sathi</div>
+        <h1 class="auth-card-title">Sign In / Sign Up</h1>
+        <p class="auth-card-desc">Enter your 10-digit mobile number for instant SMS OTP verification &amp; instant sign
+          up.</p>
+      </div>
+
+      <div class="auth-card-body">
+        <!-- STEP 1: MOBILE NUMBER -->
+        <div id="stepMobile">
+          <div class="field-group">
+            <label class="field-label" for="inputMobile">Mobile Number</label>
+            <div class="phone-input-wrap">
+              <span class="phone-prefix">+91</span>
+              <input type="tel" id="inputMobile" maxlength="10" placeholder="e.g. 9876543210" class="phone-input"
+                autocomplete="tel">
+            </div>
+          </div>
+
+          <div class="info-pill">
+            <span style="font-size: 15px;">🛡️</span>
+            <span>New accounts are auto-registered instantly. 100% passwordless and secure.</span>
+          </div>
+
+          <button type="button" id="btnSendWaOtp" class="btn-luxury-pine"
+            style="background: linear-gradient(90deg, #00A884 0%, #16B96D 50%, #25D366 100%); box-shadow: 0 8px 20px rgba(22,163,74,0.28);"
+            onclick="handleSendOtp('WHATSAPP')">
+            <span>Get WhatsApp OTP</span>
+            <span>&rarr;</span>
+          </button>
+          <button type="button" id="btnSendOtp" class="btn-luxury-pine"
+            style="margin-top: 10px;"
+            onclick="handleSendOtp('SMS')">
+            <span>Get SMS OTP</span>
+            <span>&rarr;</span>
+          </button>
+        </div>
+
+        <!-- STEP 2: OTP VERIFICATION (Initially Hidden) -->
+        <div id="stepOtp" style="display: none;">
+          <button type="button" class="btn-change-number" onclick="handleBackToMobile()">
+            &larr; Change Number
+          </button>
+
+          <p style="font-size: 13px; color: var(--muted); margin-bottom: 16px;">
+            Enter the 6-digit code sent to <strong id="displayTargetMobile" style="color: var(--pine);">+91</strong>
+          </p>
+
+          <div class="field-group">
+            <label class="field-label" for="inputOtp">6-Digit SMS OTP</label>
+            <input type="tel" id="inputOtp" maxlength="6" placeholder="• • • • • •" class="input-field otp-field"
+              autocomplete="one-time-code">
+          </div>
+
+          <div class="field-group" id="nameFieldGroup" style="display: none;">
+            <label class="field-label" for="inputFullName">Enter Your Name (New Customer)</label>
+            <input type="text" id="inputFullName" placeholder="e.g. Milan Mandal" class="input-field">
+          </div>
+
+          <button type="button" id="btnVerifyProceed" class="btn-luxury-pine" onclick="handleVerifyOtp()">
+            <span>Verify &amp; Enter</span>
+            <span>&check;</span>
+          </button>
+
+          <div class="resend-row">
+            <span id="countdownTimer" style="color: #7A8E85;">Resend OTP in 60s</span>
+            <button type="button" id="btnResendOtp" class="resend-btn" onclick="handleResendOtp()">Resend SMS
+              OTP</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-card-foot">
+        🔒 256-bit Bank-Grade SSL Encryption &bull; Official Bharat Yatra Sathi Portal
+      </div>
+    </div>
+  </main>
+
+  <div id="toastWrap"></div>
+
+  <script src="js/api.js"></script>
+  <script>
+    let currentMobile = '';
+    let currentOtpChannel = 'WHATSAPP';
+    let otpLockoutTimer = null;
+    let isOtpLockedOut = false;
+    let resendTimer = null;
+
+    function showToast(msg, type = 'info') {
+      const wrap = document.getElementById('toastWrap');
+      const toast = document.createElement('div');
+      toast.className = 'toast-msg ' + type;
+      toast.innerHTML = (type === 'success' ? '✓ ' : type === 'error' ? '⚠️ ' : 'ℹ️ ') + msg;
+      wrap.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.4s';
+        setTimeout(() => toast.remove(), 400);
+      }, 3500);
+    }
+
+    async function handleSendOtp(channel = 'WHATSAPP') {
+      const ch = (channel === 'SMS') ? 'SMS' : 'WHATSAPP';
+      const mobileInput = document.getElementById('inputMobile');
+      const mobile = mobileInput ? mobileInput.value.trim().replace(/\D/g, '') : '';
+      if (!/^[6-9]\d{9}$/.test(mobile)) {
+        showToast('Please enter a valid 10-digit Indian mobile number.', 'error');
+        return;
+      }
+
+      currentMobile = mobile;
+      currentOtpChannel = ch;
+      const btnSms = document.getElementById('btnSendOtp');
+      const btnWa = document.getElementById('btnSendWaOtp');
+      if (btnSms) btnSms.disabled = true;
+      if (btnWa) btnWa.disabled = true;
+      if (ch === 'WHATSAPP' && btnWa) {
+        btnWa.innerHTML = '<span>Sending WhatsApp OTP...</span>';
+      } else if (btnSms) {
+        btnSms.innerHTML = '<span>Sending SMS OTP...</span>';
+      }
+
+      let res = null;
+      try {
+        if (window.api && typeof window.api.sendOtp === 'function') {
+          res = await window.api.sendOtp(mobile, ch);
+        }
+      } catch (e) {
+        console.error('API sendOtp warning:', e);
+        res = { success: false, message: e.message || 'Network issue.' };
+      }
+
+      if (btnSms) {
+        btnSms.disabled = false;
+        btnSms.innerHTML = '<span>Get SMS OTP</span> <span>&rarr;</span>';
+      }
+      if (btnWa) {
+        btnWa.disabled = false;
+        btnWa.innerHTML = '<span>Get WhatsApp OTP</span> <span>&rarr;</span>';
+      }
+
+      // STRICT 3-TIER CHECK: Never proceed to OTP step or show success if backend failed!
+      if (!res || res.success !== true) {
+        const errMsg = (res && res.message) ? res.message : 'Failed to dispatch OTP. Please check mobile number or try again.';
+        showToast(errMsg, 'error');
+        return; // Remain on Step 1
+      }
+
+      const resendBtnEl = document.getElementById('btnResendOtp');
+      if (resendBtnEl) {
+        resendBtnEl.textContent = ch === 'WHATSAPP' ? 'Resend WhatsApp OTP' : 'Resend SMS OTP';
+      }
+      document.getElementById('displayTargetMobile').textContent = `+91 ${mobile} (${ch === 'WHATSAPP' ? 'WhatsApp' : 'SMS'})`;
+      const isNewUser = Boolean(res && res.data && res.data.isNewUser === true);
+      const nameGroup = document.getElementById('nameFieldGroup');
+      const nameInp = document.getElementById('inputFullName');
+      if (nameGroup) nameGroup.style.display = isNewUser ? 'block' : 'none';
+      if (nameInp && !isNewUser) nameInp.value = '';
+      document.getElementById('stepMobile').style.display = 'none';
+      document.getElementById('stepOtp').style.display = 'block';
+
+      const otpInp = document.getElementById('inputOtp');
+      if (otpInp) {
+        otpInp.value = '';
+        setTimeout(() => otpInp.focus(), 100);
+      }
+
+      startResendCountdown(180);
+      showToast(res.message || `SMS OTP dispatched to +91 ${mobile}`, 'success');
+    }
+
+    function handleBackToMobile() {
+      document.getElementById('stepOtp').style.display = 'none';
+      document.getElementById('stepMobile').style.display = 'block';
+      const mobileInp = document.getElementById('inputMobile');
+      if (mobileInp) mobileInp.focus();
+    }
+
+    let otpExpired = false;
+
+    function formatOtpTime(sec) {
+      const m = String(Math.floor(Math.max(0, sec) / 60)).padStart(2, '0');
+      const s = String(Math.max(0, sec) % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function startResendCountdown(seconds = 180) {
+      if (resendTimer) clearInterval(resendTimer);
+      otpExpired = false;
+      let rem = seconds;
+      const timerEl = document.getElementById('countdownTimer');
+      const resendBtn = document.getElementById('btnResendOtp');
+      timerEl.style.display = 'inline';
+      timerEl.style.color = '#7A8E85';
+      resendBtn.style.display = 'none';
+      timerEl.textContent = `OTP valid for ${formatOtpTime(rem)}`;
+
+      resendTimer = setInterval(() => {
+        rem--;
+        if (rem <= 0) {
+          clearInterval(resendTimer);
+          otpExpired = true;
+          timerEl.style.display = 'inline';
+          timerEl.style.color = '#DC2626';
+          timerEl.textContent = 'OTP expired. ';
+          resendBtn.style.display = 'inline';
+        } else {
+          timerEl.textContent = `OTP valid for ${formatOtpTime(rem)}`;
+        }
+      }, 1000);
+    }
+
+    async function handleResendOtp() {
+      const resendBtn = document.getElementById('btnResendOtp');
+      resendBtn.style.display = 'none';
+      try {
+        if (window.api && typeof window.api.sendOtp === 'function') {
+          const res = await window.api.sendOtp(currentMobile, currentOtpChannel);
+          if (res && res.success === true) {
+            startResendCountdown(180);
+            showToast(res.message || 'New OTP dispatched.', 'info');
+          } else {
+            resendBtn.style.display = 'inline';
+            showToast((res && res.message) ? res.message : 'Failed to resend SMS OTP.', 'error');
+          }
+        }
+      } catch (e) {
+        resendBtn.style.display = 'inline';
+        showToast('Failed to resend SMS OTP: ' + (e.message || 'Network issue'), 'error');
+      }
+    }
+
+    function parseLockoutSeconds(msg) {
+      const m = /(\d+)m\s*(\d+)s/.exec(msg || '');
+      if (m) return Math.max(1, parseInt(m[1], 10) * 60 + parseInt(m[2], 10));
+      const s = /after\s+(\d+)s/.exec(msg || '');
+      if (s) return Math.max(1, parseInt(s[1], 10));
+      return 15 * 60;
+    }
+
+    function startOtpLockoutCountdown(msg) {
+      if (resendTimer) clearInterval(resendTimer);
+      if (otpLockoutTimer) clearInterval(otpLockoutTimer);
+      isOtpLockedOut = true;
+      otpExpired = true;
+      let rem = parseLockoutSeconds(msg);
+      const otpInp = document.getElementById('inputOtp');
+      const btn = document.getElementById('btnVerifyProceed');
+      const resendBtn = document.getElementById('btnResendOtp');
+      const timerEl = document.getElementById('countdownTimer');
+      if (otpInp) { otpInp.value = ''; otpInp.disabled = true; }
+      if (btn) { btn.disabled = true; btn.innerHTML = `<span>Locked (${formatOtpTime(rem)})</span>`; }
+      if (resendBtn) resendBtn.style.display = 'none';
+      if (timerEl) {
+        timerEl.style.display = 'inline';
+        timerEl.style.color = '#DC2626';
+        timerEl.textContent = `Too many wrong attempts. Locked for ${formatOtpTime(rem)}`;
+      }
+      otpLockoutTimer = setInterval(() => {
+        rem--;
+        if (rem <= 0) {
+          clearInterval(otpLockoutTimer);
+          isOtpLockedOut = false;
+          if (otpInp) otpInp.disabled = false;
+          if (btn) { btn.disabled = false; btn.innerHTML = '<span>Verify &amp; Enter</span> <span>&check;</span>'; }
+          if (timerEl) timerEl.textContent = 'Lockout ended. Click Resend OTP. ';
+          if (resendBtn) resendBtn.style.display = 'inline';
+        } else {
+          if (btn) btn.innerHTML = `<span>Locked (${formatOtpTime(rem)})</span>`;
+          if (timerEl) timerEl.textContent = `Too many wrong attempts. Locked for ${formatOtpTime(rem)}`;
+        }
+      }, 1000);
+    }
+
+    async function handleVerifyOtp() {
+      if (isOtpLockedOut) {
+        showToast('OTP entry is locked for 15 minutes due to too many wrong attempts.', 'error');
+        return;
+      }
+      if (otpExpired) {
+        showToast('OTP has expired after 3 minutes. Please click Resend OTP.', 'error');
+        return;
+      }
+      const otpInp = document.getElementById('inputOtp');
+      const otp = otpInp ? otpInp.value.trim() : '';
+      if (otp.length !== 6) {
+        showToast('Please enter the 6-digit verification code received.', 'error');
+        return;
+      }
+
+      const nameInp = document.getElementById('inputFullName');
+      const name = nameInp ? nameInp.value.trim() : '';
+      const btn = document.getElementById('btnVerifyProceed');
+      btn.disabled = true;
+      btn.innerHTML = '<span>Authenticating...</span>';
+
+      let res = null;
+      try {
+        if (window.api && typeof window.api.verifyOtp === 'function') {
+          res = await window.api.verifyOtp(currentMobile, otp, name);
+        }
+      } catch (err) {
+        console.error('verifyOtp error:', err);
+        res = { success: false, message: err.message || 'Verification failed.' };
+      }
+
+      btn.disabled = false;
+      btn.innerHTML = '<span>Verify &amp; Enter</span> <span>&check;</span>';
+
+      // STRICT 3-TIER CHECK: Reject login if backend rejects OTP!
+      if (!res || res.success !== true) {
+        const errMsg = (res && res.message) ? res.message : 'Invalid or expired OTP. Please enter the correct code.';
+        showToast(errMsg, 'error');
+        const lower = errMsg.toLowerCase();
+        if (lower.includes('locked for 15 minutes') || lower.includes('too many wrong otp') || lower.includes('otp entry is locked')) {
+          startOtpLockoutCountdown(errMsg);
+        }
+        return; // NEVER create dummy user
+      }
+
+      const user = (res.data && res.data.user) ? res.data.user : res.data;
+      const token = (res.data && res.data.token) ? res.data.token : null;
+      const finalName = (user && (user.fullName || user.name)) ? (user.fullName || user.name) : (name || 'Explorer');
+
+      localStorage.setItem('bys_user_phone', (user && (user.phone || user.mobile)) ? (user.phone || user.mobile) : currentMobile);
+      localStorage.setItem('bys_user_name', finalName);
+      if (user) localStorage.setItem('bys_user', JSON.stringify(user));
+      if (token) localStorage.setItem('bys_auth_token', token);
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const rawRedirect = (urlParams.get('redirect') || 'explore.html').trim();
+      const isSafeRelative = rawRedirect && !rawRedirect.startsWith('//') && !/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(rawRedirect);
+      const redirect = isSafeRelative ? rawRedirect : 'explore.html';
+
+      if (needsWebProfileSetup(user)) {
+        showWebProfileSetupModal(user, redirect);
+        return;
+      }
+
+      showToast(`Welcome back, ${finalName}!`, 'success');
+      setTimeout(() => {
+        window.location.href = redirect;
+      }, 700);
+    }
+
+    function needsWebProfileSetup(user) {
+      const nm = ((user && (user.fullName || user.name)) || '').trim();
+      if (!nm) return true;
+      const lower = nm.toLowerCase();
+      return /^traveler\s*\d*$/.test(lower) || lower === 'guest' || lower === 'user' || lower === 'explorer';
+    }
+
+    function showWebProfileSetupModal(user, redirectUrl) {
+      let overlay = document.getElementById('bysProfileSetupOverlay');
+      if (overlay) overlay.remove();
+
+      overlay = document.createElement('div');
+      overlay.id = 'bysProfileSetupOverlay';
+      overlay.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,0.62);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;';
+
+      const existingAddr = ((user && user.address) || '').trim().replace(/"/g, '&quot;');
+      overlay.innerHTML =
+        '<div style="background:#fff;border-radius:20px;max-width:420px;width:100%;padding:26px 24px;box-shadow:0 24px 60px rgba(0,0,0,0.28);font-family:inherit;">' +
+        '  <h2 style="margin:0 0 6px;font-size:21px;color:#0F172A;font-weight:800;">Complete Your Profile</h2>' +
+        '  <p style="margin:0 0 18px;font-size:13.5px;color:#64748B;">Please enter your name to continue. Address is optional.</p>' +
+        '  <label style="display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:6px;">Full Name *</label>' +
+        '  <input id="bysSetupFullName" type="text" placeholder="Enter your full name" style="width:100%;box-sizing:border-box;padding:12px 14px;border:1.5px solid #CBD5E1;border-radius:12px;font-size:14px;background:#F8FAFC;margin-bottom:14px;outline:none;" />' +
+        '  <label style="display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:6px;">Address (Optional)</label>' +
+        '  <textarea id="bysSetupAddress" rows="2" placeholder="House / Street / Village / City (optional)" style="width:100%;box-sizing:border-box;padding:12px 14px;border:1.5px solid #CBD5E1;border-radius:12px;font-size:14px;background:#F8FAFC;margin-bottom:10px;resize:vertical;outline:none;">' + existingAddr + '</textarea>' +
+        '  <div id="bysSetupErr" style="display:none;color:#DC2626;font-size:12.5px;font-weight:600;margin-bottom:10px;"></div>' +
+        '  <button type="button" id="bysSetupSaveBtn" style="width:100%;padding:13px;border:none;border-radius:12px;background:#0B7A5C;color:#fff;font-size:15px;font-weight:700;cursor:pointer;">Save &amp; Continue &rarr;</button>' +
+        '</div>';
+
+      document.body.appendChild(overlay);
+      const nameEl = document.getElementById('bysSetupFullName');
+      const addrEl = document.getElementById('bysSetupAddress');
+      const errEl = document.getElementById('bysSetupErr');
+      const saveBtn = document.getElementById('bysSetupSaveBtn');
+      if (nameEl) nameEl.focus();
+
+      saveBtn.onclick = async () => {
+        const enteredName = (nameEl.value || '').trim();
+        const enteredAddr = (addrEl.value || '').trim();
+        if (enteredName.length < 2) {
+          errEl.textContent = 'Please enter your full name (at least 2 characters).';
+          errEl.style.display = 'block';
+          nameEl.focus();
+          return;
+        }
+        if (/^traveler\s*\d*$/i.test(enteredName)) {
+          errEl.textContent = 'Please enter your real name.';
+          errEl.style.display = 'block';
+          nameEl.focus();
+          return;
+        }
+        errEl.style.display = 'none';
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'Saving...';
+
+        try {
+          const payload = { fullName: enteredName };
+          if (enteredAddr) payload.address = enteredAddr;
+          const uid = user && (user.id || user.userId);
+          if (uid && window.api && typeof window.api.updateUserProfile === 'function') {
+            const updRes = await window.api.updateUserProfile(uid, payload);
+            if (!updRes || updRes.success !== true) {
+              throw new Error((updRes && updRes.message) || 'Could not save profile.');
+            }
+          }
+          user.fullName = enteredName;
+          user.name = enteredName;
+          if (enteredAddr) user.address = enteredAddr;
+          localStorage.setItem('bys_user_name', enteredName);
+          localStorage.setItem('bys_user', JSON.stringify(user));
+          overlay.remove();
+          showToast(`Welcome, ${enteredName}!`, 'success');
+          setTimeout(() => { window.location.href = redirectUrl; }, 500);
+        } catch (err) {
+          saveBtn.disabled = false;
+          saveBtn.innerHTML = 'Save &amp; Continue &rarr;';
+          errEl.textContent = err.message || 'Network error. Please try again.';
+          errEl.style.display = 'block';
+        }
+      };
+    }
+
+    // Auto-enter on Enter key
+    document.getElementById('inputMobile').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') handleSendOtp();
+    });
+    document.getElementById('inputOtp').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') handleVerifyOtp();
+    });
+  </script>
+</body>
+
+</html>

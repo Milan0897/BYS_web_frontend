@@ -1,0 +1,149 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Booking Confirmed! • Bharat Yatra Sathi</title>
+  <link rel="icon" type="image/png" href="assets/app_launcher_icon.png?v=3">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/app.css">
+  <style>
+    @keyframes checkmarkAnim {
+      0% { transform: scale(0); opacity: 0; }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .check-circle {
+      animation: checkmarkAnim 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-900 pb-16 flex flex-col justify-between">
+
+  <!-- Audio Element for Success Chime -->
+  <audio id="successAudio" src="assets/booking_success.wav" preload="auto"></audio>
+
+  <main class="max-w-md mx-auto w-full px-5 pt-10 pb-6 text-center space-y-6">
+
+    <!-- 1. Animated Success Icon -->
+    <div class="relative w-24 h-24 mx-auto flex items-center justify-center">
+      <div class="check-circle w-24 h-24 rounded-full bg-emerald-100 border-4 border-emerald-500 flex items-center justify-center text-4xl shadow-xl shadow-emerald-500/20">
+        ✓
+      </div>
+    </div>
+
+    <!-- Title & Subtitle -->
+    <div class="space-y-1">
+      <h1 class="text-2xl font-black text-slate-900">Booking Confirmed!</h1>
+      <p class="text-xs text-slate-500 font-medium">Your travel reservation is locked and verified with the host.</p>
+      
+      <div class="pt-2 flex items-center justify-center gap-2">
+        <span id="displayBookingId" class="bg-teal-50 border border-teal-200 text-teal-800 text-xs font-mono font-black px-3 py-1 rounded-full">
+          #BYS-000000
+        </span>
+        <span class="bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-black px-3 py-1 rounded-full">
+          ● CONFIRMED
+        </span>
+      </div>
+    </div>
+
+    <!-- 2. Booking Receipt Card -->
+    <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-sm text-left space-y-3">
+      <div class="border-b border-slate-100 pb-3 flex items-start justify-between">
+        <div>
+          <span id="receiptItemKind" class="text-[9px] font-black text-teal-700 uppercase tracking-widest block">HOTEL STAY</span>
+          <h2 id="receiptItemTitle" class="text-sm font-black text-slate-900">Hotel Bharat Continental</h2>
+          <p id="receiptItemSub" class="text-xs text-slate-500">Standard Non-AC Room • Room 4</p>
+        </div>
+        <div class="text-right">
+          <span class="text-[9px] text-slate-400 font-bold block uppercase">Total Paid</span>
+          <span id="receiptAmountPaid" class="text-base font-black text-teal-700">₹536</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 text-xs text-slate-600 font-medium">
+        <div>
+          <span class="text-[10px] text-slate-400 block font-bold">Check-in</span>
+          <span id="receiptCheckIn" class="font-bold text-slate-800">Today</span>
+        </div>
+        <div>
+          <span class="text-[10px] text-slate-400 block font-bold">Check-out</span>
+          <span id="receiptCheckOut" class="font-bold text-slate-800">Tomorrow</span>
+        </div>
+        <div>
+          <span class="text-[10px] text-slate-400 block font-bold">Guests</span>
+          <span id="receiptGuests" class="font-bold text-slate-800">1 Guest</span>
+        </div>
+        <div>
+          <span class="text-[10px] text-slate-400 block font-bold">Payment Method</span>
+          <span id="receiptPaymentMethod" class="font-bold text-slate-800">UPI Instant</span>
+        </div>
+      </div>
+
+      <div class="pt-2 border-t border-slate-100 text-[10px] text-slate-400 font-mono" id="receiptTxnId">
+        TXN: BYS-TXN-UPI-984321
+      </div>
+    </div>
+
+    <!-- 3. Key Action Buttons -->
+    <div class="space-y-2.5">
+      
+      <!-- Download GST Invoice -->
+      <a id="btnViewInvoice" href="invoice.html" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs py-3.5 rounded-2xl shadow-md transition flex items-center justify-center gap-2">
+        <span>📄</span> <span>Download Official GST Tax Invoice</span>
+      </a>
+
+      <!-- Chat with Host -->
+      <a id="btnChatHost" href="chat.html" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-xs py-3.5 rounded-2xl shadow-md transition flex items-center justify-center gap-2">
+        <span>💬</span> <span>Chat with Host / Tour Agency</span>
+      </a>
+
+      <!-- Live GPS Navigation -->
+      <a id="btnGpsNav" href="tracking.html" class="w-full bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 font-extrabold text-xs py-3.5 rounded-2xl transition flex items-center justify-center gap-2">
+        <span>🗺️</span> <span>Live Turn-by-Turn GPS Route</span>
+      </a>
+
+      <!-- Return to Bookings -->
+      <a href="bookings.html" class="block text-xs font-bold text-slate-500 hover:text-slate-800 pt-1">
+        View All My Bookings →
+      </a>
+
+    </div>
+
+  </main>
+
+  <footer class="text-center text-[11px] text-slate-400 pb-6">
+    Bharat Yatra Sathi • A Government Verified Booking Portal
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script>
+    // Play sound safely
+    window.addEventListener('load', () => {
+      const audio = document.getElementById('successAudio');
+      if (audio) {
+        audio.play().catch(() => {});
+      }
+    });
+
+    const booking = app.getTargetBooking();
+    if (booking) {
+      document.getElementById('displayBookingId').textContent = `#${booking.id || booking.bookingId || 'BYS-883492'}`;
+      document.getElementById('receiptItemKind').textContent = booking.itemType === 'TOUR' ? 'TOUR PACKAGE' : 'HOTEL STAY';
+      document.getElementById('receiptItemTitle').textContent = booking.title;
+      document.getElementById('receiptItemSub').textContent = booking.subtitle;
+      document.getElementById('receiptAmountPaid').textContent = `₹${Number(booking.totalAmount || 536).toLocaleString('en-IN')}`;
+      document.getElementById('receiptCheckIn').textContent = booking.checkIn;
+      document.getElementById('receiptCheckOut').textContent = booking.checkOut;
+      document.getElementById('receiptGuests').textContent = `${booking.guestCount || 1} Guest${(booking.guestCount || 1) > 1 ? 's' : ''}`;
+      document.getElementById('receiptPaymentMethod').textContent = booking.paymentChannel || 'UPI Instant';
+      document.getElementById('receiptTxnId').textContent = `TXN: ${booking.transactionId || 'BYS-TXN-UPI-984321'}`;
+
+      const bId = booking.id || booking.bookingId;
+      document.getElementById('btnViewInvoice').href = `invoice.html?bookingId=${bId}`;
+      document.getElementById('btnChatHost').href = `chat.html?bookingId=${bId}`;
+      document.getElementById('btnGpsNav').href = `tracking.html?bookingId=${bId}&dest=${encodeURIComponent(booking.title)}`;
+    }
+  </script>
+</body>
+</html>

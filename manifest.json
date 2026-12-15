@@ -1,0 +1,26 @@
+{
+  "name": "Bharat Yatra Sathi",
+  "short_name": "BharatYatra",
+  "description": "Smart Travel, Hotel & Tour Booking Platform across India",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0d9488",
+  "icons": [
+    {
+      "src": "assets/app_launcher_icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/taskbar_icon_128.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/taskbar_icon_256.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    }
+  ]
+}

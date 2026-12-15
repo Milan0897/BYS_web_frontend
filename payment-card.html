@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Card Payment • Bharat Yatra Sathi</title>
+  <link rel="icon" type="image/png" href="assets/app_launcher_icon.png?v=3">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-900 pb-16">
+
+  <!-- TOP APP BAR matching activity_card_payment.xml -->
+  <header class="sticky top-0 z-40 bg-white border-b border-slate-200/80 shadow-xs">
+    <div class="max-w-xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      
+      <div class="flex items-center gap-3">
+        <button onclick="history.back()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <div>
+          <h1 class="text-base font-extrabold text-slate-900 leading-none">Card Payment</h1>
+          <p class="text-[11px] text-slate-500 font-medium mt-0.5">Debit / Credit Card</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full border border-emerald-200 text-xs font-black">
+        <span>🔒</span> <span>PCI-DSS Level 1</span>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="max-w-xl mx-auto px-4 pt-4 space-y-5">
+
+    <!-- 1. Interactive 3D Virtual Card matching Android layout -->
+    <div class="virtual-card relative h-52 sm:h-56 flex flex-col justify-between overflow-hidden shadow-2xl">
+      <!-- Top Row: Chip & Brand Logo -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <!-- Metallic Gold Chip -->
+          <div class="w-11 h-8 rounded-lg bg-gradient-to-tr from-amber-400 to-amber-200 border border-amber-300 shadow-sm flex items-center justify-center">
+            <div class="w-6 h-5 border border-amber-600/40 rounded-xs"></div>
+          </div>
+          <!-- Contactless Waves -->
+          <svg class="w-5 h-5 text-teal-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/></svg>
+        </div>
+
+        <div id="cardBrandLogo" class="text-base font-black tracking-wider text-white">
+          RuPay
+        </div>
+      </div>
+
+      <!-- Center: 16 Digit Card Number Display -->
+      <div id="displayCardNumber" class="text-lg sm:text-xl font-mono font-bold tracking-widest text-slate-100">
+        •••• •••• •••• ••••
+      </div>
+
+      <!-- Bottom: Cardholder Name & Expiry -->
+      <div class="flex items-end justify-between text-xs">
+        <div>
+          <span class="text-[9px] text-teal-200 font-bold uppercase tracking-wider block">CARD HOLDER</span>
+          <span id="displayCardHolder" class="font-extrabold uppercase tracking-wide text-white">MILAN MANDAL</span>
+        </div>
+
+        <div class="text-right">
+          <span class="text-[9px] text-teal-200 font-bold uppercase tracking-wider block">EXPIRES</span>
+          <span id="displayCardExpiry" class="font-mono font-bold text-white">MM/YY</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Card Input Form matching Android layout -->
+    <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-sm space-y-4">
+      
+      <!-- Card Number Input -->
+      <div>
+        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Card Number</label>
+        <div class="flex items-center bg-slate-50 rounded-2xl border border-slate-200 px-4 py-3 focus-within:bg-white focus-within:border-teal-600 focus-within:ring-2 focus-within:ring-teal-600/20 transition">
+          <span class="text-slate-400 mr-2.5">💳</span>
+          <input type="tel" id="inputCardNumber" maxlength="19" placeholder="4532 •••• •••• ••••" class="w-full bg-transparent text-sm font-mono font-bold text-slate-900 focus:outline-none">
+        </div>
+      </div>
+
+      <!-- Cardholder Name Input -->
+      <div>
+        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Name on Card</label>
+        <input type="text" id="inputCardHolder" placeholder="e.g. Milan Mandal" value="Milan Mandal" class="w-full bg-slate-50 text-xs font-bold uppercase text-slate-900 p-3.5 rounded-2xl border border-slate-200 focus:bg-white focus:outline-none">
+      </div>
+
+      <!-- Expiry & CVV Grid -->
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Expiry (MM/YY)</label>
+          <input type="tel" id="inputCardExpiry" maxlength="5" placeholder="12/28" class="w-full bg-slate-50 text-xs font-mono font-bold text-slate-900 p-3.5 rounded-2xl border border-slate-200 focus:bg-white focus:outline-none text-center">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">CVV / CVC</label>
+          <input type="password" id="inputCardCvv" maxlength="4" placeholder="•••" class="w-full bg-slate-50 text-xs font-mono font-bold text-slate-900 p-3.5 rounded-2xl border border-slate-200 focus:bg-white focus:outline-none text-center">
+        </div>
+      </div>
+
+      <!-- Security Notice -->
+      <div class="pt-2 text-[11px] text-slate-400 flex items-center gap-1.5">
+        <span>🛡️</span> <span>RBI tokenized & verified with Bank 3D Secure OTP</span>
+      </div>
+
+    </div>
+
+    <!-- Pay Button -->
+    <button id="btnPayCard" onclick="processCardPayment()" class="w-full bg-teal-700 hover:bg-teal-800 active:scale-95 text-white font-black text-sm py-4 rounded-2xl shadow-xl shadow-teal-700/25 transition flex items-center justify-center gap-2">
+      <span id="btnPayCardText">Pay ₹536 Securely</span>
+      <span>🔒</span>
+    </button>
+
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    const pending = app.getPendingCheckout();
+    const grandTotal = pending?.grandTotal || 536;
+    const itemTitle = pending?.hotelName || pending?.tourTitle || 'Bharat Yatra Sathi Reservation';
+    const txnId = 'BYS-TXN-CARD-' + Math.floor(100000 + Math.random() * 900000);
+
+    document.getElementById('btnPayCardText').textContent = `Pay ₹${grandTotal.toLocaleString('en-IN')} Securely`;
+
+    // Dynamic Card Number Formatter & Brand Detector
+    const inputNumber = document.getElementById('inputCardNumber');
+    const displayNum = document.getElementById('displayCardNumber');
+    const brandLogo = document.getElementById('cardBrandLogo');
+
+    inputNumber.addEventListener('input', (e) => {
+      let val = e.target.value.replace(/\D/g, '');
+      let formatted = '';
+      for (let i = 0; i < val.length; i++) {
+        if (i > 0 && i % 4 === 0) formatted += ' ';
+        formatted += val[i];
+      }
+      e.target.value = formatted;
+
+      displayNum.textContent = formatted || '•••• •••• •••• ••••';
+
+      // Detect Brand
+      if (val.startsWith('4')) {
+        brandLogo.textContent = 'VISA';
+      } else if (val.startsWith('5')) {
+        brandLogo.textContent = 'MasterCard';
+      } else if (val.startsWith('6') || val.startsWith('8')) {
+        brandLogo.textContent = 'RuPay';
+      } else {
+        brandLogo.textContent = 'BYS Card';
+      }
+    });
+
+    // Cardholder Name
+    const inputHolder = document.getElementById('inputCardHolder');
+    const displayHolder = document.getElementById('displayCardHolder');
+    inputHolder.addEventListener('input', (e) => {
+      displayHolder.textContent = e.target.value.toUpperCase() || 'MILAN MANDAL';
+    });
+
+    // Expiry Formatter
+    const inputExpiry = document.getElementById('inputCardExpiry');
+    const displayExpiry = document.getElementById('displayCardExpiry');
+    inputExpiry.addEventListener('input', (e) => {
+      let val = e.target.value.replace(/\D/g, '');
+      if (val.length >= 2) {
+        val = val.substring(0, 2) + '/' + val.substring(2, 4);
+      }
+      e.target.value = val;
+      displayExpiry.textContent = val || 'MM/YY';
+    });
+
+    async function processCardPayment() {
+      const num = inputNumber.value.replace(/\s/g, '');
+      const expiry = inputExpiry.value;
+      const cvv = document.getElementById('inputCardCvv').value;
+
+      if (num.length < 15) {
+        app.showToast('Please enter a valid 16-digit card number', 'error');
+        return;
+      }
+      if (expiry.length < 5) {
+        app.showToast('Please enter valid MM/YY expiry', 'error');
+        return;
+      }
+      if (cvv.length < 3) {
+        app.showToast('Please enter 3-digit CVV', 'error');
+        return;
+      }
+
+      if (!window.api || !window.api.requireLoginOrRedirect()) return;
+      const user = app.getUser();
+      if (!user || !user.id) {
+        window.api.requireLoginOrRedirect();
+        return;
+      }
+
+      const btn = document.getElementById('btnPayCard');
+      btn.disabled = true;
+      btn.innerHTML = `<span class="animate-spin inline-block mr-2">⏳</span> Authorizing 3D Secure OTP...`;
+
+      const refId = parseInt(String(pending?.roomId || pending?.tourId || pending?.hotelId || '').replace(/[^0-9]/g, ''), 10) || 1;
+      const bType = (pending?.kind || 'HOTEL').toUpperCase();
+      const bookingPayload = {
+        userId: Number(user.id),
+        partnerId: Number(pending?.partnerId || (bType === 'TOUR' ? 4 : 3)),
+        bookingType: bType,
+        referenceId: refId,
+        referenceName: itemTitle,
+        checkInDate: pending?.checkIn || new Date().toISOString().split('T')[0],
+        checkOutDate: pending?.checkOut || new Date().toISOString().split('T')[0],
+        nights: Number(pending?.nights || 1),
+        guests: Number(pending?.guestCount || 1),
+        totalAmount: grandTotal,
+        advanceAmount: grandTotal,
+        balanceAmount: 0.0,
+        paymentMethod: `CARD_${brandLogo.textContent}`,
+        paymentStatus: 'PAID',
+        transactionId: txnId,
+        guestName: inputHolder.value || user.fullName || user.name || 'Traveler',
+        guestPhone: user.mobile || user.phone || '',
+        guestEmail: user.email || ''
+      };
+
+      try {
+        const res = await api.createBooking(bookingPayload);
+        if (!res || !res.success) {
+          btn.disabled = false;
+          btn.textContent = 'Pay Now';
+          app.showToast((res && res.message) || 'Card booking verification failed.', 'error');
+          return;
+        }
+        if (res.data && res.data.id) {
+          bookingPayload.id = res.data.id;
+          bookingPayload.bookingId = 'BYS-' + res.data.id;
+        }
+      } catch (e) {
+        btn.disabled = false;
+        btn.textContent = 'Pay Now';
+        app.showToast('Unable to complete booking. Please check your connection.', 'error');
+        return;
+      }
+
+      app.setTargetBooking(bookingPayload);
+
+      setTimeout(() => {
+        window.location.href = 'booking-success.html';
+      }, 800);
+    }
+  </script>
+</body>
+</html>

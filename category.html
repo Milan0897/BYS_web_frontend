@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Category • Bharat Yatra Sathi</title>
+  <link rel="icon" type="image/png" href="assets/app_launcher_icon.png?v=3">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/app.css">
+  <style>
+    :root {
+      --pine: #16382B;
+      --pine-hover: #0F291F;
+      --gold: #C8A252;
+    }
+    .bg-pine { background-color: var(--pine); }
+    .text-pine { color: var(--pine); }
+    .cat-pill.active {
+      background-color: #16382B;
+      color: #FFFFFF;
+      border-color: #16382B;
+    }
+    .type-pill.active {
+      background-color: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-900">
+
+  <!-- TOP NAVBAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 transition" title="Back to Home">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+        <a href="index.html" class="flex items-center gap-2 no-underline">
+          <img src="assets/logo.png" alt="Bharat Yatra Sathi" class="h-9 w-auto object-contain" onerror="this.src='assets/taskbar_icon_48.png'">
+        </a>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-700">
+        <a href="index.html" class="hover:text-emerald-900">Home</a>
+        <a href="hotels.html" class="hover:text-emerald-900">Hotels</a>
+        <a href="tours.html" class="hover:text-emerald-900">Tour Agencies</a>
+        <a href="bookings.html" class="hover:text-emerald-900">My Bookings</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <span id="catCountBadge" class="bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-bold px-3 py-1.5 rounded-full">
+          Loading...
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- CATEGORY HERO HEADER -->
+  <section class="bg-pine text-white py-10 px-4 sm:px-6 border-b border-amber-400/30">
+    <div class="max-w-7xl mx-auto">
+      <p id="catEyebrow" class="text-xs font-bold uppercase tracking-widest text-amber-300 mb-1">Curated Theme • Live 3-Tier Catalog</p>
+      <h1 id="catPageTitle" class="text-2xl sm:text-4xl font-black tracking-tight">Hill Stations</h1>
+      <p id="catPageDesc" class="text-sm text-emerald-100/85 mt-2 max-w-2xl">
+        Verified partner hotels, rooms, and curated tour packages filtered live from our backend database.
+      </p>
+    </div>
+  </section>
+
+  <!-- RESULTS CONTAINER (Internally filtered by selected category, matching Android app) -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <!-- RESULTS GRID -->
+    <div id="catResultsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl border border-slate-200 h-72 animate-pulse"></div>
+      <div class="bg-white rounded-2xl border border-slate-200 h-72 animate-pulse"></div>
+      <div class="bg-white rounded-2xl border border-slate-200 h-72 animate-pulse"></div>
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div id="catEmptyState" class="hidden bg-white rounded-3xl border border-slate-200 p-12 text-center space-y-3">
+      <div class="text-4xl">🧭</div>
+      <h3 class="text-lg font-extrabold text-slate-900">No live listings found in this category yet</h3>
+      <p class="text-sm text-slate-500 max-w-md mx-auto">Go back to Home to pick another category, or browse all verified hotels and tour packages across India.</p>
+      <div class="pt-2 flex items-center justify-center gap-3">
+        <a href="index.html" class="px-5 py-2.5 rounded-xl bg-pine text-white text-xs font-bold">← Back to Home</a>
+        <a href="hotels.html" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-800 text-xs font-bold">Browse All Hotels</a>
+        <a href="tours.html" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-800 text-xs font-bold">Browse All Tours</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    const CATEGORY_CONFIG = {
+      'Hill Stations': {
+        desc: 'Misty mountain stays, Himalayan retreats, and hill-station tour packages.',
+        keywords: ['hill', 'mountain', 'darjeeling', 'manali', 'shimla', 'gangtok', 'munnar', 'ooty', 'kalimpong', 'kashmir', 'leh', 'ladakh', 'nainital', 'mussoorie', 'shillong', 'tiger hill', 'snow']
+      },
+      'Heritage Hotels': {
+        desc: 'Royal havelis, heritage properties, and classic city stays across India.',
+        keywords: ['heritage', 'palace', 'haveli', 'royal', 'fort', 'jaipur', 'udaipur', 'jodhpur', 'kolkata', 'hotel', 'deluxe', 'suite', 'villa', 'boutique']
+      },
+      'Beach Resorts': {
+        desc: 'Coastal resorts, beachfront villas, and island or seaside holiday packages.',
+        keywords: ['beach', 'sea', 'ocean', 'coast', 'resort', 'goa', 'digha', 'puri', 'kerala', 'kovalam', 'andaman', 'gokarna', 'pondicherry', 'sundarban', 'island']
+      },
+      'Spiritual Tours': {
+        desc: 'Sacred pilgrimage routes, temple towns, and peaceful spiritual retreats.',
+        keywords: ['spiritual', 'temple', 'pilgrim', 'yatra', 'varanasi', 'kashi', 'haridwar', 'rishikesh', 'puri', 'tirupati', 'ayodhya', 'dwarka', 'badrinath', 'kedarnath', 'kalna', 'ghat', 'ashram']
+      },
+      'Adventure Treks': {
+        desc: 'High-altitude treks, river rafting, camping, and wildlife expeditions.',
+        keywords: ['adventure', 'trek', 'camp', 'rafting', 'safari', 'wildlife', 'himalaya', 'ladakh', 'spiti', 'manali', 'rishikesh', 'sundarban', 'forest', 'mountain']
+      },
+      'Family Packages': {
+        desc: 'Comfortable multi-day family tours and spacious family hotel rooms.',
+        keywords: ['family', 'group', 'kid', 'holiday', 'package', 'darjeeling', 'tour', 'deluxe', 'double', 'suite', '4 beds', 'interconnected']
+      }
+    };
+
+    const urlParams = new URLSearchParams(window.location.search);
+    let currentCategory = urlParams.get('cat') || 'Hill Stations';
+    if (!CATEGORY_CONFIG[currentCategory]) currentCategory = 'Hill Stations';
+    let currentTypeFilter = 'all';
+    let allCatalogItems = [];
+
+    function renderSwitcher() {
+      // Category switcher intentionally hidden to match Android app behavior (internal filtering only)
+    }
+
+    function switchCategory(cat) {
+      currentCategory = cat;
+      const u = new URL(window.location.href);
+      u.searchParams.set('cat', cat);
+      window.history.replaceState({}, '', u.toString());
+      updateHeader();
+      renderSwitcher();
+      renderCategoryGrid();
+    }
+
+    function updateHeader() {
+      document.title = currentCategory + ' • Bharat Yatra Sathi';
+      document.getElementById('catPageTitle').textContent = currentCategory;
+      document.getElementById('catPageDesc').textContent = CATEGORY_CONFIG[currentCategory].desc;
+    }
+
+    function setTypeFilter(type, btn) {
+      currentTypeFilter = type;
+      document.querySelectorAll('.type-pill').forEach(b => {
+        b.classList.remove('active');
+        b.classList.add('bg-white', 'text-slate-700');
+      });
+      if (btn) {
+        btn.classList.add('active');
+        btn.classList.remove('bg-white', 'text-slate-700');
+      }
+      renderCategoryGrid();
+    }
+
+    function matchesCategory(item, cat) {
+      const cfg = CATEGORY_CONFIG[cat];
+      if (!cfg) return true;
+      const hay = (item.searchText || '').toLowerCase();
+      return cfg.keywords.some(kw => hay.includes(kw));
+    }
+
+    function renderCategoryGrid() {
+      const grid = document.getElementById('catResultsGrid');
+      const empty = document.getElementById('catEmptyState');
+      const searchEl = document.getElementById('catSearchInput');
+      const sortEl = document.getElementById('catSortSelect');
+      const q = searchEl ? (searchEl.value || '').trim().toLowerCase() : '';
+      const sort = sortEl ? sortEl.value : 'featured';
+
+      let list = allCatalogItems.filter(it => {
+        if (currentTypeFilter !== 'all' && it.kind !== currentTypeFilter) return false;
+        if (!matchesCategory(it, currentCategory)) return false;
+        if (q && !(it.searchText || '').toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      else if (sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+      else if (sort === 'rating') list.sort((a, b) => b.rating - a.rating);
+
+      document.getElementById('catCountBadge').textContent = list.length + ' Results';
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = list.map(it => {
+        const badgeCls = it.kind === 'hotel' ? 'bg-sky-50 text-sky-700 border-sky-200' : 'bg-amber-50 text-amber-800 border-amber-200';
+        const badgeTxt = it.kind === 'hotel' ? 'Hotel Stay' : 'Tour Package';
+        const priceUnit = it.kind === 'hotel' ? '/night' : '/person';
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-lg transition flex flex-col">
+            <div class="relative h-48 bg-slate-200">
+              <img src="${it.image}" alt="${it.title}" class="w-full h-full object-cover" onerror="this.src='assets/hotel_card_room.jpg'">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold border ${badgeCls}">${badgeTxt}</span>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-900/80 text-white">★ ${it.rating.toFixed(1)}</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col">
+              <p class="text-[11px] font-bold text-emerald-700 uppercase tracking-wide">${it.location || 'India'}</p>
+              <h3 class="text-base font-extrabold text-slate-900 mt-1 line-clamp-2">${it.title}</h3>
+              <p class="text-xs text-slate-500 mt-1 line-clamp-2">${it.subtitle || ''}</p>
+              <div class="mt-auto pt-4 flex items-center justify-between border-t border-slate-100">
+                <div>
+                  <span class="text-lg font-black text-slate-900">₹${Math.round(it.price).toLocaleString('en-IN')}</span>
+                  <span class="text-xs text-slate-500">${priceUnit}</span>
+                </div>
+                <a href="${it.detailUrl}" class="px-4 py-2 rounded-xl bg-pine hover:bg-emerald-950 text-white text-xs font-bold no-underline transition">View &amp; Book →</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function loadThreeTierCatalog() {
+      try {
+        const [hRes, rRes, tRes, aRes] = await Promise.all([
+          api.getHotels(),
+          api.getRooms(),
+          api.getTours(),
+          api.getAgencies()
+        ]);
+        const hotels = (hRes && hRes.success && Array.isArray(hRes.data)) ? hRes.data : [];
+        const rooms = (rRes && rRes.success && Array.isArray(rRes.data)) ? rRes.data : [];
+        const tours = (tRes && tRes.success && Array.isArray(tRes.data)) ? tRes.data : [];
+        const agencies = (aRes && aRes.success && Array.isArray(aRes.data)) ? aRes.data : [];
+
+        const approvedHotelIds = new Set(hotels.map(h => h.id));
+        const approvedAgencyIds = new Set(agencies.map(a => a.id));
+
+        const hotelMap = {};
+        hotels.forEach(h => { hotelMap[h.id] = h; });
+
+        const items = [];
+        const seenHotelIds = new Set();
+
+        rooms.forEach(r => {
+          if (!approvedHotelIds.has(r.partnerId)) return;
+          const h = hotelMap[r.partnerId] || {};
+          const hName = h.businessName || r.hotelName || 'Partner Hotel';
+          const city = h.city || h.address || 'India';
+          const img = ((r.imageUrl || h.imageUrl || '').split(';;;')[0].trim()) || 'assets/hotel_card_room.jpg';
+          const pid = r.partnerId || h.id || r.id;
+          seenHotelIds.add(pid);
+          items.push({
+            kind: 'hotel',
+            id: pid,
+            title: hName + ' — ' + (r.roomType || 'Standard Room'),
+            location: city,
+            subtitle: (h.categoryType || 'Hotel') + ' • ' + (r.amenities || 'Free Wi-Fi, Verified Stay'),
+            price: Number(r.price1Day || 999),
+            rating: Number(h.rating || 0),
+            image: img,
+            detailUrl: 'hotel-detail.html?id=' + encodeURIComponent(pid),
+            searchText: [hName, city, h.address, h.categoryType, r.roomType, r.amenities, r.description].join(' ')
+          });
+        });
+
+        hotels.forEach(h => {
+          if (seenHotelIds.has(h.id)) return;
+          const img = ((h.imageUrl || '').split(';;;')[0].trim()) || 'assets/hotel_card_room.jpg';
+          items.push({
+            kind: 'hotel',
+            id: h.id,
+            title: h.businessName || 'Partner Hotel',
+            location: h.city || h.address || 'India',
+            subtitle: (h.categoryType || 'Verified Stay') + ' • ' + (h.address || ''),
+            price: Number(h.startingPrice || 1200),
+            rating: Number(h.rating || 0),
+            image: img,
+            detailUrl: 'hotel-detail.html?id=' + encodeURIComponent(h.id),
+            searchText: [h.businessName, h.city, h.address, h.categoryType, h.description].join(' ')
+          });
+        });
+
+        tours.forEach(t => {
+          if (!approvedAgencyIds.has(t.partnerId)) return;
+          const img = ((t.imageUrl || '').split(';;;')[0].trim()) || 'assets/dest_darjeeling.jpg';
+          items.push({
+            kind: 'tour',
+            id: t.id,
+            title: t.title || 'Curated Tour Package',
+            location: t.destination || 'India',
+            subtitle: (t.agencyName || 'Verified Agency') + ' • ' + (t.durationText || (t.durationDays ? t.durationDays + ' Days' : 'Multi-Day Tour')),
+            price: Number(t.pricePerPerson || t.price || 1500),
+            rating: Number(t.rating || 0),
+            image: img,
+            detailUrl: 'tour-detail.html?id=' + encodeURIComponent(t.id),
+            searchText: [t.title, t.destination, t.agencyName, t.description, t.inclusions, t.highlights].join(' ')
+          });
+        });
+
+        allCatalogItems = items;
+        renderCategoryGrid();
+      } catch (e) {
+        allCatalogItems = [];
+        renderCategoryGrid();
+      }
+    }
+
+    updateHeader();
+    renderSwitcher();
+    loadThreeTierCatalog();
+  </script>
+</body>
+</html>

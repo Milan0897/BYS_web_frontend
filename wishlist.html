@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Saved Wishlist • Bharat Yatra Sathi</title>
+  <link rel="icon" type="image/png" href="assets/app_launcher_icon.png?v=3">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0d9488">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-900 pb-24 md:pb-12">
+
+  <!-- TOP HEADER matching Android WishlistDialogHelper -->
+  <header class="sticky top-0 z-40 bg-white border-b border-slate-100 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="explore.html" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+        <div>
+          <h1 class="text-base font-extrabold text-slate-900 leading-none">Saved Wishlist</h1>
+          <p class="text-[11px] text-slate-500 font-medium mt-0.5">Your Favorite Hotels &amp; Tour Packages</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="loadWishlist()" title="Refresh Wishlist" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 text-xs font-bold transition">↻</button>
+        <span id="badgeWishlistCount" class="bg-rose-50 text-rose-700 font-extrabold text-xs px-3 py-1 rounded-full border border-rose-200">
+          Loading...
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 pt-4 space-y-4">
+    <!-- Filter Tabs -->
+    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 text-xs font-bold" id="wishlistFilterTabs">
+      <button data-filter="ALL" class="chip-btn active px-4 py-2 rounded-xl bg-teal-700 text-white border border-teal-700 whitespace-nowrap shadow-sm" onclick="filterWishlist('ALL')">All Saved</button>
+      <button data-filter="HOTELS" class="chip-btn px-4 py-2 rounded-xl bg-white text-slate-700 border border-slate-200 whitespace-nowrap hover:border-teal-500 transition" onclick="filterWishlist('HOTELS')">Hotels</button>
+      <button data-filter="TOURS" class="chip-btn px-4 py-2 rounded-xl bg-white text-slate-700 border border-slate-200 whitespace-nowrap hover:border-teal-500 transition" onclick="filterWishlist('TOURS')">Tour Packages</button>
+    </div>
+
+    <!-- Wishlist Items List -->
+    <div id="wishlistContainer" class="space-y-3">
+      <div class="app-card h-28 skeleton-shimmer rounded-3xl"></div>
+      <div class="app-card h-28 skeleton-shimmer rounded-3xl"></div>
+    </div>
+
+    <!-- Empty State matching Android WishlistDialogHelper -->
+    <div id="emptyWishlist" class="hidden text-center py-20 space-y-3">
+      <div class="text-4xl">🤍</div>
+      <h3 class="text-base font-bold text-slate-800">No saved properties yet</h3>
+      <p class="text-xs text-slate-500 max-w-xs mx-auto">Tap the heart icon on any verified hotel or tour package to save it here for quick booking.</p>
+      <div class="flex items-center justify-center gap-2 pt-1">
+        <a href="hotels.html" class="inline-block bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-xs px-5 py-2.5 rounded-xl shadow-md transition">Browse Hotels</a>
+        <a href="tours.html" class="inline-block bg-white border border-slate-200 hover:border-teal-500 text-slate-700 font-extrabold text-xs px-5 py-2.5 rounded-xl transition">Browse Tours</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    const WISHLIST_KEYS = [
+      'bys_wishlist_v3',
+      'bys_hotels_wishlist_v1',
+      'bys_rooms_clean_wishlist_v1',
+      'bys_tours_wishlist_v1',
+      'bys_hce_wishlist_v2'
+    ];
+
+    let wishlistItems = [];
+    let currentFilter = 'ALL';
+
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function readSavedIdSet() {
+      const ids = new Set();
+      WISHLIST_KEYS.forEach(k => {
+        try {
+          const raw = localStorage.getItem(k);
+          if (!raw) return;
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) {
+            arr.forEach(v => {
+              if (v !== null && v !== undefined && String(v).trim() !== '') {
+                ids.add(String(v).trim());
+                const num = String(v).replace(/\D/g, '');
+                if (num) ids.add(num);
+              }
+            });
+          }
+        } catch (e) {}
+      });
+      return ids;
+    }
+
+    function removeIdFromAllWishlists(rawId, numericId) {
+      const targets = new Set([String(rawId || ''), String(numericId || '')].filter(Boolean));
+      WISHLIST_KEYS.forEach(k => {
+        try {
+          const raw = localStorage.getItem(k);
+          if (!raw) return;
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) {
+            const next = arr.filter(v => !targets.has(String(v)) && !targets.has(String(v).replace(/\D/g, '')));
+            localStorage.setItem(k, JSON.stringify(next));
+          }
+        } catch (e) {}
+      });
+    }
+
+    async function loadWishlist() {
+      const savedSet = readSavedIdSet();
+      if (savedSet.size === 0) {
+        wishlistItems = [];
+        renderWishlist();
+        return;
+      }
+
+      try {
+        const [hotelsRes, toursRes, roomsRes] = await Promise.all([
+          api.getHotels().catch(() => null),
+          api.getTours().catch(() => null),
+          api.getRooms().catch(() => null)
+        ]);
+
+        const items = [];
+        const seenKeys = new Set();
+
+        if (hotelsRes && hotelsRes.success && Array.isArray(hotelsRes.data)) {
+          hotelsRes.data.forEach(h => {
+            const idStr = String(h.id || '');
+            if (savedSet.has(idStr) || savedSet.has('hotel_' + idStr) || savedSet.has('h_' + idStr)) {
+              const key = 'HOTEL_' + idStr;
+              if (!seenKeys.has(key)) {
+                seenKeys.add(key);
+                items.push({
+                  key,
+                  rawId: h.id,
+                  isHotel: true,
+                  title: h.businessName || h.name || 'Verified Hotel',
+                  location: [h.city, h.state].filter(Boolean).join(', ') || h.address || 'India',
+                  price: Number(h.startingPrice || h.price1Day || 0),
+                  rating: Number(h.rating || h.avgRating || 0),
+                  imageUrl: h.photoPath || h.imageUrl || 'assets/hotel_card_facade.jpg',
+                  detailUrl: `hotel-detail.html?partnerId=${encodeURIComponent(h.id)}&hotelName=${encodeURIComponent(h.businessName || h.name || 'Hotel')}`
+                });
+              }
+            }
+          });
+        }
+
+        if (roomsRes && roomsRes.success && Array.isArray(roomsRes.data)) {
+          roomsRes.data.forEach(r => {
+            const idStr = String(r.id || '');
+            if (savedSet.has('room_' + idStr) || savedSet.has('r_' + idStr)) {
+              const key = 'ROOM_' + idStr;
+              if (!seenKeys.has(key)) {
+                seenKeys.add(key);
+                items.push({
+                  key,
+                  rawId: r.id,
+                  isHotel: true,
+                  title: `${r.hotelName || 'Hotel'} — ${r.roomType || 'Room'}`,
+                  location: r.roomNumber ? `Room ${r.roomNumber}` : 'Verified Stay',
+                  price: Number(r.price1Day || r.basePrice || 0),
+                  rating: 4.6,
+                  imageUrl: r.imageUrl || 'assets/hotel_card_room.jpg',
+                  detailUrl: `hotel-detail.html?partnerId=${encodeURIComponent(r.partnerId || r.hotelId || 0)}`
+                });
+              }
+            }
+          });
+        }
+
+        if (toursRes && toursRes.success && Array.isArray(toursRes.data)) {
+          toursRes.data.forEach(t => {
+            const idStr = String(t.id || '');
+            if (savedSet.has(idStr) || savedSet.has('tour_' + idStr) || savedSet.has('t_' + idStr)) {
+              const key = 'TOUR_' + idStr;
+              if (!seenKeys.has(key)) {
+                seenKeys.add(key);
+                items.push({
+                  key,
+                  rawId: t.id,
+                  isHotel: false,
+                  title: t.title || 'Tour Package',
+                  location: t.destination || t.agencyName || 'India',
+                  price: Number(t.pricePerPerson || t.price || 0),
+                  rating: Number(t.rating || 0),
+                  imageUrl: t.imageUrl || 'assets/dest_darjeeling.jpg',
+                  detailUrl: `tour-detail.html?tourId=${encodeURIComponent(t.id)}&title=${encodeURIComponent(t.title || 'Tour')}`
+                });
+              }
+            }
+          });
+        }
+
+        wishlistItems = items;
+      } catch (e) {
+        wishlistItems = [];
+        app.showToast('Could not load saved items from server.', 'error');
+      }
+
+      renderWishlist();
+    }
+
+    function filterWishlist(mode) {
+      currentFilter = mode;
+      document.querySelectorAll('#wishlistFilterTabs .chip-btn').forEach(btn => {
+        if ((btn.getAttribute('data-filter') || '') === mode) {
+          btn.className = 'chip-btn active px-4 py-2 rounded-xl bg-teal-700 text-white border border-teal-700 whitespace-nowrap shadow-sm';
+        } else {
+          btn.className = 'chip-btn px-4 py-2 rounded-xl bg-white text-slate-700 border border-slate-200 whitespace-nowrap hover:border-teal-500 transition';
+        }
+      });
+      renderWishlist();
+    }
+
+    function removeWishlistItem(index) {
+      const item = wishlistItems[index];
+      if (!item) return;
+      removeIdFromAllWishlists(item.rawId, item.rawId);
+      wishlistItems.splice(index, 1);
+      renderWishlist();
+      app.showToast('Removed from Wishlist', 'info');
+    }
+
+    function renderWishlist() {
+      const container = document.getElementById('wishlistContainer');
+      const emptyState = document.getElementById('emptyWishlist');
+      const badge = document.getElementById('badgeWishlistCount');
+
+      const filtered = wishlistItems
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => {
+          if (currentFilter === 'HOTELS') return item.isHotel;
+          if (currentFilter === 'TOURS') return !item.isHotel;
+          return true;
+        });
+
+      badge.textContent = filtered.length === 0
+        ? '0 saved'
+        : `${filtered.length} saved item${filtered.length === 1 ? '' : 's'}`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      container.innerHTML = filtered.map(({ item, idx }) => `
+        <div class="app-card bg-white border border-slate-200/80 rounded-3xl p-4 flex items-center gap-4 shadow-xs">
+          <a href="${esc(item.detailUrl)}" class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden bg-slate-100 flex-shrink-0 block">
+            <img src="${esc(item.imageUrl)}" alt="${esc(item.title)}" onerror="this.src='${item.isHotel ? 'assets/hotel_card_facade.jpg' : 'assets/dest_darjeeling.jpg'}'" class="w-full h-full object-cover">
+          </a>
+
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-[10px] font-black px-2.5 py-0.5 rounded-full ${item.isHotel ? 'bg-teal-50 text-teal-700 border border-teal-200' : 'bg-amber-50 text-amber-800 border border-amber-200'}">
+                ${item.isHotel ? 'Verified Hotel' : 'Tour Package'}
+              </span>
+              <span class="text-[11px] font-bold text-amber-600">★ ${esc(item.rating)}</span>
+            </div>
+            <a href="${esc(item.detailUrl)}" class="text-sm sm:text-base font-black text-slate-900 hover:text-teal-700 truncate block">${esc(item.title)}</a>
+            <p class="text-xs text-slate-500 truncate mt-0.5">📍 ${esc(item.location)}</p>
+            <div class="mt-2 flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-sm font-black text-teal-700">${item.price > 0 ? '₹' + item.price.toLocaleString('en-IN') + (item.isHotel ? ' / night' : ' / person') : 'Live Pricing'}</span>
+              <div class="flex items-center gap-2">
+                <a href="${esc(item.detailUrl)}" class="bg-teal-700 hover:bg-teal-800 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-xl transition">View &amp; Book</a>
+                <button type="button" onclick="removeWishlistItem(${idx})" class="text-xs font-bold text-rose-600 hover:bg-rose-50 border border-rose-200 px-3 py-1.5 rounded-xl transition">Remove</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    app.injectBottomNav('explore');
+    loadWishlist();
+  </script>
+</body>
+</html>

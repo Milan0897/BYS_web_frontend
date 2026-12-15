@@ -1,0 +1,527 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Live Chat • Bharat Yatra Sathi</title>
+  <link rel="icon" type="image/png" href="assets/app_launcher_icon.png?v=3">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0d9488">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/app.css">
+  <style>
+    body { background: #f1f5f9; }
+    .chat-bubble-user {
+      background: #0f766e;
+      color: white;
+      border-radius: 18px 18px 4px 18px;
+      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.2);
+    }
+    .chat-bubble-user.tour-mode {
+      background: #ea580c;
+      box-shadow: 0 2px 6px rgba(234, 88, 12, 0.2);
+    }
+    .chat-bubble-host {
+      background: white;
+      color: #1e293b;
+      border-radius: 18px 18px 18px 4px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+    }
+  </style>
+</head>
+<body class="h-screen flex flex-col text-slate-900 overflow-hidden">
+
+  <!-- TOP CHAT HEADER matching Android LiveChatActivity -->
+  <header class="bg-white border-b border-slate-200 shadow-xs z-40">
+    <div class="max-w-2xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="bookings.html" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 transition flex-shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+
+        <div id="partnerAvatar" class="w-10 h-10 rounded-full bg-teal-800 text-white font-black text-sm flex items-center justify-center flex-shrink-0 shadow-xs">
+          BY
+        </div>
+
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <h1 id="partnerTitle" class="text-sm font-extrabold text-slate-900 truncate max-w-[170px] sm:max-w-[260px]">Host Support</h1>
+            <span id="chatCategoryTag" class="text-[9px] font-black px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200 whitespace-nowrap">
+              VERIFIED HOTEL
+            </span>
+          </div>
+          <p id="chatSubtitle" class="text-[11px] text-slate-500 font-semibold mt-0.5">Replies in ~5 mins</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 flex-shrink-0">
+        <button type="button" id="btnChatCall" onclick="openMaskedCallModal()" title="Privacy Call" class="w-9 h-9 rounded-full bg-teal-50 hover:bg-teal-100 text-teal-700 flex items-center justify-center transition shadow-xs">
+          📞
+        </button>
+        <div class="relative">
+          <button type="button" onclick="toggleOverflowMenu()" title="More Options" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center font-black transition">
+            ⋮
+          </button>
+          <div id="chatOverflowMenu" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-2xl shadow-xl border border-slate-200 py-1.5 z-50 text-xs font-bold">
+            <button type="button" onclick="openContextDetailsModal(); toggleOverflowMenu(false);" class="w-full text-left px-4 py-2.5 hover:bg-slate-50 text-slate-800">📋 Booking Details</button>
+            <button type="button" id="btnMuteToggle" onclick="toggleMuteNotifications(); toggleOverflowMenu(false);" class="w-full text-left px-4 py-2.5 hover:bg-slate-50 text-slate-800">🔕 Mute Notifications</button>
+            <button type="button" onclick="reportSafetyIssue(); toggleOverflowMenu(false);" class="w-full text-left px-4 py-2.5 hover:bg-rose-50 text-rose-600">🛡️ Report Safety Issue</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PINNED BOOKING CONTEXT CARD matching Android cardBookingContext -->
+  <div id="cardBookingContext" class="bg-white/95 backdrop-blur-md border-b border-slate-200 px-3 sm:px-4 py-2.5 z-30 shadow-xs">
+    <div class="max-w-2xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <img id="ctxThumb" src="assets/hotel_card_facade.jpg" alt="Booking" class="w-10 h-10 rounded-xl object-cover flex-shrink-0 border border-slate-200">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span id="ctxBookingId" class="font-mono text-[11px] font-black text-slate-800">#BYS-00000001</span>
+            <span id="ctxStatusBadge" class="text-[9.5px] font-black px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Confirmed</span>
+          </div>
+          <p id="ctxSummary" class="text-[11px] font-semibold text-slate-500 truncate mt-0.5">Loading booking context...</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <button type="button" onclick="openContextDetailsModal()" class="text-[11px] font-extrabold text-teal-700 hover:underline">Details</button>
+        <a href="invoice.html" id="pinnedInvoiceLink" class="text-[11px] font-extrabold text-sky-600 hover:underline">Bill →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CHAT MESSAGES SCROLLER -->
+  <main class="flex-1 max-w-2xl w-full mx-auto p-4 overflow-y-auto space-y-3" id="chatMessagesContainer">
+    <div class="text-center my-2">
+      <span class="text-[10px] font-bold text-slate-400 bg-white/80 border border-slate-200 px-3 py-1 rounded-full uppercase tracking-wider">
+        Live Encrypted Chat
+      </span>
+    </div>
+  </main>
+
+  <!-- BOTTOM COMPOSER & QUICK REPLY CHIPS matching Android LiveChatActivity -->
+  <div class="bg-white border-t border-slate-200 p-3 z-40 space-y-2">
+    <div class="max-w-2xl mx-auto space-y-2">
+      <div id="quickChipsRow" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 text-[11px] font-bold"></div>
+
+      <form onsubmit="handleChatSubmit(event)" class="flex items-center gap-2">
+        <button type="button" onclick="openAttachModal()" title="Quick Request" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center font-black flex-shrink-0 transition">+</button>
+        <button type="button" onclick="appendEmoji('🙏 ')" title="Add Greeting Emoji" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center flex-shrink-0 transition">🙏</button>
+        <input type="text" id="chatInputText" placeholder="Message hotel or tour partner..." required autocomplete="off"
+          onfocus="resetPollCadence()"
+          class="flex-1 bg-slate-100 border border-slate-200 text-xs font-semibold px-4 py-2.5 rounded-2xl focus:outline-none focus:border-teal-600 focus:bg-white transition">
+        <button type="submit" id="btnSendMsg" class="w-10 h-10 rounded-full bg-teal-700 hover:bg-teal-800 text-white flex items-center justify-center shadow-md transition flex-shrink-0">
+          <svg class="w-4 h-4 transform rotate-45 -ml-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Privacy Call Modal -->
+  <div id="privacyCallModal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl text-center">
+      <div class="w-12 h-12 rounded-full bg-teal-50 text-teal-700 text-xl mx-auto flex items-center justify-center">📞</div>
+      <div>
+        <h3 class="text-base font-black text-slate-900">Bharat Yatra Privacy Call</h3>
+        <p class="text-xs text-slate-500 mt-1">Connect directly with <strong id="callPartnerName">Partner</strong> or 24×7 Bharat Yatra Support Desk.</p>
+      </div>
+      <div class="space-y-2">
+        <a id="callActionLink" href="tel:+919876543210" class="block w-full bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-xs py-3 rounded-2xl shadow-md">Call Support / Partner Desk</a>
+        <button type="button" onclick="closeModal('privacyCallModal')" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs py-2.5 rounded-2xl">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Details Modal -->
+  <div id="contextDetailsModal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+        <h3 class="text-sm font-black text-slate-900">Reservation Summary</h3>
+        <button type="button" onclick="closeModal('contextDetailsModal')" class="text-slate-400 hover:text-slate-600 font-bold">✕</button>
+      </div>
+      <div id="contextDetailsBody" class="text-xs space-y-2 text-slate-600"></div>
+      <div class="pt-2 flex gap-2">
+        <a id="modalInvoiceBtn" href="invoice.html" class="flex-1 text-center bg-teal-700 text-white font-extrabold text-xs py-2.5 rounded-xl">View Bill</a>
+        <button type="button" onclick="closeModal('contextDetailsModal')" class="flex-1 bg-slate-100 text-slate-700 font-extrabold text-xs py-2.5 rounded-xl">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Attachment / Request Sheet -->
+  <div id="attachModal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+        <h3 class="text-sm font-black text-slate-900">Quick Request Templates</h3>
+        <button type="button" onclick="closeModal('attachModal')" class="text-slate-400 hover:text-slate-600 font-bold">✕</button>
+      </div>
+      <div class="space-y-2 text-xs font-bold">
+        <button type="button" onclick="sendQuickTemplate('Hello, I am arriving around 11:00 AM. Please keep our room/itinerary ready.'); closeModal('attachModal');" class="w-full text-left p-3 rounded-2xl bg-slate-50 hover:bg-teal-50 text-slate-800 border border-slate-200">🕒 Share Arrival ETA</button>
+        <button type="button" onclick="sendQuickTemplate('Please share your property/boarding point contact number and landmark.'); closeModal('attachModal');" class="w-full text-left p-3 rounded-2xl bg-slate-50 hover:bg-teal-50 text-slate-800 border border-slate-200">📍 Request Landmark &amp; Contact</button>
+        <button type="button" onclick="sendQuickTemplate('I have a special request regarding food/bedding. Please confirm availability.'); closeModal('attachModal');" class="w-full text-left p-3 rounded-2xl bg-slate-50 hover:bg-teal-50 text-slate-800 border border-slate-200">✨ Special Request</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const bookingId = Number(urlParams.get('bookingId') || 0);
+    let currentBooking = app.getTargetBooking();
+    let isTourMode = false;
+    let partnerId = 0;
+    let partnerName = 'Host Support';
+    let partnerInitials = 'BY';
+    let isMuted = false;
+
+    let renderedMessages = [];
+    let maxMessageId = 0;
+    let lastActivityTime = Date.now();
+    let pollTimer = null;
+
+    const container = document.getElementById('chatMessagesContainer');
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getPartnerInitials(name) {
+      const clean = String(name || '').trim();
+      if (!clean) return 'BY';
+      const parts = clean.split(/\s+/);
+      if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+      return clean.substring(0, 2).toUpperCase();
+    }
+
+    function getThumbForBooking(refName, isTour) {
+      const n = String(refName || '').toLowerCase();
+      if (n.includes('darjeeling')) return 'assets/dest_darjeeling.jpg';
+      if (n.includes('sundarban')) return 'assets/dest_sundarban.jpg';
+      if (n.includes('manali')) return 'assets/dest_manali.jpg';
+      if (n.includes('kashmir')) return 'assets/dest_kashmir.jpg';
+      if (n.includes('goa')) return 'assets/dest_goa.jpg';
+      if (n.includes('kerala')) return 'assets/dest_kerala.jpg';
+      if (n.includes('rajasthan') || n.includes('jaipur')) return 'assets/dest_rajasthan.jpg';
+      if (n.includes('kolkata') || n.includes('calcutta')) return 'assets/dest_kolkata.jpg';
+      return isTour ? 'assets/dest_darjeeling.jpg' : 'assets/hotel_card_facade.jpg';
+    }
+
+    function applyBookingContextUI(b) {
+      if (!b) return;
+      currentBooking = b;
+      const bType = String(b.bookingType || b.itemType || 'HOTEL').toUpperCase();
+      isTourMode = bType === 'TOUR';
+      partnerId = Number(b.partnerId || 0);
+      partnerName = (b.partnerName || b.referenceName || b.title || (isTourMode ? 'Tour Agency' : 'Partner Hotel')).trim();
+      partnerInitials = getPartnerInitials(partnerName);
+
+      document.getElementById('partnerTitle').textContent = partnerName;
+      document.getElementById('callPartnerName').textContent = partnerName;
+      const avatarEl = document.getElementById('partnerAvatar');
+      avatarEl.textContent = partnerInitials;
+      avatarEl.className = `w-10 h-10 rounded-full text-white font-black text-sm flex items-center justify-center flex-shrink-0 shadow-xs ${isTourMode ? 'bg-orange-600' : 'bg-teal-800'}`;
+
+      const tagEl = document.getElementById('chatCategoryTag');
+      tagEl.textContent = isTourMode ? 'VERIFIED TOUR AGENCY' : 'VERIFIED HOTEL';
+      tagEl.className = isTourMode
+        ? 'text-[9px] font-black px-2 py-0.5 rounded-full bg-orange-50 text-orange-700 border border-orange-200 whitespace-nowrap'
+        : 'text-[9px] font-black px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200 whitespace-nowrap';
+
+      document.getElementById('chatSubtitle').textContent = isTourMode ? 'Replies in ~3 mins' : 'Replies in ~5 mins';
+
+      const callBtn = document.getElementById('btnChatCall');
+      callBtn.className = isTourMode
+        ? 'w-9 h-9 rounded-full bg-orange-50 hover:bg-orange-100 text-orange-600 flex items-center justify-center transition shadow-xs'
+        : 'w-9 h-9 rounded-full bg-teal-50 hover:bg-teal-100 text-teal-700 flex items-center justify-center transition shadow-xs';
+
+      const sendBtn = document.getElementById('btnSendMsg');
+      sendBtn.className = isTourMode
+        ? 'w-10 h-10 rounded-full bg-orange-600 hover:bg-orange-700 text-white flex items-center justify-center shadow-md transition flex-shrink-0'
+        : 'w-10 h-10 rounded-full bg-teal-700 hover:bg-teal-800 text-white flex items-center justify-center shadow-md transition flex-shrink-0';
+
+      const refId = Number(b._rawId || b.id || bookingId || 1);
+      const refDisplay = '#BYS-' + String(refId).padStart(8, '0');
+      document.getElementById('ctxBookingId').textContent = refDisplay;
+      document.getElementById('pinnedInvoiceLink').href = `invoice.html?bookingId=${encodeURIComponent(refId)}`;
+      document.getElementById('modalInvoiceBtn').href = `invoice.html?bookingId=${encodeURIComponent(refId)}`;
+      document.getElementById('ctxThumb').src = b._imageUrl || b.imageUrl || getThumbForBooking(b.referenceName || b.title, isTourMode);
+
+      const st = String(b.status || 'CONFIRMED').toUpperCase();
+      const paySt = String(b.paymentStatus || '').toUpperCase();
+      const badgeEl = document.getElementById('ctxStatusBadge');
+      if (st.includes('CANCEL') || st === 'REJECTED') {
+        badgeEl.textContent = 'Cancelled';
+        badgeEl.className = 'text-[9.5px] font-black px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200';
+      } else if (paySt === 'PAID' || paySt === 'PAID_ESCROW' || st === 'CONFIRMED' || st === 'ACCEPTED') {
+        badgeEl.textContent = 'Confirmed';
+        badgeEl.className = 'text-[9.5px] font-black px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+      } else {
+        badgeEl.textContent = 'Pay on Spot';
+        badgeEl.className = 'text-[9.5px] font-black px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200';
+      }
+
+      const checkIn = b.checkInDate || b.checkIn || '';
+      const checkOut = b.checkOutDate || b.checkOut || '';
+      const dates = checkIn ? (checkIn + (checkOut ? ' → ' + checkOut : '')) : 'Confirmed Stay';
+      const guests = Number(b.totalGuests || b.guests || b.guestCount || 1);
+      const title = b.referenceName || b.title || partnerName;
+      document.getElementById('ctxSummary').textContent = `${dates} · ${guests} ${isTourMode ? 'Pax' : (guests > 1 ? 'Guests' : 'Guest')} · ${title}`;
+
+      setupQuickReplyChips(isTourMode);
+    }
+
+    function setupQuickReplyChips(isTour) {
+      const chips = isTour
+        ? [
+            { label: 'Pickup time?', msg: 'Hello! What is our exact reporting and departure time for the tour?' },
+            { label: 'Share exact location', msg: 'Could you please share the exact boarding jetty/pickup pin?' },
+            { label: 'Meal plan details?', msg: 'Could you share the meal plan and itinerary details?' },
+            { label: 'Carry original Aadhaar?', msg: 'Do all guests need to carry original Aadhaar cards for entry?' }
+          ]
+        : [
+            { label: 'Early check-in available?', msg: 'Namaskar! Our arrival is scheduled early. Is early check-in possible?' },
+            { label: 'Share exact location', msg: 'Could you please share the hotel\'s exact GPS location and landmark?' },
+            { label: 'Station pickup?', msg: 'Can you arrange a station or airport cab pickup for our arrival?' },
+            { label: 'Pure veg food options?', msg: 'Do you have pure veg food options available at the property?' }
+          ];
+      const row = document.getElementById('quickChipsRow');
+      row.innerHTML = '';
+      chips.forEach(c => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'px-3 py-1.5 rounded-full bg-slate-100 hover:bg-teal-50 text-slate-700 hover:text-teal-800 border border-slate-200 whitespace-nowrap transition';
+        btn.textContent = c.label;
+        btn.onclick = () => sendQuickTemplate(c.msg);
+        row.appendChild(btn);
+      });
+    }
+
+    function formatMsgTime(raw) {
+      if (!raw) return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      if (Array.isArray(raw) && raw.length >= 5) {
+        return `${String(raw[3]).padStart(2, '0')}:${String(raw[4]).padStart(2, '0')}`;
+      }
+      const s = String(raw);
+      if (s.length >= 16 && (s.includes('T') || s.includes(' '))) return s.substring(11, 16);
+      return s;
+    }
+
+    function renderMessages() {
+      const user = app.getUser() || {};
+      const myId = Number((api.getJwtUserId && api.getJwtUserId()) || user.id || 0);
+
+      if (renderedMessages.length === 0) {
+        container.innerHTML = `
+          <div class="text-center my-2">
+            <span class="text-[10px] font-bold text-slate-400 bg-white/80 border border-slate-200 px-3 py-1 rounded-full uppercase tracking-wider">Today</span>
+          </div>
+          <div class="flex items-end gap-2.5 max-w-[85%]">
+            <div class="w-7 h-7 rounded-full ${isTourMode ? 'bg-orange-600' : 'bg-teal-800'} text-white text-[10px] font-bold flex items-center justify-center flex-shrink-0">${escapeHtml(partnerInitials)}</div>
+            <div class="chat-bubble-host p-3.5 space-y-1">
+              <p class="text-xs leading-relaxed">Namaste! 🙏 Welcome to Bharat Yatra Sathi. Ask ${escapeHtml(partnerName)} any question about check-in, pickup, or special requests.</p>
+            </div>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = renderedMessages.map(m => {
+        const isUser = String(m.senderType || '').toUpperCase() === 'USER' || (myId > 0 && Number(m.senderId) === myId);
+        const tStr = formatMsgTime(m.createdAt || m.sentAt);
+        if (isUser) {
+          return `
+            <div class="flex justify-end">
+              <div class="chat-bubble-user ${isTourMode ? 'tour-mode' : ''} p-3.5 space-y-1 max-w-[85%]">
+                <p class="text-xs leading-relaxed">${escapeHtml(m.message)}</p>
+                <span class="text-[9px] text-white/80 flex items-center justify-end gap-1 font-medium">${escapeHtml(tStr)} ${m._optimistic ? '✓' : '✓✓'}</span>
+              </div>
+            </div>`;
+        }
+        return `
+          <div class="flex items-end gap-2.5 max-w-[85%]">
+            <div class="w-7 h-7 rounded-full ${isTourMode ? 'bg-orange-600' : 'bg-teal-800'} text-white text-[10px] font-bold flex items-center justify-center flex-shrink-0">${escapeHtml(partnerInitials)}</div>
+            <div class="chat-bubble-host p-3.5 space-y-1">
+              <p class="text-xs leading-relaxed">${escapeHtml(m.message)}</p>
+              <span class="text-[9px] text-slate-400 block text-right font-medium">${escapeHtml(tStr)}</span>
+            </div>
+          </div>`;
+      }).join('');
+      container.scrollTop = container.scrollHeight;
+    }
+
+    async function syncMessages() {
+      if (bookingId <= 0 || !window.api) return;
+      try {
+        const res = (maxMessageId <= 0)
+          ? await api.getChatMessages(bookingId)
+          : await api.getChatMessagesSince(bookingId, maxMessageId);
+        if (res && res.success && Array.isArray(res.data) && res.data.length > 0) {
+          renderedMessages = renderedMessages.filter(m => !m._optimistic);
+          const seenIds = new Set(renderedMessages.map(m => Number(m.id || 0)).filter(Boolean));
+          res.data.forEach(m => {
+            const idNum = Number(m.id || 0);
+            if (!idNum || !seenIds.has(idNum)) {
+              renderedMessages.push(m);
+              if (idNum > maxMessageId) maxMessageId = idNum;
+            }
+          });
+          lastActivityTime = Date.now();
+          renderMessages();
+        }
+      } catch (e) {}
+
+      // Adaptive polling cadence matching Android LiveChatActivity (3s -> 8s -> 15s)
+      const idle = Date.now() - lastActivityTime;
+      const nextMs = idle > 180000 ? 15000 : (idle > 45000 ? 8000 : 3000);
+      clearTimeout(pollTimer);
+      pollTimer = setTimeout(syncMessages, nextMs);
+    }
+
+    function resetPollCadence() {
+      lastActivityTime = Date.now();
+    }
+
+    function appendEmoji(eStr) {
+      const inp = document.getElementById('chatInputText');
+      inp.value = (inp.value || '') + eStr;
+      inp.focus();
+    }
+
+    async function sendQuickTemplate(text) {
+      await dispatchMessage(text);
+    }
+
+    async function handleChatSubmit(e) {
+      e.preventDefault();
+      const inp = document.getElementById('chatInputText');
+      const text = (inp.value || '').trim();
+      if (!text) return;
+      inp.value = '';
+      await dispatchMessage(text);
+    }
+
+    async function dispatchMessage(text) {
+      const user = app.getUser() || {};
+      const uid = Number((api.getJwtUserId && api.getJwtUserId()) || user.id || 0);
+      if (!window.api || !window.api.isAuthenticated() || uid <= 0) {
+        api.requireLoginOrRedirect();
+        return;
+      }
+      lastActivityTime = Date.now();
+
+      const optimistic = {
+        id: 0,
+        bookingId: bookingId,
+        senderType: 'USER',
+        senderId: uid,
+        receiverId: partnerId,
+        senderName: user.fullName || 'Guest',
+        message: text,
+        createdAt: new Date().toISOString(),
+        _optimistic: true
+      };
+      renderedMessages.push(optimistic);
+      renderMessages();
+
+      try {
+        const res = await api.sendChatMessage({
+          bookingId: bookingId,
+          senderType: 'USER',
+          senderId: uid,
+          receiverId: partnerId,
+          senderName: user.fullName || 'Guest',
+          message: text
+        });
+        if (res && res.success) {
+          await syncMessages();
+        } else {
+          app.showToast((res && res.message) || 'Failed to send message.', 'error');
+        }
+      } catch (e) {
+        app.showToast('Could not send message. Please check connection.', 'error');
+      }
+    }
+
+    function toggleOverflowMenu(forceState) {
+      const m = document.getElementById('chatOverflowMenu');
+      if (forceState === false) m.classList.add('hidden');
+      else m.classList.toggle('hidden');
+    }
+
+    function toggleMuteNotifications() {
+      isMuted = !isMuted;
+      document.getElementById('btnMuteToggle').textContent = isMuted ? '🔔 Unmute Notifications' : '🔕 Mute Notifications';
+      app.showToast(isMuted ? 'Chat notifications muted' : 'Chat notifications unmuted', 'info');
+    }
+
+    function reportSafetyIssue() {
+      app.showToast('24×7 Bharat Yatra Safety Desk notified for review.', 'info');
+    }
+
+    function openMaskedCallModal() {
+      document.getElementById('privacyCallModal').classList.remove('hidden');
+    }
+
+    function openAttachModal() {
+      document.getElementById('attachModal').classList.remove('hidden');
+    }
+
+    function openContextDetailsModal() {
+      const b = currentBooking || {};
+      const body = document.getElementById('contextDetailsBody');
+      body.innerHTML = `
+        <div><strong>Booking ID:</strong> ${escapeHtml(document.getElementById('ctxBookingId').textContent)}</div>
+        <div><strong>Property / Tour:</strong> ${escapeHtml(b.referenceName || b.title || partnerName)}</div>
+        <div><strong>Dates:</strong> ${escapeHtml((b.checkInDate || b.checkIn || '—') + ' → ' + (b.checkOutDate || b.checkOut || '—'))}</div>
+        <div><strong>Guests:</strong> ${Number(b.totalGuests || b.guests || 1)}</div>
+        <div><strong>Total Amount:</strong> ₹${Number(b.totalAmount || 0).toLocaleString('en-IN')}</div>
+        <div><strong>Status:</strong> ${escapeHtml(b.status || 'CONFIRMED')}</div>
+      `;
+      document.getElementById('contextDetailsModal').classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    async function initChatPage() {
+      if (!window.api || !window.api.isAuthenticated()) {
+        if (window.api && typeof window.api.requireLoginOrRedirect === 'function') {
+          window.api.requireLoginOrRedirect();
+        } else {
+          window.location.href = 'login.html?redirect=' + encodeURIComponent(window.location.href);
+        }
+        return;
+      }
+
+      if (currentBooking && (!bookingId || String(currentBooking.id || currentBooking._rawId) === String(bookingId))) {
+        applyBookingContextUI(currentBooking);
+      } else if (bookingId > 0) {
+        const uid = Number((api.getJwtUserId && api.getJwtUserId()) || (app.getUser() && app.getUser().id) || 0);
+        if (uid > 0) {
+          try {
+            const res = await api.getUserBookings(uid);
+            if (res && res.success && Array.isArray(res.data)) {
+              const found = res.data.find(x => Number(x.id) === bookingId);
+              if (found) applyBookingContextUI(found);
+            }
+          } catch (e) {}
+        }
+      } else {
+        setupQuickReplyChips(false);
+      }
+
+      renderMessages();
+      await syncMessages();
+    }
+
+    initChatPage();
+  </script>
+</body>
+</html>
