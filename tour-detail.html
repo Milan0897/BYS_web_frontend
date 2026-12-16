@@ -2688,6 +2688,23 @@
         window.openCheckoutModal = function (pkgId) {
           const p = PACKAGES.find(function (x) { return x.id === pkgId; });
           if (!p) return;
+          const safeImg = (typeof p.image === 'string' && !p.image.startsWith('data:') && p.image.length < 300) ? p.image : 'assets/dest_darjeeling.jpg';
+          const unitPrice = (state.tiers[p.id] === 'group' && p.groupPrice > 0) ? p.groupPrice : (p.standardPrice || p.pricePerPerson || 0);
+          const depDate = state.departureDate || p.depISO || '';
+          const url = 'tour-checkout.html?tourId=' + encodeURIComponent(p.backendId || p.id) +
+            '&partnerId=' + encodeURIComponent(p.partnerId || (CURRENT_AGENCY && CURRENT_AGENCY.id) || 0) +
+            '&agencyName=' + encodeURIComponent((CURRENT_AGENCY && CURRENT_AGENCY.name) || p.agencyName || 'Verified Tour Agency') +
+            '&destination=' + encodeURIComponent(p.destination || (CURRENT_AGENCY && CURRENT_AGENCY.city) || 'India') +
+            '&title=' + encodeURIComponent(p.title || 'Tour Package') +
+            '&duration=' + encodeURIComponent(p.durationText || p.duration || '') +
+            '&image=' + encodeURIComponent(safeImg) +
+            '&price=' + Number(p.standardPrice || unitPrice || 0) +
+            '&groupPrice=' + Number(p.groupPrice || 0) +
+            '&adv=' + Number(p.advancePaymentAmount || 0) +
+            '&depDate=' + encodeURIComponent(depDate) +
+            '&guests=1';
+          window.location.href = url;
+          return;
 
           state.activeCheckout = {
             pkgId: p.id,

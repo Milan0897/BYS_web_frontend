@@ -3919,6 +3919,26 @@
       window.bookPopular = function (id) {
         const item = POPULAR_ITEMS.find(function (i) { return i.id === id; });
         if (!item) return;
+        if (item.itemType === 'package' && item.rawTour) {
+          const t = item.rawTour;
+          const safeImg = (typeof item.image === 'string' && !item.image.startsWith('data:') && item.image.length < 300) ? item.image : 'assets/dest_darjeeling.jpg';
+          const _pad2 = function (n) { return String(n).padStart(2, '0'); };
+          const _tom = new Date(); _tom.setDate(_tom.getDate() + 1);
+          const depDate = _tom.getFullYear() + '-' + _pad2(_tom.getMonth() + 1) + '-' + _pad2(_tom.getDate());
+          window.location.href = 'tour-checkout.html?tourId=' + encodeURIComponent(t.id || item.backendId || 0) +
+            '&partnerId=' + encodeURIComponent(t.partnerId || item.partnerId || 0) +
+            '&agencyName=' + encodeURIComponent(t.agencyName || item.provider || 'Verified Tour Agency') +
+            '&destination=' + encodeURIComponent(t.destination || item.city || 'India') +
+            '&title=' + encodeURIComponent(t.title || item.title || 'Tour Package') +
+            '&duration=' + encodeURIComponent(t.durationText || (t.durationDays ? t.durationDays + ' Days' : '')) +
+            '&image=' + encodeURIComponent(safeImg) +
+            '&price=' + Number(t.pricePerPerson || item.priceINR || 0) +
+            '&groupPrice=' + Number(t.groupPrice || 0) +
+            '&adv=' + Number(t.advancePaymentAmount || 0) +
+            '&depDate=' + encodeURIComponent(depDate) +
+            '&guests=1';
+          return;
+        }
         if (item.itemType === 'room' && item.rawRoom) {
           const r = item.rawRoom;
           const h = item.rawHotel || {};

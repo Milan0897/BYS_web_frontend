@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bharatyatra-no-cache-v22';
+const CACHE_NAME = 'bharatyatra-no-cache-v23';
 
 self.addEventListener('install', () => {
   self.skipWaiting();

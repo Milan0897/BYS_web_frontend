@@ -2669,6 +2669,22 @@
       window.startTourCheckout = function (tourId) {
         const t = TOURS.find(function (x) { return x.id === tourId; });
         if (!t) return;
+        const safeImg = (typeof t.image === 'string' && !t.image.startsWith('data:') && t.image.length < 300) ? t.image : 'assets/dest_darjeeling.jpg';
+        const _tourDepDate = (document.getElementById('search-date') && document.getElementById('search-date').value) || '';
+        const _tourUrl = 'tour-checkout.html?tourId=' + encodeURIComponent(t.backendId || t.id) +
+          '&partnerId=' + encodeURIComponent(t.partnerId || 0) +
+          '&agencyName=' + encodeURIComponent(t.agencyName || 'Verified Tour Agency') +
+          '&destination=' + encodeURIComponent(t.destination || 'India') +
+          '&title=' + encodeURIComponent(t.title || 'Tour Package') +
+          '&duration=' + encodeURIComponent((t.durationDays || 1) + ' Days') +
+          '&image=' + encodeURIComponent(safeImg) +
+          '&price=' + Number(t.pricePerPerson || 0) +
+          '&groupPrice=' + Number(t.groupPrice || 0) +
+          '&adv=' + Number(t.advancePaymentAmount || 0) +
+          '&depDate=' + encodeURIComponent(_tourDepDate) +
+          '&guests=1';
+        window.location.href = _tourUrl;
+        return;
 
         closeTourModal();
         const depDate = document.getElementById('search-date').value || new Date().toISOString().split('T')[0];
@@ -3403,7 +3419,7 @@
       function init() {
         const now = new Date();
         const dep = new Date(now.getTime() + 5 * 86400000);
-        document.getElementById('search-date').value = dep.toISOString().split('T')[0];
+        document.getElementById('search-date').value = dep.getFullYear() + '-' + String(dep.getMonth() + 1).padStart(2, '0') + '-' + String(dep.getDate()).padStart(2, '0');
 
         renderSidebarFilters();
         renderListings();
