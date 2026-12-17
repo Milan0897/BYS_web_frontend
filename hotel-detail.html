@@ -2659,7 +2659,7 @@
         return (
           '<article class="room-card-list">' +
           '<div class="room-media" onclick="openRoomDetailsModal(\'' + r.id + '\')">' +
-          '<img src="' + r.image + '" alt="' + r.name + '" loading="lazy" onerror="this.src=\'assets/hotel_card_room.jpg\'" />' +
+          '<img src="' + r.image + '" alt="' + r.name + '" loading="lazy" onerror="this.src=\'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E\'" />' +
           '<span class="urgency-badge ' + (r.urgencyHot ? 'urgency-hot' : 'urgency-calm') + '">' + r.urgency + '</span>' +
           '<button type="button" class="heart-btn" onclick="toggleRoomWishlist(\'' + r.id + '\', event)" aria-label="Save room to wishlist">' +
           '<svg width="16" height="16" viewBox="0 0 24 24" fill="' + heartFill + '" stroke="' + heartStroke + '" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>' +
@@ -2742,7 +2742,7 @@
         return (
           '<article class="room-card-grid">' +
           '<div class="room-media" onclick="openRoomDetailsModal(\'' + r.id + '\')">' +
-          '<img src="' + r.image + '" alt="' + r.name + '" loading="lazy" onerror="this.src=\'assets/hotel_card_room.jpg\'" />' +
+          '<img src="' + r.image + '" alt="' + r.name + '" loading="lazy" onerror="this.src=\'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E\'" />' +
           '<span class="urgency-badge ' + (r.urgencyHot ? 'urgency-hot' : 'urgency-calm') + '">' + r.urgency + '</span>' +
           '<button type="button" class="heart-btn" onclick="toggleRoomWishlist(\'' + r.id + '\', event)" aria-label="Save room to wishlist">' +
           '<svg width="16" height="16" viewBox="0 0 24 24" fill="' + heartFill + '" stroke="' + heartStroke + '" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>' +
@@ -2847,7 +2847,7 @@
             '<div class="details-grid">' +
             '<div>' +
             '<div style="height:220px;max-height:240px;border-radius:12px;overflow:hidden;margin-bottom:12px;background:#F8FAFC;border:1px solid var(--border);position:relative;display:flex;align-items:center;justify-content:center;">' +
-            '<img src="' + r.image + '" alt="' + r.name + '" style="width:100%;height:100%;object-fit:contain;" onerror="this.src=\'assets/hotel_card_room.jpg\'" />' +
+            '<img src="' + r.image + '" alt="' + r.name + '" style="width:100%;height:100%;object-fit:contain;" onerror="this.src=\'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E\'" />' +
             '<span style="position:absolute;bottom:10px;left:10px;background:rgba(15,23,42,0.82);color:#fff;padding:4px 9px;border-radius:6px;font-size:11px;font-weight:600;">' + sqftVal + ' sq ft &bull; ' + viewVal + '</span>' +
             '</div>' +
 
@@ -3053,11 +3053,11 @@
         const p3 = Number(r.price3Day || Math.round(p1 * 2.75) || 1400);
         const p7 = Number(r.price7Day || Math.round(p1 * 5.75) || 2940);
 
-        const roomImg = r.image || 'assets/hotel_card_room.jpg';
+        const roomImg = r.image || 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E';
         try {
           sessionStorage.setItem('bys_checkout_image', roomImg);
         } catch (e) { }
-        const safeUrlImg = roomImg.indexOf('data:') === 0 ? 'assets/hotel_card_room.jpg' : roomImg;
+        const safeUrlImg = roomImg.indexOf('data:') === 0 ? 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E' : roomImg;
 
         const _pad2 = function (n) { return String(n).padStart(2, '0'); };
         const _toLocalISO = function (d) { return d.getFullYear() + '-' + _pad2(d.getMonth() + 1) + '-' + _pad2(d.getDate()); };
@@ -3310,7 +3310,7 @@
           '<form class="checkout-grid" onsubmit="submitRoomBooking(event)">' +
           '<div>' +
           '<div style="display:flex;gap:13px;align-items:center;padding:12px;border-radius:12px;background:var(--bg-mint);border:1px solid var(--border);margin-bottom:14px;">' +
-          '<img src="' + r.image + '" alt="' + r.name + '" style="width:78px;height:64px;border-radius:9px;object-fit:cover;flex-shrink:0;" onerror="this.src=\'assets/hotel_card_room.jpg\'" />' +
+          '<img src="' + r.image + '" alt="' + r.name + '" style="width:78px;height:64px;border-radius:9px;object-fit:cover;flex-shrink:0;" onerror="this.src=\'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E\'" />' +
           '<div style="flex:1;min-width:0;">' +
           '<div style="font-size:11px;font-weight:700;color:var(--pine);">' + shortDate(state.checkin) + ' – ' + shortDate(state.checkout) + ' &bull; ' + state.nights + (state.nights === 1 ? ' Night' : ' Nights') + ' &bull; ' + state.guests + '</div>' +
           '<div style="font-family:var(--font-sans);font-size:17px;font-weight:800;color:#111827;margin-top:2px;">' + r.name + '</div>' +
@@ -3476,7 +3476,7 @@
             if (!r) return '';
             return (
               '<div class="drawer-card" style="display:flex;gap:12px;align-items:center;">' +
-              '<img src="' + r.image + '" alt="' + r.name + '" style="width:68px;height:68px;border-radius:9px;object-fit:cover;flex-shrink:0;" onerror="this.src=\'assets/hotel_card_room.jpg\'" />' +
+              '<img src="' + r.image + '" alt="' + r.name + '" style="width:68px;height:68px;border-radius:9px;object-fit:cover;flex-shrink:0;" onerror="this.src=\'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E\'" />' +
               '<div style="flex:1;min-width:0;">' +
               '<div style="font-family:var(--font-sans);font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + r.name + '</div>' +
               '<div style="font-size:11px;color:var(--muted);margin-top:2px;">' + r.sqft.toLocaleString('en-IN') + ' sq ft &middot; ' + r.bed + '</div>' +
@@ -3889,8 +3889,8 @@
               const rawImgSource = bRoom.imageUrl || bRoom.photoPath || (Array.isArray(bRoom.images) ? bRoom.images.join(';;;') : '') || '';
               const rawImgList = String(rawImgSource).split(/;{2,}/).map(function (s) { return s.replace(/^;+|;+$/g, '').trim(); }).filter(function (s) { return s && !s.includes('null'); });
               const rImg = (typeof window.resolveBysImageUrl === 'function')
-                ? window.resolveBysImageUrl(rawImgList, 'assets/hotel_card_room.jpg')
-                : (rawImgList[0] || 'assets/hotel_card_room.jpg');
+                ? window.resolveBysImageUrl(rawImgList, 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E')
+                : (rawImgList[0] || 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E');
 
               const tags = ['all', 'free_cancel'];
               if (rType.toLowerCase().includes('ac') && !rType.toLowerCase().includes('non-ac')) {

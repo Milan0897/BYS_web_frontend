@@ -2292,7 +2292,7 @@
           breakfast: true,
           amenities: ['Free Wi-Fi', 'Air Conditioning (AC)', 'Attached Modern Bathroom', '24/7 Geyser / Hot Water', 'Free Cancellation'],
           displayTags: ['100% Verified', 'Kalna, Bengal', 'Direct Tariff ₹510', 'Instant Confirmation'],
-          image: 'assets/hotel_card_facade.jpg',
+          image: 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E',
           rooms: []
         }
       ];
@@ -3686,13 +3686,13 @@
                 guests: 'Max ' + (r.maxGuests || 4) + ' Guests',
                 perks: (r.amenities && r.amenities.trim()) ? r.amenities : 'Clean Attached Bath · 24/7 Geyser / Hot Water · Free Wi-Fi',
                 priceINR: Number(r.price1Day || h.startingPrice || 510),
-                imageUrl: ((r.imageUrl || '').split(/;{2,}/).map(function (s) { return s.replace(/^;+|;+$/g, '').trim(); }).filter(Boolean)[0]) || 'assets/hotel_card_room.jpg',
+                imageUrl: ((r.imageUrl || '').split(/;{2,}/).map(function (s) { return s.replace(/^;+|;+$/g, '').trim(); }).filter(Boolean)[0]) || 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E',
                 rawRoom: r
               };
             }) : [];
 
             const minPrice = mappedRooms.length > 0 ? mappedRooms.reduce(function (min, r) { return Math.min(min, r.priceINR); }, mappedRooms[0].priceINR) : 0;
-            const photo = (h.photoPath && h.photoPath.trim()) ? h.photoPath : 'assets/hotel_card_facade.jpg';
+            const photo = (h.photoPath && h.photoPath.trim()) ? h.photoPath : 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E';
 
             // Extract distinct amenities from room descriptions
             const hotelAmenities = ['Free Wi-Fi', 'Free Cancellation'];

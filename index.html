@@ -2597,7 +2597,7 @@
         <article class="service-card">
           <div class="service-media">
             <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80"
-              alt="Verified Hotel Booking" onerror="this.src='assets/hotel_card_room.jpg'" />
+              alt="Verified Hotel Booking" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E'" />
           </div>
           <div class="service-body">
             <span class="service-stat-kicker">1,200+ VERIFIED HOTELS</span>
@@ -3185,7 +3185,7 @@
               const minPrice = mappedRooms.length > 0
                 ? mappedRooms.reduce(function (min, r) { return Math.min(min, r.priceINR); }, mappedRooms[0].priceINR)
                 : Number(h.startingPrice || 0);
-              const photo = h.photoPath && h.photoPath.trim() ? h.photoPath : 'assets/hotel_card_facade.jpg';
+              const photo = h.photoPath && h.photoPath.trim() ? h.photoPath : 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E';
 
               return {
                 id: 'hotel-' + h.id,
@@ -3283,7 +3283,7 @@
               const h = hotels.find(function (hotel) { return hotel.id === r.partnerId; });
               const hName = h ? (h.businessName || h.name) : (r.hotelName || 'Partner Hotel');
               const hCity = h ? (h.city || 'India') : 'India';
-              const hotelFallback = (h && h.photoPath) ? (typeof window.resolveBysImageUrl === 'function' ? window.resolveBysImageUrl(h.photoPath, 'assets/hotel_card_room.jpg') : h.photoPath) : 'assets/hotel_card_room.jpg';
+              const hotelFallback = (h && h.photoPath) ? (typeof window.resolveBysImageUrl === 'function' ? window.resolveBysImageUrl(h.photoPath, 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E') : h.photoPath) : 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E';
               const rImg = (typeof window.resolveBysImageUrl === 'function')
                 ? window.resolveBysImageUrl(r.imageUrl || r.photoPath || r.images, hotelFallback)
                 : (((r.imageUrl || '').split(/;{2,}/).map(function (s) { return s.replace(/^;+|;+$/g, '').trim(); }).filter(Boolean)[0]) || hotelFallback);
@@ -3322,8 +3322,8 @@
             tours.forEach(function (t) {
               if (!approvedAgencyIds.has(t.partnerId)) return;
               const primaryImg = (typeof window.resolveBysImageUrl === 'function')
-                ? window.resolveBysImageUrl(t.imageUrl, 'assets/tour_card_monument.jpg')
-                : (((t.imageUrl || '').split(/;{2,}/)[0] || '').trim() || 'assets/tour_card_monument.jpg');
+                ? window.resolveBysImageUrl(t.imageUrl, 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E')
+                : (((t.imageUrl || '').split(/;{2,}/)[0] || '').trim() || 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E');
               const city = (t.destination || '').split(',')[0].split('&')[0].trim() || 'India';
               const tText = ((t.title || '') + ' ' + (t.destination || '') + ' ' + (t.description || '')).toLowerCase();
               const tCats = ['Hill Stations', 'Adventure Treks', 'Family Packages', 'Spiritual Tours'];
@@ -3496,7 +3496,7 @@
                   title: b.title || (b.itemType === 'TOUR' ? 'Tour Package' : 'Hotel Stay'),
                   subtitle: b.subtitle || (b.itemType === 'TOUR' ? 'Verified Agency' : 'Partner Hotel'),
                   badge: b.itemType === 'TOUR' ? 'Tour Package' : 'Hotel Room',
-                  image: b.itemType === 'TOUR' ? 'assets/dest_darjeeling.jpg' : 'assets/hotel_card_room.jpg',
+                  image: b.itemType === 'TOUR' ? 'assets/dest_darjeeling.jpg' : 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E',
                   date: b.checkIn || (b.createdAt ? b.createdAt.split('T')[0] : 'Upcoming'),
                   qtyLabel: (b.guestCount || 1) + ' Traveler(s)',
                   payment: b.paymentChannel || 'UPI',
@@ -3745,7 +3745,7 @@
           return (
             '<article class="listing-card">' +
             '<div class="listing-media" onclick="bookPopular(\'' + item.id + '\')">' +
-            '<img src="' + item.image + '" alt="' + item.title + '" loading="lazy" onerror="this.onerror=null;this.src=\'assets/hotel_card_room.jpg\';" />' +
+            '<img src="' + item.image + '" alt="' + item.title + '" loading="lazy" onerror="this.onerror=null;this.src=\'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E\';" />' +
             '<span class="type-badge ' + badgeCls + '">' + item.badge + '</span>' +
             '<button type="button" class="heart-btn" onclick="toggleWishlist(\'' + item.id + '\', event)" aria-label="Save to wishlist">' +
             '<svg width="16" height="16" viewBox="0 0 24 24" fill="' + heartFill + '" stroke="' + heartStroke + '" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>' +
@@ -3956,7 +3956,7 @@
           const p7 = Number(r.price7Day || 0) || Math.round(p1 * 7);
           const safeImg = (typeof item.image === 'string' && !item.image.startsWith('data:') && item.image.length < 300)
             ? item.image
-            : 'assets/hotel_card_room.jpg';
+            : 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E';
           const _pad2 = function (n) { return String(n).padStart(2, '0'); };
           const _toLocalISO = function (d) { return d.getFullYear() + '-' + _pad2(d.getMonth() + 1) + '-' + _pad2(d.getDate()); };
           const _tomorrow = new Date();

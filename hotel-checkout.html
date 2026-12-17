@@ -684,9 +684,9 @@
             <!-- Room Image Thumbnail (4px sharp corner) -->
             <div
               class="relative w-full sm:w-[215px] h-[150px] sm:h-[138px] rounded-[4px] overflow-hidden shrink-0 border border-sage-border bg-pine group">
-              <img id="cardRoomImage" src="assets/hotel_card_room.jpg" alt="Hotel Room"
+              <img id="cardRoomImage" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E" alt="Hotel Room"
                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                onerror="this.src='assets/hotel_card_room.jpg'" />
+                onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E'" />
               <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent"></div>
               <span id="cardRoomPill"
                 class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-[3px] bg-white/95 text-pine text-[10.5px] font-bold shadow-xs">
@@ -1424,9 +1424,9 @@
       let storedCheckoutImage = '';
       try { storedCheckoutImage = sessionStorage.getItem('bys_checkout_image') || ''; } catch (e) { }
       const rawParamImage = urlParams.get('image') || '';
-      const paramImage = (rawParamImage && rawParamImage !== 'assets/hotel_card_room.jpg')
+      const paramImage = (rawParamImage && rawParamImage !== 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E')
         ? rawParamImage
-        : (storedCheckoutImage || rawParamImage || 'assets/hotel_card_room.jpg');
+        : (storedCheckoutImage || rawParamImage || 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E');
       const p1 = parseInt(urlParams.get('p1') || urlParams.get('basePrice') || '510', 10);
       const p2 = parseInt(urlParams.get('p2'), 10) || Math.round(p1 * 1.95);
       const p3 = parseInt(urlParams.get('p3'), 10) || Math.round(p1 * 2.75);

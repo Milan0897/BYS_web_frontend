@@ -1643,13 +1643,6 @@
 
 <body>
 
-  <!-- Floating Viewport Toggle Pill (Outside Scaled Frame) -->
-  <div id="viewport-toggle" role="group" aria-label="Viewport mode">
-    <button type="button" id="btn-mode-169" class="vp-btn active" onclick="setViewportMode('16-9')">16:9 Frame
-      (1440×810)</button>
-    <button type="button" id="btn-mode-full" class="vp-btn" onclick="setViewportMode('full')">Full Width</button>
-  </div>
-
   <!-- 16:9 Presentation Stage -->
   <div id="stage">
     <div id="stage-sizer">
@@ -1675,8 +1668,7 @@
                     style="text-decoration:none; color:inherit; display:inline-flex; align-items:center; cursor:pointer;">←
                     Tour Agencies</a>
                   <span>/</span>
-                  <span id="nav-agency-crumb" style="font-weight: 600; color: var(--slate-900);">Himalayan Crest
-                    Expeditions</span>
+                  <span id="nav-agency-crumb" style="font-weight: 600; color: var(--slate-900);">Tour Agency</span>
                 </div>
               </div>
 
@@ -1716,14 +1708,14 @@
             <!-- Slim 1-Row Agency Context Bar (NO Hero Banner) -->
             <section class="agency-context-card" aria-label="Agency details and trip settings">
               <div class="agency-left">
-                <h1 class="agency-title">Himalayan Crest Expeditions</h1>
-                <span class="pill-verified">✓ Verified #BYS-A-204</span>
+                <h1 class="agency-title">Verified Tour Agency</h1>
+                <span class="pill-verified">✓ Verified Partner</span>
                 <span class="pill-region">
                   <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#16382B" stroke-width="2.2">
                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                     <circle cx="12" cy="10" r="3"></circle>
                   </svg>
-                  Eastern Himalayas &amp; Northeast
+                  India
                 </span>
                 <span class="pill-rating-gold" id="agency-rating-pill">Verified Operator</span>
                 <span class="pill-govt">✓ Govt. Approved Operator</span>
@@ -1751,7 +1743,7 @@
                   </select>
                 </div>
 
-                <span id="active-pkg-pill" class="pill-active-count">6 Active Packages</span>
+                <span id="active-pkg-pill" class="pill-active-count">0 Active Packages</span>
               </div>
             </section>
 
@@ -1817,7 +1809,7 @@
           <!-- =============================================================== -->
           <footer class="compact-footer">
             <div class="container footer-inner">
-              <span>© 2026 Bharat Yatra Sathi &middot; Himalayan Crest Expeditions (#BYS-A-204)</span>
+              <span>© 2026 Bharat Yatra Sathi · Verified Tour Agency Portal</span>
               <div class="footer-links">
                 <button type="button" class="footer-link"
                   onclick="showToast('24/7 Concierge Desk: +91 1800-202-9876')">Agency Support</button>
@@ -2049,227 +2041,14 @@
           { code: 'WELCOME500', label: 'WELCOME500 (Flat ₹500 off)', type: 'flat', value: 500, cap: 500, minPax: 1 }
         ];
 
-        let PACKAGES = [
-          {
-            id: 'pkg-1',
-            title: 'Darjeeling Family Tour',
-            category: 'Family',
-            days: 4,
-            duration: '4D / 3N',
-            depISO: '2026-11-25',
-            depLabel: '25 Nov 2026',
-            seatsLeft: 22,
-            route: 'Bagdogra → Darjeeling → Tiger Hill → Mirik',
-            summary: 'Watch golden Kanchenjunga sunrises from Tiger Hill, ride the heritage Toy Train, and enjoy misty boating across Mirik Lake.',
-            stdPrice: 12499, stdMrp: 15499,
-            dlxPrice: 15999, dlxMrp: 19499,
-            rating: 4.9,
-            inclusions: ['3★ Heritage Hotel', 'Breakfast & Dinner', 'Private Innova', 'Toy Train Ride'],
-            includedList: [
-              '3 nights in verified 3★ Heritage Hotel near Mall Road (4★ Suite in Deluxe)',
-              'Daily buffet breakfast & homestyle Himalayan dinner',
-              'Private AC Innova for all transfers, Tiger Hill & Mirik sightseeing',
-              'UNESCO Heritage Darjeeling Toy Train joy-ride ticket'
-            ],
-            excludedList: [
-              'Flight / Train tickets to Bagdogra or NJP',
-              'Lunches, snacks & personal monastery donations',
-              'Optional horse riding or boating tickets at Mirik Lake'
-            ],
-            cancellation: 'Free cancellation up to 7 days prior to departure (100% instant refund). 50% refund between 3–6 days prior.',
-            itinerary: [
-              { day: 'Day 1', title: 'Bagdogra Arrival & Scenic Drive to Darjeeling', desc: 'Private Innova pickup from IXB, uphill drive through Kurseong tea estates, hotel check-in, and evening stroll along Mall Road.' },
-              { day: 'Day 2', title: 'Tiger Hill Sunrise, Toy Train & 7-Point Sightseeing', desc: 'Early morning sunrise over Kanchenjunga, Ghoom Monastery, Batasia Loop, UNESCO Toy Train joy ride, HMI & Padmaja Naidu Zoo.' },
-              { day: 'Day 3', title: 'Mirik Lake & Simana Viewpoint Excursion', desc: 'Scenic pine-forest drive to Sumendu Lake in Mirik for serene lakeside views, Pashupati Market stop, and return by evening.' },
-              { day: 'Day 4', title: 'First-Flush Tea & Return Drop to Bagdogra', desc: 'Mountain breakfast, authentic Darjeeling tea pickup, and comfortable downhill transfer to Bagdogra Airport.' }
-            ],
-            image: 'https://images.unsplash.com/photo-1544634076-a90160ddf44c?auto=format&fit=crop&w=1000&q=80'
-          },
-          {
-            id: 'pkg-2',
-            title: 'Sikkim & Gangtok Himalayan Escape',
-            category: 'Family',
-            days: 5,
-            duration: '5D / 4N',
-            depISO: '2026-11-28',
-            depLabel: '28 Nov 2026',
-            seatsLeft: 14,
-            route: 'NJP → Gangtok → Tsomgo Lake → Nathula',
-            summary: 'Travel along emerald Teesta valleys to Gangtok’s vibrant MG Marg, glacial Tsomgo Lake, and the snow-draped Nathula Pass.',
-            stdPrice: 16499, stdMrp: 19999,
-            dlxPrice: 20999, dlxMrp: 24999,
-            rating: 4.8,
-            inclusions: ['Boutique Stay', 'All Permits', 'Private Cab', 'Breakfast & Dinner'],
-            includedList: [
-              '4 nights in verified boutique ridge stay near MG Marg (4★ Luxury in Deluxe)',
-              'Protected area permits for Tsomgo Lake, Baba Mandir & Nathula Pass',
-              'Private mountain cab with experienced local driver & fuel/tolls',
-              'Daily buffet breakfast & hot regional dinners'
-            ],
-            excludedList: [
-              'Rail / Airfare to NJP or Bagdogra',
-              'Gangtok Ropeway or Yak ride tickets at Tsomgo Lake',
-              'Extra snow-chain vehicle fee if heavy snowfall occurs'
-            ],
-            cancellation: 'Free cancellation up to 7 days prior. Issued government permits are non-refundable once processed.',
-            itinerary: [
-              { day: 'Day 1', title: 'NJP Pickup & Teesta Valley Drive to Gangtok', desc: 'Warm welcome at NJP, scenic highway drive alongside Teesta River, check-in at Gangtok, and leisure evening at MG Marg.' },
-              { day: 'Day 2', title: 'Tsomgo Glacial Lake, Baba Mandir & Nathula Pass', desc: 'Ascend to 12,313 ft for glacial Tsomgo Lake, pay respects at Baba Harbhajan Mandir, and visit the historic Nathula border.' },
-              { day: 'Day 3', title: 'Gangtok Monasteries & Tashi Viewpoint Tour', desc: 'Explore Rumtek Monastery, Do Drul Chorten, Namgyal Institute of Tibetology, Banjhakri Falls & Flower Exhibition Centre.' },
-              { day: 'Day 4', title: 'Namchi Char Dham & Ravangla Buddha Park', desc: 'Full-day South Sikkim cultural trail featuring the 130-ft Buddha statue and tranquil mountain tea gardens.' },
-              { day: 'Day 5', title: 'Morning Leisure & Return Drop to NJP', desc: 'Enjoy breakfast with mountain views followed by smooth drop back to NJP Railway Station.' }
-            ],
-            image: 'https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&w=1000&q=80'
-          },
-          {
-            id: 'pkg-3',
-            title: 'Kalimpong & Lava Offbeat Pine Retreat',
-            category: 'Offbeat',
-            days: 3,
-            duration: '3D / 2N',
-            depISO: '2026-12-02',
-            depLabel: '02 Dec 2026',
-            seatsLeft: 18,
-            route: 'Siliguri → Kalimpong → Lava → Rishop',
-            summary: 'Unwind amidst misty pine forests, peaceful hilltop monasteries, and panoramic Kanchenjunga viewpoints in Lava and Rishop.',
-            stdPrice: 9999, stdMrp: 12499,
-            dlxPrice: 12999, dlxMrp: 15999,
-            rating: 4.8,
-            inclusions: ['Pine Homestay', 'Local Meals', 'Forest Walks', 'Pickup & Drop'],
-            includedList: [
-              '2 nights in handpicked wooden pine homestays & forest cottages',
-              'Fresh organic breakfast & authentic Himalayan dinners',
-              'Guided pine forest walks across Lava Monastery & Rishop ridge',
-              'Round-trip Siliguri pickup, inter-hill transfers & drop'
-            ],
-            excludedList: [
-              'Optional Deolo Hill paragliding session',
-              'Lunches & personal café orders',
-              'Camera fees at Neora Valley Interpretation Centre'
-            ],
-            cancellation: 'Free cancellation up to 5 days prior to departure with 100% instant refund.',
-            itinerary: [
-              { day: 'Day 1', title: 'Siliguri to Kalimpong & Deolo Hill Sunset', desc: 'Cross Coronation Bridge into Kalimpong, visit Durpin Monastery and Cactus Nursery, and catch sunset from Deolo Hill.' },
-              { day: 'Day 2', title: 'Lava Monastery & Misty Rishop Pine Walk', desc: 'Drive through dense cypress forests to Lava, explore Kagyu Thekchen Ling Monastery, and enjoy a sunset ridge walk at Rishop.' },
-              { day: 'Day 3', title: 'Sunrise Mountain Views & Drop to Siliguri', desc: 'Early morning snow-peak views, hearty breakfast, and scenic return drive to Siliguri.' }
-            ],
-            image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1000&q=80'
-          },
-          {
-            id: 'pkg-4',
-            title: 'Sandakphu & Phalut Sunrise Ridge Trek',
-            category: 'Adventure & Trek',
-            days: 6,
-            duration: '6D / 5N',
-            depISO: '2026-12-05',
-            depLabel: '05 Dec 2026',
-            seatsLeft: 9,
-            route: 'Manebhanjan → Tumling → Sandakphu → Phalut',
-            summary: 'Trek the iconic Singalila Ridge for breathtaking 180-degree views of Everest, Kanchenjunga, Lhotse, and Makalu with expert leaders.',
-            stdPrice: 14999, stdMrp: 17999,
-            dlxPrice: 18499, dlxMrp: 21999,
-            rating: 4.9,
-            inclusions: ['Certified Trek Guide', 'Tea-House Stays', 'All Meals', 'Forest Permits'],
-            includedList: [
-              'NIM-certified Trek Leader, local Sherpa guide & oxygen first-aid kit',
-              '5 nights cozy ridge tea-house stays (Private Land Rover support in Deluxe)',
-              'All nutritious vegetarian meals, trail soups & hot teas',
-              'Singalila National Park trekking & entry permits'
-            ],
-            excludedList: [
-              'Personal trekking boots, poles & backpack offloading charges',
-              'Travel / high-altitude evacuation insurance',
-              'Bottled water or personal trail snacks'
-            ],
-            cancellation: 'Free cancellation up to 10 days prior; 100% credit note available up to 4 days before trek start.',
-            itinerary: [
-              { day: 'Day 1', title: 'Manebhanjan to Tumling (9,600 ft)', desc: 'Forest check-in at Manebhanjan and scenic uphill trail through Chitrey to Tumling for first views of Sleeping Buddha.' },
-              { day: 'Day 2', title: 'Tumling to Kalipokhri via Singalila Forest', desc: 'Trek along the Indo-Nepal border through rhododendron forests, Gairibas, and sacred black-water Kalipokhri lake.' },
-              { day: 'Day 3', title: 'Summit Push to Sandakphu (11,930 ft)', desc: 'Exhilarating final climb to West Bengal’s highest peak with 180° panoramas of Everest, Kanchenjunga, Lhotse & Makalu.' },
-              { day: 'Day 4', title: 'High-Altitude Ridge Walk to Phalut (11,811 ft)', desc: 'Spectacular 21 km ridge walk with uninterrupted snow-peak views along the entire trail.' },
-              { day: 'Day 5', title: 'Descent via Gorkhey to Srikhola Stream', desc: 'Descend into serene pine and bamboo valleys, celebrating with a warm bonfire beside Srikhola river.' },
-              { day: 'Day 6', title: 'Srikhola to NJP / Siliguri Transfer', desc: 'Morning drive back through Rimbik and Mirik to NJP Station.' }
-            ],
-            image: 'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1000&q=80'
-          },
-          {
-            id: 'pkg-5',
-            title: 'Dooars Wildlife & Tea Garden Safari',
-            category: 'Offbeat',
-            days: 3,
-            duration: '3D / 2N',
-            depISO: '2026-12-08',
-            depLabel: '08 Dec 2026',
-            seatsLeft: 16,
-            route: 'NJP → Lataguri → Gorumara → Jaldapara',
-            summary: 'Spot rare Indian one-horned rhinos on open-gypsy safaris in Gorumara & Jaldapara while relaxing beside lush Dooars tea estates.',
-            stdPrice: 10999, stdMrp: 13499,
-            dlxPrice: 13999, dlxMrp: 16999,
-            rating: 4.7,
-            inclusions: ['Jungle Resort', 'Jeep Safari', 'Breakfast & Dinner', 'AC Transfers'],
-            includedList: [
-              '2 nights in verified forest-edge jungle resorts at Lataguri & Jaldapara',
-              '2 open-gypsy Jeep Safaris with forest guide & entry permits',
-              'Daily breakfast & dinner with tribal folk dance evening',
-              'Private AC cab pickup from NJP, sightseeing & drop'
-            ],
-            excludedList: [
-              'Train / Flight tickets to NJP',
-              'Watchtower camera charges inside wildlife sanctuaries',
-              'Lunches & personal resort room service'
-            ],
-            cancellation: 'Free cancellation up to 7 days prior (forest safari permits are non-refundable once booked).',
-            itinerary: [
-              { day: 'Day 1', title: 'NJP to Lataguri & Murti Riverbank', desc: 'Scenic drive past emerald Dooars tea estates, check in at jungle resort, and relax beside tranquil Murti river.' },
-              { day: 'Day 2', title: 'Gorumara & Jaldapara Gypsy Safari', desc: 'Dawn open-gypsy safari to spot one-horned rhinos, elephants & peacocks, followed by afternoon Samsing orange orchard visit.' },
-              { day: 'Day 3', title: 'Tea Garden Walk & Return Drop to NJP', desc: 'Morning walk through lush tea gardens, breakfast, and smooth AC transfer back to NJP.' }
-            ],
-            image: 'https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=1000&q=80'
-          },
-          {
-            id: 'pkg-6',
-            title: 'Darjeeling & Pelling Royal Honeymoon',
-            category: 'Honeymoon',
-            days: 5,
-            duration: '5D / 4N',
-            depISO: '2026-12-10',
-            depLabel: '10 Dec 2026',
-            seatsLeft: 6,
-            route: 'Bagdogra → Darjeeling → Pelling Skywalk',
-            summary: 'Romantic hilltop retreat featuring valley-view suites, Pelling Glass Skywalk, private chauffeur sedan, and a candlelight dinner.',
-            stdPrice: 18999, stdMrp: 22999,
-            dlxPrice: 24499, dlxMrp: 28999,
-            rating: 4.9,
-            inclusions: ['Valley View Suite', 'Candlelight Dinner', 'Private Sedan', 'Flower Decor'],
-            includedList: [
-              '4 nights in romantic Valley View Suites across Darjeeling & Pelling',
-              'Private 4-course candlelight dinner, honeymoon cake & floral bed decor',
-              'Dedicated chauffeur-driven private AC sedan throughout the tour',
-              'Pelling Glass Skywalk, Khecheopalri Lake & Tiger Hill sunrise'
-            ],
-            excludedList: [
-              'Flight tickets to Bagdogra Airport (IXB)',
-              'Optional couple Ayurveda spa sessions (20% partner discount available)',
-              'Lunches & personal shopping'
-            ],
-            cancellation: 'Free cancellation up to 7 days prior to departure with 100% instant refund.',
-            itinerary: [
-              { day: 'Day 1', title: 'Bagdogra VIP Pickup & Darjeeling Check-in', desc: 'Chauffeur welcome at IXB, floral suite check-in, and cozy fireplace evening overlooking misty hills.' },
-              { day: 'Day 2', title: 'Tiger Hill Sunrise & Colonial Tea High-Tea', desc: 'Private sunrise excursion, Batasia Loop, Peace Pagoda, and romantic afternoon high-tea overlooking tea slopes.' },
-              { day: 'Day 3', title: 'Scenic Drive to Pelling via Rangit Valley', desc: 'Cross misty Himalayan rivers into West Sikkim and check into your Kanchenjunga-facing Pelling suite.' },
-              { day: 'Day 4', title: 'Pelling Glass Skywalk & Candlelight Dinner', desc: 'Walk India’s first glass skywalk, visit sacred Khecheopalri Lake, and enjoy a private candlelight dinner.' },
-              { day: 'Day 5', title: 'Farewell Breakfast & Drop to Bagdogra', desc: 'Relaxed mountain breakfast and private downhill transfer to Bagdogra Airport.' }
-            ],
-            image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=80'
-          }
-        ];
+        let PACKAGES = [];
 
         /* ------------------------------------------------------------------- */
         /* 3. APPLICATION STATE                                                */
         /* ------------------------------------------------------------------- */
         const state = {
           viewportMode: '16-9',
-          departureDate: '2026-11-25',
+          departureDate: new Date().toISOString().split('T')[0],
           travelers: 2,
           filter: 'all',
           sort: 'recommended',
@@ -2434,6 +2213,8 @@
         }
 
         function renderPackages() {
+          const activePill = document.getElementById('active-pkg-pill');
+          if (activePill) activePill.textContent = PACKAGES.length + (PACKAGES.length === 1 ? ' Active Package' : ' Active Packages');
           const list = getFilteredPackages();
           document.getElementById('active-pkg-pill').textContent = list.length + ' Active ' + (list.length === 1 ? 'Package' : 'Packages');
           const container = document.getElementById('packages-container');
@@ -2985,7 +2766,7 @@
             return;
           }
 
-          document.getElementById('chk-eyebrow').textContent = 'Himalayan Crest Expeditions (#BYS-A-204) · Instant Booking';
+          document.getElementById('chk-eyebrow').textContent = (p.agencyName || 'Verified Tour Agency') + ' · Instant Booking';
           document.getElementById('chk-title').textContent = 'Complete Your Tour Booking';
 
           body.innerHTML = (
@@ -3442,14 +3223,14 @@
             document.title = name + ' — Tour Packages | Bharat Yatra Sathi';
           }
           if (idCode) {
-            const regEl = document.querySelector('.agency-reg-tag');
+            const regEl = document.querySelector('.pill-verified');
             if (regEl) {
-              regEl.innerHTML = '<span class="star-gold">✓</span> ';
-              regEl.appendChild(document.createTextNode(idCode));
+              regEl.textContent = '✓ Verified ' + idCode;
+              
             }
           }
           if (locText) {
-            const locEl = document.querySelector('.agency-badge-pill');
+            const locEl = document.querySelector('.pill-region');
             if (locEl) {
               locEl.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"></path><circle cx="12" cy="10" r="3"></circle></svg> ';
               locEl.appendChild(document.createTextNode(locText));
@@ -3458,7 +3239,7 @@
         }
 
         if (paramAgencyName) {
-          applyAgencyContext(decodeURIComponent(paramAgencyName), paramAgencyId ? ('#BYS-A-' + paramAgencyId) : '#BYS-A-04', 'Verified Operator · North East & Himalayas');
+          applyAgencyContext(decodeURIComponent(paramAgencyName), paramAgencyId ? ('#BYS-A-' + paramAgencyId) : '', 'Verified Tour Operator');
         }
 
         if (paramDeparture) {
@@ -3477,7 +3258,18 @@
           if (!window.api || typeof window.api.getTours !== 'function') return;
           try {
             const partnerId = paramAgencyId ? Number(paramAgencyId) : null;
-            const res = await window.api.getTours(partnerId);
+            const [res, agRes] = await Promise.all([
+              window.api.getTours(partnerId),
+              (typeof window.api.getAgencies === 'function' ? window.api.getAgencies().catch(function(){ return null; }) : Promise.resolve(null))
+            ]);
+            const liveAgencies = (agRes && agRes.success && Array.isArray(agRes.data)) ? agRes.data : [];
+            if (partnerId && liveAgencies.length > 0) {
+              const matchedAg = liveAgencies.find(function(a) { return Number(a.id) === partnerId; });
+              if (matchedAg) {
+                const loc = [matchedAg.city, matchedAg.state].filter(Boolean).join(', ') || 'India';
+                applyAgencyContext(matchedAg.businessName || paramAgencyName, '#BYS-A-' + matchedAg.id, loc);
+              }
+            }
             let tours = [];
             if (res && res.success && Array.isArray(res.data)) {
               tours = res.data;
@@ -3498,13 +3290,13 @@
               }
               const mappedPackages = tours.map(function (t, idx) {
                 const pId = String(t.id || ('live-' + (idx + 1)));
-                const rawPrice = Number(t.price || t.pricePerPerson || 800);
+                const rawPrice = Number(t.price || t.pricePerPerson || 0);
                 const days = Number(t.durationDays || 4);
                 const nights = Math.max(1, days - 1);
-                const title = t.title || t.name || 'Darjeeling Family Tour';
+                const title = t.title || t.name || 'Tour Package';
                 const cat = t.category || 'Family';
-                const route = t.destination || t.routeItinerary || 'Bagdogra → Darjeeling → Tiger Hill → Mirik';
-                const image = (t.imageUrl || t.image || '').split(';;;')[0] || 'https://images.unsplash.com/photo-1544634076-a90160ddf44c?auto=format&fit=crop&w=1000&q=80';
+                const route = t.destination || t.routeItinerary || '';
+                const image = (typeof window.resolveBysImageUrl === 'function') ? window.resolveBysImageUrl(t.imageUrl || t.image, 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E') : ((t.imageUrl || t.image || '').split(/;{2,}/)[0] || 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E');
                 const stdPrice = rawPrice;
                 const stdMrp = Math.round(rawPrice * 1.25);
                 const dlxPrice = Math.round(rawPrice * 1.35);
@@ -3558,11 +3350,10 @@
               });
 
               // If a specific agency was requested, show that agency's mapped tours first
-              const existingIds = new Set(mappedPackages.map(p => p.id));
-              PACKAGES = mappedPackages.concat(PACKAGES.filter(p => !existingIds.has(p.id)));
+              PACKAGES = mappedPackages;
 
               if (tours[0] && tours[0].agencyName && !paramAgencyName) {
-                applyAgencyContext(tours[0].agencyName, '#BYS-A-' + (tours[0].partnerId || '04'), 'Verified Operator · Darjeeling & North East');
+                applyAgencyContext(tours[0].agencyName, '#BYS-A-' + (tours[0].partnerId || ''), 'Verified Tour Operator');
               }
 
               renderPackages();
@@ -3581,6 +3372,11 @@
                   }, 400);
                 }
               }
+            } else {
+              PACKAGES = [];
+              const ratingPill = document.getElementById('agency-rating-pill');
+              if (ratingPill) ratingPill.textContent = '0 Packages';
+              renderPackages();
             }
           } catch (err) {
             console.warn('Backend live tours fetch notice:', err);

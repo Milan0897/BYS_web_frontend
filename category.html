@@ -201,7 +201,7 @@
         return `
           <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-lg transition flex flex-col">
             <div class="relative h-48 bg-slate-200">
-              <img src="${it.image}" alt="${it.title}" class="w-full h-full object-cover" onerror="this.src='assets/hotel_card_room.jpg'">
+              <img src="${it.image}" alt="${it.title}" class="w-full h-full object-cover" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E'">
               <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold border ${badgeCls}">${badgeTxt}</span>
               <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-900/80 text-white">★ ${it.rating.toFixed(1)}</span>
             </div>
@@ -249,7 +249,7 @@
           const h = hotelMap[r.partnerId] || {};
           const hName = h.businessName || r.hotelName || 'Partner Hotel';
           const city = h.city || h.address || 'India';
-          const img = ((r.imageUrl || h.imageUrl || '').split(';;;')[0].trim()) || 'assets/hotel_card_room.jpg';
+          const img = ((r.imageUrl || h.imageUrl || '').split(';;;')[0].trim()) || 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E';
           const pid = r.partnerId || h.id || r.id;
           seenHotelIds.add(pid);
           items.push({
@@ -268,7 +268,7 @@
 
         hotels.forEach(h => {
           if (seenHotelIds.has(h.id)) return;
-          const img = ((h.imageUrl || '').split(';;;')[0].trim()) || 'assets/hotel_card_room.jpg';
+          const img = ((h.imageUrl || '').split(';;;')[0].trim()) || 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E';
           items.push({
             kind: 'hotel',
             id: h.id,

@@ -6,7 +6,7 @@
 const API_BASE_URL = 'https://bharatyatrasathi-backend.onrender.com/api/v1';
 
 window.resolveBysImageUrl = function (raw, fallback) {
-  const fb = fallback || 'assets/hotel_card_room.jpg';
+  const fb = fallback || 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E';
   if (!raw) return fb;
   let candidate = '';
   if (Array.isArray(raw)) {
@@ -238,8 +238,8 @@ class ApiService {
           price1Day: 510,
           rating: Number(h.rating) || 0,
           verified: h.verified !== undefined ? h.verified : true,
-          imageUrl: window.resolveBysImageUrl(h.photoPath || h.imageUrl, 'assets/hotel_card_facade.jpg'),
-          photoPath: window.resolveBysImageUrl(h.photoPath || h.imageUrl, 'assets/hotel_card_facade.jpg')
+          imageUrl: window.resolveBysImageUrl(h.photoPath || h.imageUrl, 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E'),
+          photoPath: window.resolveBysImageUrl(h.photoPath || h.imageUrl, 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E')
         }));
         return res;
       }
@@ -250,7 +250,7 @@ class ApiService {
           ...h,
           name: h.businessName || h.name || 'Hotel Bharat',
           businessName: h.businessName || h.name || 'Hotel Bharat',
-          imageUrl: window.resolveBysImageUrl(h.photoPath || h.imageUrl, 'assets/hotel_card_facade.jpg'),
+          imageUrl: window.resolveBysImageUrl(h.photoPath || h.imageUrl, 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E'),
           startingPrice: h.startingPrice || 510
         }));
       }
@@ -272,8 +272,8 @@ class ApiService {
       if (res && res.success && Array.isArray(res.data)) {
         res.data = res.data.filter(r => { const st = String((r && r.status) || 'AVAILABLE').toUpperCase(); return st !== 'DELETED' && st !== 'REMOVED'; }).map(r => {
           const rawImgSource = r.imageUrl || r.photoPath || (Array.isArray(r.images) ? r.images.join(';;;') : '') || (Array.isArray(r.photos) ? r.photos.join(';;;') : '');
-          const imgList = String(rawImgSource || '').split(/;{2,}/).map(s => s.replace(/^;+|;+$/g, '').trim()).filter(s => s && s !== 'null' && s !== 'undefined').map(s => window.resolveBysImageUrl(s, 'assets/hotel_card_room.jpg'));
-          const primaryImg = imgList[0] || 'assets/hotel_card_room.jpg';
+          const imgList = String(rawImgSource || '').split(/;{2,}/).map(s => s.replace(/^;+|;+$/g, '').trim()).filter(s => s && s !== 'null' && s !== 'undefined').map(s => window.resolveBysImageUrl(s, 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E'));
+          const primaryImg = imgList[0] || 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E';
           return {
             ...r,
             partnerId: Number(r.partnerId || 0),

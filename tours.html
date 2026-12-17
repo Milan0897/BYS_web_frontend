@@ -2477,7 +2477,7 @@
           return (
             '<article class="tour-card" data-tour-id="' + t.id + '">' +
             '<div class="card-media" onclick="window.location.href=\'' + agencyUrl + '\'">' +
-            '<img src="' + t.image + '" alt="' + t.agencyName + '" onerror="this.src=\'assets/tour_card_monument.jpg\'" />' +
+            '<img src="' + t.image + '" alt="' + t.agencyName + '" onerror="this.src=\'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E\'" />' +
             '<span class="badge-verified"><span class="star-gold">✓</span> Verified Agency</span>' +
             '<span class="badge-category">' + (t.category || 'Tour Operator') + '</span>' +
             '</div>' +
@@ -2523,7 +2523,7 @@
         return (
           '<article class="tour-card" data-tour-id="' + t.id + '">' +
           '<div class="card-media" onclick="openTourModal(\'' + t.id + '\')">' +
-          '<img src="' + t.image + '" alt="' + t.title + '" onerror="this.src=\'assets/tour_card_monument.jpg\'" />' +
+          '<img src="' + t.image + '" alt="' + t.title + '" onerror="this.src=\'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E\'" />' +
           '<span class="badge-verified"><span class="star-gold">✓</span> Verified Agency</span>' +
           '<span class="badge-category">' + (t.category || 'Tour Package') + '</span>' +
           '<button type="button" class="btn-wishlist ' + (isWish ? 'active' : '') + '" onclick="toggleWishlist(\'' + t.id + '\', event)" aria-label="Save to Wishlist">' +
@@ -2579,7 +2579,7 @@
           return (
             '<article class="tour-card tour-card-grid" data-tour-id="' + t.id + '">' +
             '<div class="card-media" onclick="window.location.href=\'' + agencyUrl + '\'">' +
-            '<img src="' + t.image + '" alt="' + t.agencyName + '" onerror="this.src=\'assets/tour_card_monument.jpg\'" />' +
+            '<img src="' + t.image + '" alt="' + t.agencyName + '" onerror="this.src=\'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E\'" />' +
             '<span class="badge-verified"><span class="star-gold">✓</span> Verified Agency</span>' +
             '<span class="badge-category">' + (t.category || 'Tour Operator') + '</span>' +
             '</div>' +
@@ -2606,7 +2606,7 @@
         return (
           '<article class="tour-card tour-card-grid" data-tour-id="' + t.id + '">' +
           '<div class="card-media" onclick="openTourModal(\'' + t.id + '\')">' +
-          '<img src="' + t.image + '" alt="' + t.title + '" onerror="this.src=\'assets/tour_card_monument.jpg\'" />' +
+          '<img src="' + t.image + '" alt="' + t.title + '" onerror="this.src=\'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E\'" />' +
           '<span class="badge-verified"><span class="star-gold">✓</span> ' + t.agencyName + '</span>' +
           '<span class="badge-category">' + (t.category || 'Tour Package') + '</span>' +
           '<button type="button" class="btn-wishlist ' + (isWish ? 'active' : '') + '" onclick="toggleWishlist(\'' + t.id + '\', event)" aria-label="Save to Wishlist">' +
@@ -2648,7 +2648,7 @@
 
         document.getElementById('tour-modal-body').innerHTML = (
           '<div style="position:relative;height:200px;border-radius:6px;overflow:hidden;margin-bottom:16px;">' +
-          '<img src="' + t.image + '" alt="' + t.title + '" style="width:100%;height:100%;object-fit:cover;" onerror="this.src=\'assets/tour_card_monument.jpg\'" />' +
+          '<img src="' + t.image + '" alt="' + t.title + '" style="width:100%;height:100%;object-fit:cover;" onerror="this.src=\'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E\'" />' +
           '<div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(14,23,20,0.85) 0%, transparent 60%);"></div>' +
           '<span class="badge-verified"><span class="star-gold">✓</span> 100% Verified Agency</span>' +
           '<div style="position:absolute;bottom:14px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:flex-end;color:#fff;">' +
@@ -2709,7 +2709,7 @@
       window.startTourCheckout = function (tourId) {
         const t = TOURS.find(function (x) { return x.id === tourId; });
         if (!t) return;
-        const safeImg = (typeof t.image === 'string' && !t.image.startsWith('data:') && t.image.length < 300) ? t.image : 'assets/tour_card_monument.jpg';
+        const safeImg = (typeof t.image === 'string' && !t.image.startsWith('data:') && t.image.length < 300) ? t.image : 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E';
         const _tourDepDate = (document.getElementById('search-date') && document.getElementById('search-date').value) || '';
         const _tourUrl = 'tour-checkout.html?tourId=' + encodeURIComponent(t.backendId || t.id) +
           '&partnerId=' + encodeURIComponent(t.partnerId || 0) +
@@ -2848,7 +2848,7 @@
           '<form class="checkout-grid" onsubmit="submitBooking(event)">' +
           '<div>' +
           '<div style="display:flex;gap:12px;align-items:center;padding:12px;border-radius:6px;background:var(--bg-canvas);margin-bottom:14px;">' +
-          '<img src="' + c.image + '" alt="' + c.tourTitle + '" style="width:72px;height:60px;border-radius:4px;object-fit:cover;flex-shrink:0;" onerror="this.src=\'assets/tour_card_monument.jpg\'" />' +
+          '<img src="' + c.image + '" alt="' + c.tourTitle + '" style="width:72px;height:60px;border-radius:4px;object-fit:cover;flex-shrink:0;" onerror="this.src=\'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E\'" />' +
           '<div>' +
           '<div style="font-size:11px;font-weight:700;color:var(--pine);">' + c.agencyName + '</div>' +
           '<div style="font-family:var(--font-sans);font-size:17px;font-weight:700;">' + c.tourTitle + '</div>' +
@@ -3087,7 +3087,7 @@
           body.innerHTML = saved.map(function (t) {
             return (
               '<div class="summary-box" style="margin-bottom:10px;display:flex;gap:12px;align-items:center;">' +
-              '<img src="' + t.image + '" alt="' + t.title + '" style="width:64px;height:54px;border-radius:4px;object-fit:cover;" onerror="this.src=\'assets/tour_card_monument.jpg\'" />' +
+              '<img src="' + t.image + '" alt="' + t.title + '" style="width:64px;height:54px;border-radius:4px;object-fit:cover;" onerror="this.src=\'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E\'" />' +
               '<div style="flex:1;min-width:0;">' +
               '<div style="font-size:11px;font-weight:700;color:var(--pine);">' + t.agencyName + '</div>' +
               '<div style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + t.title + '</div>' +
@@ -3365,8 +3365,8 @@
             }
 
             const photo = (typeof window.resolveBysImageUrl === 'function')
-              ? window.resolveBysImageUrl(t.imageUrl || (agency && agency.photoPath), 'assets/tour_card_monument.jpg')
-              : ((t.imageUrl && t.imageUrl.trim() && t.imageUrl !== 'NULL') ? t.imageUrl.split(/;{2,}/)[0].trim() : 'assets/tour_card_monument.jpg');
+              ? window.resolveBysImageUrl(t.imageUrl || (agency && agency.photoPath), 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E')
+              : ((t.imageUrl && t.imageUrl.trim() && t.imageUrl !== 'NULL') ? t.imageUrl.split(/;{2,}/)[0].trim() : 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E');
 
             return {
               id: 'tour-live-' + t.id,
@@ -3408,8 +3408,8 @@
             const hasPackages = mapped.some(function (m) { return m.partnerId === a.id; });
             if (!hasPackages) {
               const agencyPhoto = (typeof window.resolveBysImageUrl === 'function')
-                ? window.resolveBysImageUrl(a.photoPath, 'assets/tour_card_monument.jpg')
-                : 'assets/tour_card_monument.jpg';
+                ? window.resolveBysImageUrl(a.photoPath, 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E')
+                : 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E';
               mapped.push({
                 id: 'agency-live-' + a.id,
                 backendId: a.id,
