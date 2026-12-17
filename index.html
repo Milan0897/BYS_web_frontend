@@ -3230,7 +3230,7 @@
                   backendId: t.id,
                   title: t.title || 'Tour Package',
                   details: (t.durationText || (t.durationDays ? t.durationDays + ' Days' : 'Multi-Day')) + ' · ' + (t.inclusions || 'Hotel Stay · Sightseeing · Transport'),
-                  priceINR: Number(t.pricePerPerson || t.price || 800),
+                  priceINR: Number(t.pricePerPerson || t.price || 0),
                   rawTour: t
                 };
               });
@@ -3321,7 +3321,9 @@
             // Add ONLY tours belonging to Admin-approved Tour Agencies
             tours.forEach(function (t) {
               if (!approvedAgencyIds.has(t.partnerId)) return;
-              const primaryImg = (t.imageUrl || '').split(';;;')[0] || 'assets/dest_darjeeling.jpg';
+              const primaryImg = (typeof window.resolveBysImageUrl === 'function')
+                ? window.resolveBysImageUrl(t.imageUrl, 'assets/tour_card_monument.jpg')
+                : (((t.imageUrl || '').split(/;{2,}/)[0] || '').trim() || 'assets/tour_card_monument.jpg');
               const city = (t.destination || '').split(',')[0].split('&')[0].trim() || 'India';
               const tText = ((t.title || '') + ' ' + (t.destination || '') + ' ' + (t.description || '')).toLowerCase();
               const tCats = ['Hill Stations', 'Adventure Treks', 'Family Packages', 'Spiritual Tours'];
@@ -3336,7 +3338,7 @@
                 city: city,
                 provider: t.agencyName || 'Verified Tour Agency',
                 title: t.title || 'Curated Tour Package',
-                priceINR: Number(t.pricePerPerson || t.price || 800),
+                priceINR: Number(t.pricePerPerson || t.price || 0),
                 unit: 'person',
                 rating: Number(t.rating) || 0, reviewCount: Number(t.reviewCount || 0),
                 categories: tCats,

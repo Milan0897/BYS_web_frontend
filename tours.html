@@ -2007,38 +2007,7 @@
       /* ------------------------------------------------------------------- */
       /* 2. REAL TOURS DATA STRUCTURE (INITIAL REAL BACKEND RECORD)          */
       /* ------------------------------------------------------------------- */
-      const REAL_DEFAULT_TOURS = [
-        {
-          id: 'tour-live-45',
-          backendId: 45,
-          partnerId: 4,
-          agencyName: 'tour and travel',
-          title: 'Darjeeling Family Tour & Tiger Hill',
-          destination: 'Darjeeling & Tiger Hill (West Bengal), India',
-          city: 'Darjeeling',
-          state: 'West Bengal',
-          category: 'Hill Station Retreat',
-          durationDays: 3,
-          durationText: '4 Days / 3 Nights',
-          transportMode: 'Luxury AC Volvo Bus',
-          pickupAddress: 'Sealdah Railway Station, Kolkata',
-          routeItinerary: 'Howrah → Hooghly → Mirik → Darjeeling & Tiger Hill',
-          pricePerPerson: 800,
-          couplePrice: 1550,
-          groupPrice: 2400,
-          rating: 4.8,
-          reviews: 86,
-          maxSeats: 22,
-          availableSeats: 22,
-          foodDetails: 'All Meals Included (Breakfast, Lunch, Evening Snacks & Dinner)',
-          hotelName: 'Darjeeling Partner Hotel',
-          hotelAddress: 'Mall Road, Darjeeling',
-          roomDetails: 'Clean Double/Deluxe Bed with Modern Attached Bath',
-          inclusions: ['Luxury AC Volvo Bus', 'All Meals Included', 'Hotel Stay Included', 'Sightseeing & Tiger Hill Sunrise', 'Guide Assistance'],
-          image: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1000&q=80',
-          urgency: '22 Seats Available · Instant Confirmation'
-        }
-      ];
+      const REAL_DEFAULT_TOURS = [];
 
       const ALL_CITIES = [];
       const ALL_CATEGORIES = [];
@@ -2500,16 +2469,63 @@
       }
 
       function renderListCard(t) {
+        if (t.isAgencyOnly) {
+          const agencyUrl = 'tour-detail.html?agencyId=' + encodeURIComponent(t.partnerId || '') + '&name=' + encodeURIComponent(t.agencyName || '');
+          const ratingHtml = t.reviews > 0
+            ? '<span class="rating-pill-inline"><span class="star-gold">★</span> ' + t.rating.toFixed(1) + ' <span style="font-weight:500;color:var(--muted);">(' + t.reviews + ')</span></span>'
+            : '<span class="rating-pill-inline">• New Agency</span>';
+          return (
+            '<article class="tour-card" data-tour-id="' + t.id + '">' +
+            '<div class="card-media" onclick="window.location.href=\'' + agencyUrl + '\'">' +
+            '<img src="' + t.image + '" alt="' + t.agencyName + '" onerror="this.src=\'assets/tour_card_monument.jpg\'" />' +
+            '<span class="badge-verified"><span class="star-gold">✓</span> Verified Agency</span>' +
+            '<span class="badge-category">' + (t.category || 'Tour Operator') + '</span>' +
+            '</div>' +
+            '<div class="card-body">' +
+            '<div>' +
+            '<div class="card-meta-top">' +
+            '<div class="agency-name-tag" style="cursor:pointer;" onclick="window.location.href=\'' + agencyUrl + '\'">' +
+            '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"></path><circle cx="12" cy="10" r="3"></circle></svg>' +
+            '<span>' + t.city + (t.state ? ', ' + t.state : '') + '</span>' +
+            '</div>' +
+            ratingHtml +
+            '</div>' +
+            '<h4 class="card-title" onclick="window.location.href=\'' + agencyUrl + '\'">' + t.agencyName + '</h4>' +
+            '<p class="card-route">' + (t.destination || (t.city + (t.state ? ', ' + t.state : ''))) + '</p>' +
+            '</div>' +
+            '<div class="card-perks-row">' +
+            '<span>✓ Registered Tour Operator</span>' +
+            '</div>' +
+            '</div>' +
+            '<div class="card-pricing">' +
+            '<span class="urgency-tag">Verified Operator</span>' +
+            '<div style="width:100%;">' +
+            '<span class="price-sub" style="margin-bottom:10px;">Packages managed by agency</span>' +
+            '<button type="button" class="btn btn-pine btn-rect" style="width:100%;" onclick="window.location.href=\'' + agencyUrl + '\'">View Agency →</button>' +
+            '</div>' +
+            '</div>' +
+            '</article>'
+          );
+        }
+
         const isWish = state.wishlist.indexOf(t.id) !== -1;
         const heartFill = isWish ? '#E11D48' : 'none';
         const heartStroke = isWish ? '#E11D48' : '#12211A';
+        const ratingBadge = t.reviews > 0
+          ? '<span class="rating-pill-inline"><span class="star-gold">★</span> ' + t.rating.toFixed(1) + ' <span style="font-weight:500;color:var(--muted);">(' + t.reviews + ')</span></span>'
+          : '<span class="rating-pill-inline">• New</span>';
+        const priceBlock = t.pricePerPerson > 0
+          ? '<span class="price-main">' + formatINR(t.pricePerPerson) + '</span>' +
+            '<span class="price-sub">+ GST / person</span>' +
+            (t.couplePrice > 0 ? '<div style="font-size:11px;color:var(--pine);font-weight:600;margin-bottom:10px;">Couple: ' + formatINR(t.couplePrice) + '</div>' : '')
+          : '';
 
         return (
           '<article class="tour-card" data-tour-id="' + t.id + '">' +
           '<div class="card-media" onclick="openTourModal(\'' + t.id + '\')">' +
           '<img src="' + t.image + '" alt="' + t.title + '" onerror="this.src=\'assets/tour_card_monument.jpg\'" />' +
           '<span class="badge-verified"><span class="star-gold">✓</span> Verified Agency</span>' +
-          '<span class="badge-category">' + (t.category || 'Regional Tour') + '</span>' +
+          '<span class="badge-category">' + (t.category || 'Tour Package') + '</span>' +
           '<button type="button" class="btn-wishlist ' + (isWish ? 'active' : '') + '" onclick="toggleWishlist(\'' + t.id + '\', event)" aria-label="Save to Wishlist">' +
           '<svg width="16" height="16" viewBox="0 0 24 24" fill="' + heartFill + '" stroke="' + heartStroke + '" stroke-width="2">' +
           '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>' +
@@ -2520,36 +2536,33 @@
           '<div class="card-body">' +
           '<div>' +
           '<div class="card-meta-top">' +
-          '<div class="agency-name-tag" style="cursor:pointer;" onclick="window.location.href=\'tour-detail.html?id=' + encodeURIComponent(t.id) + '&agencyId=' + encodeURIComponent(t.partnerId || 4) + '&name=' + encodeURIComponent(t.agencyName || '') + '\'" title="View Agency Packages">' +
+          '<div class="agency-name-tag" style="cursor:pointer;" onclick="window.location.href=\'tour-detail.html?id=' + encodeURIComponent(t.id) + '&agencyId=' + encodeURIComponent(t.partnerId || '') + '&name=' + encodeURIComponent(t.agencyName || '') + '\'" title="View Agency Packages">' +
           '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"></path><circle cx="12" cy="10" r="3"></circle></svg>' +
           '<span>' + t.agencyName + '</span>' +
           '</div>' +
-          '<span class="rating-pill-inline"><span class="star-gold">★</span> ' + t.rating.toFixed(1) + ' <span style="font-weight:500;color:var(--muted);">(' + t.reviews + ')</span></span>' +
+          ratingBadge +
           '</div>' +
 
           '<h4 class="card-title" onclick="openTourModal(\'' + t.id + '\')">' + t.title + '</h4>' +
-          '<p class="card-route">' + (t.routeItinerary ? '<strong>Route:</strong> ' + t.routeItinerary : t.destination) + '<br><small style="color:var(--muted);">Pickup: ' + (t.pickupAddress || 'Central Railway Station') + '</small></p>' +
+          '<p class="card-route">' + (t.routeItinerary ? '<strong>Route:</strong> ' + t.routeItinerary : t.destination) + (t.pickupAddress ? '<br><small style="color:var(--muted);">Pickup: ' + t.pickupAddress + '</small>' : '') + '</p>' +
 
           '<div class="card-amenities">' +
-          '<span class="a-pill" style="background:var(--pine-tint);color:var(--pine);font-weight:700;">⏱ ' + (t.durationText || (t.durationDays + ' Days')) + '</span>' +
-          '<span class="a-pill">🚌 ' + (t.transportMode || 'AC Volvo Bus') + '</span>' +
+          (t.durationText ? '<span class="a-pill" style="background:var(--pine-tint);color:var(--pine);font-weight:700;">⏱ ' + t.durationText + '</span>' : '') +
+          (t.transportMode ? '<span class="a-pill">🚌 ' + t.transportMode + '</span>' : '') +
           (Array.isArray(t.inclusions) ? t.inclusions.slice(0, 3).map(function (inc) { return '<span class="a-pill">✓ ' + inc + '</span>'; }).join('') : '') +
           '</div>' +
           '</div>' +
 
           '<div class="card-perks-row">' +
-          '<span>✓ ' + (t.foodDetails || 'All Meals Included') + '</span>' +
-          '<span>✓ Hotel Stay Included</span>' +
+          (t.foodDetails ? '<span>✓ ' + t.foodDetails + '</span>' : '') +
+          (t.hotelName ? '<span>✓ ' + t.hotelName + '</span>' : '') +
           '</div>' +
           '</div>' +
 
           '<div class="card-pricing">' +
-          '<span class="urgency-tag">' + (t.urgency || 'Seats Available') + '</span>' +
+          '<span class="urgency-tag">' + (t.urgency || '') + '</span>' +
           '<div style="width:100%;">' +
-          '<span class="price-orig">' + formatINR(Math.round(t.pricePerPerson * 1.3)) + '</span>' +
-          '<span class="price-main">' + formatINR(t.pricePerPerson) + '</span>' +
-          '<span class="price-sub">+12% GST / person</span>' +
-          (t.couplePrice ? '<div style="font-size:11px;color:var(--pine);font-weight:600;margin-bottom:10px;">Couple: ' + formatINR(t.couplePrice) + '</div>' : '') +
+          priceBlock +
           '<button type="button" class="btn btn-pine btn-rect" style="width:100%;" onclick="openTourModal(\'' + t.id + '\')">View Itinerary →</button>' +
           '</div>' +
           '</div>' +
@@ -2558,6 +2571,34 @@
       }
 
       function renderGridCard(t) {
+        if (t.isAgencyOnly) {
+          const agencyUrl = 'tour-detail.html?agencyId=' + encodeURIComponent(t.partnerId || '') + '&name=' + encodeURIComponent(t.agencyName || '');
+          const ratingHtml = t.reviews > 0
+            ? '<span class="rating-pill-inline"><span class="star-gold">★</span> ' + t.rating.toFixed(1) + '</span>'
+            : '<span class="rating-pill-inline">• New</span>';
+          return (
+            '<article class="tour-card tour-card-grid" data-tour-id="' + t.id + '">' +
+            '<div class="card-media" onclick="window.location.href=\'' + agencyUrl + '\'">' +
+            '<img src="' + t.image + '" alt="' + t.agencyName + '" onerror="this.src=\'assets/tour_card_monument.jpg\'" />' +
+            '<span class="badge-verified"><span class="star-gold">✓</span> Verified Agency</span>' +
+            '<span class="badge-category">' + (t.category || 'Tour Operator') + '</span>' +
+            '</div>' +
+            '<div class="card-body" style="flex:1;">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">' +
+            '<span style="font-size:12px;font-weight:700;color:var(--pine);">' + t.city + (t.state ? ', ' + t.state : '') + '</span>' +
+            ratingHtml +
+            '</div>' +
+            '<h4 class="card-title" style="font-size:19px;" onclick="window.location.href=\'' + agencyUrl + '\'">' + t.agencyName + '</h4>' +
+            '<p class="card-route" style="margin-bottom:8px;">' + (t.destination || '') + '</p>' +
+            '</div>' +
+            '<div class="card-pricing">' +
+            '<div><span class="price-sub" style="margin-bottom:0;">Verified Tour Agency</span></div>' +
+            '<button type="button" class="btn btn-pine btn-rect" onclick="window.location.href=\'' + agencyUrl + '\'">View Agency →</button>' +
+            '</div>' +
+            '</article>'
+          );
+        }
+
         const isWish = state.wishlist.indexOf(t.id) !== -1;
         const heartFill = isWish ? '#E11D48' : 'none';
         const heartStroke = isWish ? '#E11D48' : '#12211A';
@@ -2567,7 +2608,7 @@
           '<div class="card-media" onclick="openTourModal(\'' + t.id + '\')">' +
           '<img src="' + t.image + '" alt="' + t.title + '" onerror="this.src=\'assets/tour_card_monument.jpg\'" />' +
           '<span class="badge-verified"><span class="star-gold">✓</span> ' + t.agencyName + '</span>' +
-          '<span class="badge-category">' + (t.category || 'Regional Tour') + '</span>' +
+          '<span class="badge-category">' + (t.category || 'Tour Package') + '</span>' +
           '<button type="button" class="btn-wishlist ' + (isWish ? 'active' : '') + '" onclick="toggleWishlist(\'' + t.id + '\', event)" aria-label="Save to Wishlist">' +
           '<svg width="16" height="16" viewBox="0 0 24 24" fill="' + heartFill + '" stroke="' + heartStroke + '" stroke-width="2">' +
           '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>' +
@@ -2577,18 +2618,17 @@
 
           '<div class="card-body" style="flex:1;">' +
           '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">' +
-          '<span style="font-size:12px;font-weight:700;color:var(--pine);">⏱ ' + (t.durationText || (t.durationDays + ' Days')) + '</span>' +
-          '<span class="rating-pill-inline"><span class="star-gold">★</span> ' + t.rating.toFixed(1) + '</span>' +
+          '<span style="font-size:12px;font-weight:700;color:var(--pine);">' + (t.durationText ? '⏱ ' + t.durationText : '') + '</span>' +
+          (t.reviews > 0 ? '<span class="rating-pill-inline"><span class="star-gold">★</span> ' + t.rating.toFixed(1) + '</span>' : '<span class="rating-pill-inline">• New</span>') +
           '</div>' +
           '<h4 class="card-title" style="font-size:19px;" onclick="openTourModal(\'' + t.id + '\')">' + t.title + '</h4>' +
           '<p class="card-route" style="margin-bottom:8px;">' + t.destination + '</p>' +
-          '<div style="font-size:11.5px;color:var(--success);font-weight:600;margin-bottom:8px;">✓ ' + (t.foodDetails || 'All Meals & Hotel Stay Included') + '</div>' +
+          (t.foodDetails ? '<div style="font-size:11.5px;color:var(--success);font-weight:600;margin-bottom:8px;">✓ ' + t.foodDetails + '</div>' : '') +
           '</div>' +
 
           '<div class="card-pricing">' +
           '<div>' +
-          '<span class="price-main" style="font-size:21px;">' + formatINR(t.pricePerPerson) + '</span>' +
-          '<span class="price-sub" style="margin-bottom:0;">+12% GST / person</span>' +
+          (t.pricePerPerson > 0 ? '<span class="price-main" style="font-size:21px;">' + formatINR(t.pricePerPerson) + '</span><span class="price-sub" style="margin-bottom:0;">+ GST / person</span>' : '') +
           '</div>' +
           '<button type="button" class="btn btn-pine btn-rect" onclick="openTourModal(\'' + t.id + '\')">Details →</button>' +
           '</div>' +
@@ -2623,13 +2663,13 @@
           '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;">' +
           '<div style="background:var(--bg-canvas);border-radius:6px;padding:12px;">' +
           '<div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Pickup Point &amp; Timing</div>' +
-          '<div style="font-size:13.5px;font-weight:700;color:var(--ink);margin-top:2px;">' + (t.pickupAddress || 'Sealdah Railway Station, Kolkata') + '</div>' +
-          '<div style="font-size:12px;color:var(--muted);margin-top:2px;">Boarding: 7:00 AM &bull; AC Volvo Transfer</div>' +
+          '<div style="font-size:13.5px;font-weight:700;color:var(--ink);margin-top:2px;">' + (t.pickupAddress || 'Confirmed upon booking') + '</div>' +
+          '<div style="font-size:12px;color:var(--muted);margin-top:2px;">' + (t.transportMode || '') + '</div>' +
           '</div>' +
           '<div style="background:var(--bg-canvas);border-radius:6px;padding:12px;">' +
           '<div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Hotel &amp; Stay Details</div>' +
-          '<div style="font-size:13.5px;font-weight:700;color:var(--ink);margin-top:2px;">' + (t.hotelName || 'Darjeeling Partner Hotel') + '</div>' +
-          '<div style="font-size:12px;color:var(--muted);margin-top:2px;">' + (t.roomDetails || 'Deluxe Double Bed with Hot Water') + '</div>' +
+          '<div style="font-size:13.5px;font-weight:700;color:var(--ink);margin-top:2px;">' + (t.hotelName || 'Included as per itinerary') + '</div>' +
+          '<div style="font-size:12px;color:var(--muted);margin-top:2px;">' + (t.roomDetails || '') + '</div>' +
           '</div>' +
           '</div>' +
 
@@ -2637,9 +2677,9 @@
           '<div style="background:var(--bg-canvas);border-radius:6px;padding:14px;margin-bottom:16px;">' +
           '<div style="font-size:13.5px;font-weight:700;color:var(--pine);margin-bottom:6px;">🗺 ' + (t.routeItinerary || t.destination) + '</div>' +
           '<div style="font-size:12.5px;color:var(--muted);line-height:1.6;">' +
-          '• <strong>Meals Included:</strong> ' + (t.foodDetails || 'Breakfast, Lunch, Snacks & Dinner') + '<br>' +
-          '• <strong>Sightseeing Highlights:</strong> Tiger Hill Sunrise, Batasia Loop, Ghoom Monastery & Mirik Lake<br>' +
-          '• <strong>Availability:</strong> ' + (t.availableSeats || 22) + ' Seats Remaining' +
+          (t.foodDetails ? '• <strong>Meals Included:</strong> ' + t.foodDetails + '<br>' : '') +
+          (t.inclusions && t.inclusions.length ? '• <strong>Inclusions:</strong> ' + t.inclusions.join(', ') + '<br>' : '') +
+          (t.availableSeats ? '• <strong>Availability:</strong> ' + t.availableSeats + ' Seats Remaining' : '') +
           '</div>' +
           '</div>' +
 
@@ -2669,7 +2709,7 @@
       window.startTourCheckout = function (tourId) {
         const t = TOURS.find(function (x) { return x.id === tourId; });
         if (!t) return;
-        const safeImg = (typeof t.image === 'string' && !t.image.startsWith('data:') && t.image.length < 300) ? t.image : 'assets/dest_darjeeling.jpg';
+        const safeImg = (typeof t.image === 'string' && !t.image.startsWith('data:') && t.image.length < 300) ? t.image : 'assets/tour_card_monument.jpg';
         const _tourDepDate = (document.getElementById('search-date') && document.getElementById('search-date').value) || '';
         const _tourUrl = 'tour-checkout.html?tourId=' + encodeURIComponent(t.backendId || t.id) +
           '&partnerId=' + encodeURIComponent(t.partnerId || 0) +
@@ -3314,51 +3354,96 @@
           console.log('[BYS Tours] Live backend synchronized! Agencies:', liveAgencies.length, 'Tours:', liveTours.length, 'Approved Tours:', approvedLiveTours.length);
           const mapped = approvedLiveTours.map(function (t) {
             const agency = liveAgencies.find(function (a) { return a.id === t.partnerId; }) || {
-              businessName: t.agencyName || 'tour and travel',
-              city: 'Kolkata',
-              state: 'West Bengal'
+              businessName: t.agencyName || 'Tour Agency',
+              city: '',
+              state: ''
             };
 
-            // Clean inclusions
-            let incs = ['Luxury AC Volvo Bus', 'All Meals Included', 'Hotel Stay Included', 'Guide Assistance'];
+            let incs = [];
             if (t.inclusions && typeof t.inclusions === 'string' && t.inclusions !== 'NULL') {
               incs = t.inclusions.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
             }
 
-            const photo = (t.imageUrl && t.imageUrl.trim() && t.imageUrl !== 'NULL') ? t.imageUrl : 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1000&q=80';
+            const photo = (typeof window.resolveBysImageUrl === 'function')
+              ? window.resolveBysImageUrl(t.imageUrl || (agency && agency.photoPath), 'assets/tour_card_monument.jpg')
+              : ((t.imageUrl && t.imageUrl.trim() && t.imageUrl !== 'NULL') ? t.imageUrl.split(/;{2,}/)[0].trim() : 'assets/tour_card_monument.jpg');
 
             return {
               id: 'tour-live-' + t.id,
               backendId: t.id,
-              partnerId: t.partnerId || 4,
-              agencyName: agency.businessName || t.agencyName || 'tour and travel',
-              title: t.title || 'Darjeeling Family Tour',
-              destination: t.destination || 'Darjeeling & Tiger Hill (West Bengal), India',
-              city: t.city || agency.city || 'Darjeeling',
-              state: t.state || agency.state || 'West Bengal',
-              category: t.category || 'Hill Station Retreat',
-              durationDays: t.durationDays || 3,
-              durationText: t.durationText || (t.durationDays + ' Days / ' + Math.max(1, t.durationDays - 1) + ' Nights'),
-              transportMode: t.transportMode || 'Luxury AC Volvo Bus',
-              pickupAddress: t.pickupAddress || 'Sealdah Railway Station, Kolkata',
-              routeItinerary: t.routeItinerary || 'Howrah → Hooghly → Mirik → Darjeeling',
-              pricePerPerson: Number(t.pricePerPerson || t.price || 800),
-              couplePrice: Number(t.couplePrice || 1550),
-              groupPrice: Number(t.groupPrice || 2400),
+              partnerId: t.partnerId,
+              isAgencyOnly: false,
+              agencyName: agency.businessName || t.agencyName || 'Tour Agency',
+              title: t.title || '',
+              destination: t.destination || '',
+              city: t.city || agency.city || '',
+              state: t.state || agency.state || '',
+              category: t.category || 'Tour Package',
+              durationDays: t.durationDays || 1,
+              durationText: t.durationText || (t.durationDays ? (t.durationDays + ' Days / ' + Math.max(1, t.durationDays - 1) + ' Nights') : ''),
+              transportMode: (t.transportMode && t.transportMode !== 'NULL') ? t.transportMode : '',
+              pickupAddress: (t.pickupAddress && t.pickupAddress !== 'NULL') ? t.pickupAddress : '',
+              routeItinerary: (t.routeItinerary && t.routeItinerary !== 'NULL') ? t.routeItinerary : '',
+              pricePerPerson: Number(t.pricePerPerson || t.price || 0),
+              couplePrice: Number(t.couplePrice || 0),
+              groupPrice: Number(t.groupPrice || 0),
               rating: Number(t.rating) || 0,
-              reviews: 86,
-              maxSeats: t.maxSeats || 22,
-              availableSeats: t.availableSeats !== undefined ? t.availableSeats : 22,
-              foodDetails: (t.foodDetails && t.foodDetails !== 'NULL') ? t.foodDetails : 'All Meals Included',
-              hotelName: (t.hotelName && t.hotelName !== 'NULL') ? t.hotelName : 'Darjeeling Partner Hotel',
-              hotelAddress: (t.hotelAddress && t.hotelAddress !== 'NULL') ? t.hotelAddress : 'Darjeeling',
-              roomDetails: (t.roomDetails && t.roomDetails !== 'NULL') ? t.roomDetails : 'Clean Deluxe Bed with Hot Water',
+              reviews: Number(t.reviewCount) || 0,
+              maxSeats: t.maxSeats || 0,
+              availableSeats: t.availableSeats !== undefined ? t.availableSeats : 0,
+              foodDetails: (t.foodDetails && t.foodDetails !== 'NULL') ? t.foodDetails : '',
+              hotelName: (t.hotelName && t.hotelName !== 'NULL') ? t.hotelName : '',
+              hotelAddress: (t.hotelAddress && t.hotelAddress !== 'NULL') ? t.hotelAddress : '',
+              roomDetails: (t.roomDetails && t.roomDetails !== 'NULL') ? t.roomDetails : '',
               inclusions: incs,
               image: photo,
-              urgency: (t.availableSeats || 22) + ' Seats Remaining · Instant Confirmation',
+              urgency: t.availableSeats ? (t.availableSeats + ' Seats Remaining') : '',
               rawTour: t,
               rawAgency: agency
             };
+          });
+
+          // Include approved Tour Agencies that don't have published tour packages yet (NO price, NO demo details)
+          liveAgencies.forEach(function (a) {
+            const hasPackages = mapped.some(function (m) { return m.partnerId === a.id; });
+            if (!hasPackages) {
+              const agencyPhoto = (typeof window.resolveBysImageUrl === 'function')
+                ? window.resolveBysImageUrl(a.photoPath, 'assets/tour_card_monument.jpg')
+                : 'assets/tour_card_monument.jpg';
+              mapped.push({
+                id: 'agency-live-' + a.id,
+                backendId: a.id,
+                partnerId: a.id,
+                isAgencyOnly: true,
+                agencyName: a.businessName || 'Tour Agency',
+                title: a.businessName || 'Tour Agency',
+                destination: (a.city || '') + (a.state ? ', ' + a.state : ''),
+                city: a.city || '',
+                state: a.state || '',
+                category: a.categoryType || 'Tour Operator',
+                durationDays: 0,
+                durationText: '',
+                transportMode: '',
+                pickupAddress: '',
+                routeItinerary: '',
+                pricePerPerson: 0,
+                couplePrice: 0,
+                groupPrice: 0,
+                rating: Number(a.rating) || 0,
+                reviews: Number(a.reviewCount) || 0,
+                maxSeats: 0,
+                availableSeats: 0,
+                foodDetails: '',
+                hotelName: '',
+                hotelAddress: '',
+                roomDetails: '',
+                inclusions: [],
+                image: agencyPhoto,
+                urgency: '',
+                rawTour: null,
+                rawAgency: a
+              });
+            }
           });
 
           // Set ONLY real live tour packages from backend!
