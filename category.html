@@ -285,7 +285,7 @@
 
         tours.forEach(t => {
           if (!approvedAgencyIds.has(t.partnerId)) return;
-          const img = ((t.imageUrl || '').split(';;;')[0].trim()) || 'assets/dest_darjeeling.jpg';
+          const img = ((t.imageUrl || '').split(';;;')[0].trim()) || 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E';
           items.push({
             kind: 'tour',
             id: t.id,

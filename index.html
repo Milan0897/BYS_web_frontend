@@ -2621,7 +2621,7 @@
         <article class="service-card">
           <div class="service-media">
             <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1000&q=80"
-              alt="Vetted Tour Agencies" onerror="this.src='assets/dest_darjeeling.jpg'" />
+              alt="Vetted Tour Agencies" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E'" />
           </div>
           <div class="service-body">
             <span class="service-stat-kicker">350+ VERIFIED TOUR AGENCIES</span>
@@ -2892,7 +2892,7 @@
             <li><button type="button" class="footer-link-btn" onclick="openDrawer('bookings')">Manage My
                 Bookings</button></li>
             <li><button type="button" class="footer-link-btn"
-                onclick="showToast('24/7 India Support: +91 1800-202-9876')">24/7 Helpline</button></li>
+                onclick="showToast('Support is available via Live Chat inside My Bookings')">24/7 Helpline</button></li>
           </ul>
         </div>
 
@@ -3239,7 +3239,7 @@
                 ? mappedPackages.reduce(function (min, p) { return Math.min(min, p.priceINR); }, mappedPackages[0].priceINR)
                 : 0;
               const initials = (a.businessName || a.name || 'TA').split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase();
-              const photo = a.photoPath && a.photoPath.trim() ? a.photoPath : 'assets/dest_darjeeling.jpg';
+              const photo = a.photoPath && a.photoPath.trim() ? a.photoPath : 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E';
 
               return {
                 id: 'agency-' + a.id,

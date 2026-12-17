@@ -1786,7 +1786,7 @@
             <li><button type="button" onclick="openDrawer('wishlist')">Saved Wishlist</button></li>
             <li><button type="button" onclick="showToast('Coupon YATRA15 gives 15% OFF at checkout!')">Seasonal
                 Offers</button></li>
-            <li><button type="button" onclick="showToast('24/7 Helpline: +91 1800-202-9876')">24/7 Helpline</button>
+            <li><button type="button" onclick="showToast('Support is available via Live Chat inside My Bookings')">24/7 Helpline</button>
             </li>
           </ul>
         </div>
@@ -2748,7 +2748,7 @@
           travelerName: currentUser ? (currentUser.fullName || '') : '',
           travelerEmail: currentUser ? (currentUser.email || '') : '',
           travelerPhone: currentUser ? (currentUser.phone || '') : '',
-          boardingPoint: t.pickupAddress || 'Sealdah Railway Station',
+          boardingPoint: t.pickupAddress || '',
           step: 'form',
           bookingId: ''
         };

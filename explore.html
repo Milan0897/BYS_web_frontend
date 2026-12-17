@@ -2787,7 +2787,7 @@
             <li><button type="button" class="footer-link-btn" onclick="openDrawer('bookings')">Manage My
                 Bookings</button></li>
             <li><button type="button" class="footer-link-btn"
-                onclick="showToast('24/7 India Support: +91 1800-202-9876')">24/7 Helpline</button></li>
+                onclick="showToast('Support is available via Live Chat inside My Bookings')">24/7 Helpline</button></li>
           </ul>
         </div>
 
@@ -3149,8 +3149,8 @@
               : 0;
             const initials = (a.businessName || a.name || 'TA').split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase();
             const photo = (typeof window.resolveBysImageUrl === 'function')
-              ? window.resolveBysImageUrl(a.photoPath || a.imageUrl, 'assets/dest_darjeeling.jpg')
-              : (a.photoPath && a.photoPath.trim() ? a.photoPath : 'assets/dest_darjeeling.jpg');
+              ? window.resolveBysImageUrl(a.photoPath || a.imageUrl, 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E')
+              : (a.photoPath && a.photoPath.trim() ? a.photoPath : 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E');
 
             return {
               id: 'agency-' + a.id,
@@ -3224,8 +3224,8 @@
           tours.forEach(function (t) {
             if (!approvedAgencyIds.has(t.partnerId)) return;
             const primaryImg = (typeof window.resolveBysImageUrl === 'function')
-              ? window.resolveBysImageUrl(t.imageUrl || t.photoPath, 'assets/dest_darjeeling.jpg')
-              : ((t.imageUrl || '').split(';;;')[0] || 'assets/dest_darjeeling.jpg');
+              ? window.resolveBysImageUrl(t.imageUrl || t.photoPath, 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E')
+              : ((t.imageUrl || '').split(';;;')[0] || 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E');
             const city = (t.destination || '').split(',')[0].split('&')[0].trim() || 'India';
 
             originalPopular.push({

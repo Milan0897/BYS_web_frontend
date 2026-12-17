@@ -199,7 +199,7 @@
                   location: t.destination || t.agencyName || 'India',
                   price: Number(t.pricePerPerson || t.price || 0),
                   rating: Number(t.rating || 0),
-                  imageUrl: t.imageUrl || 'assets/dest_darjeeling.jpg',
+                  imageUrl: t.imageUrl || 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E',
                   detailUrl: `tour-detail.html?tourId=${encodeURIComponent(t.id)}&title=${encodeURIComponent(t.title || 'Tour')}`
                 });
               }
@@ -264,7 +264,7 @@
       container.innerHTML = filtered.map(({ item, idx }) => `
         <div class="app-card bg-white border border-slate-200/80 rounded-3xl p-4 flex items-center gap-4 shadow-xs">
           <a href="${esc(item.detailUrl)}" class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden bg-slate-100 flex-shrink-0 block">
-            <img src="${esc(item.imageUrl)}" alt="${esc(item.title)}" onerror="this.src='${item.isHotel ? 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E' : 'assets/dest_darjeeling.jpg'}'" class="w-full h-full object-cover">
+            <img src="${esc(item.imageUrl)}" alt="${esc(item.title)}" onerror="this.src='${item.isHotel ? 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E' : 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E'}'" class="w-full h-full object-cover">
           </a>
 
           <div class="flex-1 min-w-0">
