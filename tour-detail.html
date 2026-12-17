@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
 
   <style>
@@ -38,7 +38,7 @@
       --danger: #C93B4B;
       --danger-bg: #FEE2E2;
 
-      --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-serif: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
       --shadow-card: 0 4px 16px -4px rgba(22, 56, 43, 0.07), 0 1px 3px rgba(22, 56, 43, 0.04);
@@ -313,6 +313,42 @@
     /* ===================================================================== */
     /* 5. SLIM 1-ROW AGENCY CONTEXT BAR (NO HERO BANNER)                     */
     /* ===================================================================== */
+
+    .navbar {
+      height: 58px !important;
+      border-bottom: 1px solid #ffffff !important;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.42) !important;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      margin: 0 auto;
+    }
+    .nav-link {
+      position: relative;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #374151;
+      cursor: pointer;
+      padding: 10px 2px;
+      transition: color 0.2s;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .nav-link:hover { color: var(--pine); }
+    .nav-link.active { color: var(--pine); font-weight: 700; }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2.5px;
+      border-radius: 99px;
+      background: var(--pine);
+    }
+
     .main-content {
       padding: 0 0 46px;
     }
@@ -1661,12 +1697,12 @@
                   onerror="this.src='assets/taskbar_icon_48.png'">
               </a>
 
-              <nav class="nav-links" aria-label="Main navigation" style="display:flex;align-items:center;gap:22px;">
-                <a href="index.html" class="nav-link" style="font-size:13.5px;font-weight:600;color:var(--slate-600);text-decoration:none;">Home</a>
-                <a href="index.html#our-services" class="nav-link" style="font-size:13.5px;font-weight:600;color:var(--slate-600);text-decoration:none;">Our Services</a>
-                <a href="hotels.html" class="nav-link" style="font-size:13.5px;font-weight:600;color:var(--slate-600);text-decoration:none;">Hotels</a>
-                <a href="tours.html" class="nav-link active" style="font-size:13.5px;font-weight:700;color:var(--pine);text-decoration:none;">Tour Agencies</a>
-                <a href="index.html#popular-destinations" class="nav-link" style="font-size:13.5px;font-weight:600;color:var(--slate-600);text-decoration:none;">Destinations</a>
+              <nav class="nav-links" aria-label="Main navigation">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="index.html#our-services" class="nav-link">Our Services</a>
+                <a href="hotels.html" class="nav-link">Hotels</a>
+                <a href="tours.html" class="nav-link active">Tour Agencies</a>
+                <a href="index.html#popular-destinations" class="nav-link">Destinations</a>
               </nav>
 
               <div class="nav-actions">
@@ -1809,9 +1845,9 @@
               <span>© 2026 Bharat Yatra Sathi · Verified Tour Agency Portal</span>
               <div class="footer-links">
                 <button type="button" class="footer-link"
-                  onclick="showToast('24/7 Concierge Desk: +91 1800-202-9876')">Agency Support</button>
+                  onclick="showToast(window.currentAgencySupport ? ('Agency Support: ' + window.currentAgencySupport) : 'Support available via My Bookings chat after booking')">Agency Support</button>
                 <button type="button" class="footer-link"
-                  onclick="showToast('Transparent 5% Tour GST applied on all bookings')">GST Policy</button>
+                  onclick="showToast('Applicable Tour GST is shown clearly at checkout')">GST Policy</button>
                 <button type="button" class="footer-link" onclick="openDrawer('bookings')">My Bookings</button>
               </div>
             </div>
@@ -1882,7 +1918,7 @@
                     style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--pine,#0B3B2C);">
                     Bharat Yatra Sathi</div>
                   <h3 id="authModalTitle"
-                    style="font-family:var(--font-serif,'Playfair Display',Georgia,serif);font-size:20px;margin:1px 0 0 0;font-weight:700;color:var(--heading,#1c2d27);">
+                    style="font-family:var(--font-sans);font-size:20px;margin:1px 0 0 0;font-weight:700;color:var(--heading,#1c2d27);">
                     Sign In / Sign Up</h3>
                 </div>
               </div>
@@ -2467,7 +2503,7 @@
         window.openCheckoutModal = function (pkgId) {
           const p = PACKAGES.find(function (x) { return x.id === pkgId; });
           if (!p) return;
-          const safeImg = (typeof p.image === 'string' && !p.image.startsWith('data:') && p.image.length < 300) ? p.image : 'assets/dest_darjeeling.jpg';
+          const safeImg = (typeof p.image === 'string' && !p.image.startsWith('data:') && p.image.length < 300) ? p.image : 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E';
           const unitPrice = (state.tiers[p.id] === 'group' && p.groupPrice > 0) ? p.groupPrice : (p.standardPrice || p.pricePerPerson || 0);
           const depDate = state.departureDate || p.depISO || '';
           const url = 'tour-checkout.html?tourId=' + encodeURIComponent(p.backendId || p.id) +
@@ -3265,6 +3301,8 @@
               const matchedAg = liveAgencies.find(function(a) { return Number(a.id) === partnerId; });
               if (matchedAg) {
                 const loc = [matchedAg.city, matchedAg.state].filter(Boolean).join(', ') || 'India';
+                const supNum = matchedAg.supportContactNumber || matchedAg.support_contact_number || matchedAg.supportWhatsappNumber || matchedAg.support_whatsapp_number || '';
+                window.currentAgencySupport = supNum ? supNum : '';
                 applyAgencyContext(matchedAg.businessName || paramAgencyName, '#BYS-A-' + matchedAg.id, loc);
               }
             }
@@ -3337,7 +3375,7 @@
                   cancellation: 'Free cancellation up to 7 days prior to departure (100% instant refund). 50% refund between 3–6 days prior.',
                   itinerary: (Array.isArray(t.itinerary) && t.itinerary.length) ? t.itinerary : [
                     { day: 'Day 1', title: 'Arrival & Scenic Mountain Drive', desc: 'Warm reception by operator escort at base terminal, uphill drive through lush tea gardens, hotel check-in and evening Mall Road walk.' },
-                    { day: 'Day 2', title: 'Signature Sunrise & Heritage Circuit', desc: 'Pre-dawn excursion to Tiger Hill for golden Kanchenjunga view, Batasia Loop, Ghoom Monastery, and UNESCO Himalayan Toy Train ride.' },
+                    { day: 'Day 2', title: 'Signature Sunrise & Heritage Circuit', desc: 'Guided local sightseeing and destination highlights as per package schedule.' },
                     { day: 'Day 3', title: 'Valley Excursions & Alpine Lake', desc: 'Full-day excursion to serene alpine lake viewpoints, local handicraft centers and tea tasting session.' },
                     { day: 'Day 4', title: 'Morning Panorama & Departure Transfer', desc: 'Enjoy early mountain breakfast, purchase fresh garden-picked tea, and return transfer to railway station / airport with sweet memories.' }
                   ],
