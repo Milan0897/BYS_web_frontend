@@ -5,7 +5,7 @@
   <link rel="icon" type="image/png" href="assets/app_launcher_icon.png?v=3">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Himalayan Crest Expeditions — Tour Packages | Bharat Yatra Sathi</title>
+  <title>Tour Packages | Bharat Yatra Sathi</title>
 
   <!-- Editorial Typography: Playfair Display & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -314,16 +314,17 @@
     /* 5. SLIM 1-ROW AGENCY CONTEXT BAR (NO HERO BANNER)                     */
     /* ===================================================================== */
     .main-content {
-      padding: 20px 0 46px;
+      padding: 0 0 46px;
     }
 
     .agency-context-card {
       background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-card);
-      padding: 14px 20px;
-      margin-bottom: 16px;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      border-radius: 0;
+      box-shadow: none;
+      padding: 12px 0;
+      margin-bottom: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -456,11 +457,11 @@
     /* ===================================================================== */
     .toolbar {
       background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-card);
-      padding: 11px 16px;
-      margin-bottom: 18px;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      padding: 10px 0;
+      margin-bottom: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1654,23 +1655,19 @@
           <!-- =============================================================== -->
           <header class="navbar">
             <div class="container navbar-inner">
-              <div class="nav-left">
-                <a href="index.html" class="brand" style="text-decoration:none;display:inline-flex;align-items:center;">
-                  <img src="assets/logo.png" alt="Bharat Yatra Sathi"
-                    style="height:44px;width:auto;max-width:280px;object-fit:contain;border:none;background:transparent;"
-                    onerror="this.src='assets/taskbar_icon_48.png'">
-                </a>
+              <a href="index.html" class="brand" style="text-decoration:none;display:inline-flex;align-items:center;">
+                <img src="assets/logo.png" alt="Bharat Yatra Sathi"
+                  style="height:36px;width:auto;max-width:240px;object-fit:contain;border:none;background:transparent;"
+                  onerror="this.src='assets/taskbar_icon_48.png'">
+              </a>
 
-                <span class="nav-divider"></span>
-
-                <div class="nav-crumb">
-                  <a href="tours.html" class="crumb-link"
-                    style="text-decoration:none; color:inherit; display:inline-flex; align-items:center; cursor:pointer;">←
-                    Tour Agencies</a>
-                  <span>/</span>
-                  <span id="nav-agency-crumb" style="font-weight: 600; color: var(--slate-900);">Tour Agency</span>
-                </div>
-              </div>
+              <nav class="nav-links" aria-label="Main navigation" style="display:flex;align-items:center;gap:22px;">
+                <a href="index.html" class="nav-link" style="font-size:13.5px;font-weight:600;color:var(--slate-600);text-decoration:none;">Home</a>
+                <a href="index.html#our-services" class="nav-link" style="font-size:13.5px;font-weight:600;color:var(--slate-600);text-decoration:none;">Our Services</a>
+                <a href="hotels.html" class="nav-link" style="font-size:13.5px;font-weight:600;color:var(--slate-600);text-decoration:none;">Hotels</a>
+                <a href="tours.html" class="nav-link active" style="font-size:13.5px;font-weight:700;color:var(--pine);text-decoration:none;">Tour Agencies</a>
+                <a href="index.html#popular-destinations" class="nav-link" style="font-size:13.5px;font-weight:600;color:var(--slate-600);text-decoration:none;">Destinations</a>
+              </nav>
 
               <div class="nav-actions">
                 <button type="button" class="nav-pill" onclick="openDrawer('wishlist')">
@@ -1703,7 +1700,7 @@
           <!-- =============================================================== -->
           <!-- 2. MAIN WORKSPACE: AGENCY CONTEXT BAR + TOOLBAR + PACKAGES      -->
           <!-- =============================================================== -->
-          <main class="container main-content">
+          <div style="background:#FFFFFF;border-bottom:1px solid var(--border);width:100%;"><div class="container">
 
             <!-- Slim 1-Row Agency Context Bar (NO Hero Banner) -->
             <section class="agency-context-card" aria-label="Agency details and trip settings">
@@ -1724,7 +1721,7 @@
               <div class="agency-right">
                 <div class="inline-control">
                   <label for="trip-departure">Departure</label>
-                  <input id="trip-departure" type="date" value="2026-11-25" onchange="handleTripChange()" />
+                  <input id="trip-departure" type="date" value="" onchange="handleTripChange()" />
                 </div>
 
                 <div class="inline-control">
@@ -2220,11 +2217,12 @@
           const container = document.getElementById('packages-container');
 
           if (list.length === 0) {
+            const noCatalog = PACKAGES.length === 0;
             container.innerHTML = (
               '<div class="empty-state">' +
-              '<h3 style="font-family:var(--font-serif);font-size:22px;margin:0 0 8px 0;">No packages match this filter</h3>' +
-              '<p style="font-size:13px;color:var(--slate-600);margin:0 0 18px 0;">Clear your filter to explore all 6 curated packages by Himalayan Crest Expeditions.</p>' +
-              '<button type="button" class="btn btn-pine" onclick="setFilter(\'all\')">Show All Packages</button>' +
+              '<h3 style="font-family:var(--font-serif);font-size:22px;margin:0 0 8px 0;">' + (noCatalog ? 'No Tour Packages Available Yet' : 'No packages match this filter') + '</h3>' +
+              '<p style="font-size:13px;color:var(--slate-600);margin:0 0 18px 0;">' + (noCatalog ? 'This verified tour agency has not published any tour packages yet. Please check back soon.' : 'Clear your filter to view all available tour packages from this agency.') + '</p>' +
+              (noCatalog ? '' : '<button type="button" class="btn btn-pine" onclick="setFilter(\'all\')">Show All Packages</button>') +
               '</div>'
             );
             return;
