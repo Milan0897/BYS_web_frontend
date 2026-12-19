@@ -1596,7 +1596,7 @@
 
       body.mode-fullwidth .itin-header-grid,
       body.mode-fullwidth .checkout-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
     }
 
@@ -1615,11 +1615,11 @@
         height: auto;
         min-height: 0;
         max-height: none;
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       body.mode-fullwidth .packages-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       body.mode-fullwidth .pkg-media {
@@ -1671,7 +1671,7 @@
 
       body.mode-fullwidth .inc-exc-grid,
       body.mode-fullwidth .form-grid-2 {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
     }
   </style>
@@ -2068,11 +2068,7 @@
         /* ------------------------------------------------------------------- */
         /* 2. COUPONS & 6 CURATED PACKAGES FOR HIMALAYAN CREST EXPEDITIONS     */
         /* ------------------------------------------------------------------- */
-        const COUPONS = [
-          { code: 'YATRA15', label: 'YATRA15 (15% up to ₹3,000)', type: 'percent', value: 15, cap: 3000, minPax: 1 },
-          { code: 'GROUP1000', label: 'GROUP1000 (₹1,000 · 4+ pax)', type: 'flat', value: 1000, cap: 1000, minPax: 4 },
-          { code: 'WELCOME500', label: 'WELCOME500 (Flat ₹500 off)', type: 'flat', value: 500, cap: 500, minPax: 1 }
-        ];
+        const COUPONS = [];
 
         let PACKAGES = [];
 
@@ -2609,7 +2605,7 @@
           const code = (state.activeCheckout.manualPromo || '').trim().toUpperCase();
           const def = COUPONS.find(function (x) { return x.code === code; });
           if (!def) {
-            showToast('Invalid code. Try YATRA15, GROUP1000, or WELCOME500.');
+            showToast('No active coupons available for this package.');
             return;
           }
           if (state.activeCheckout.travelers < def.minPax) {

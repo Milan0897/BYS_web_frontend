@@ -57,12 +57,16 @@
     html {
       scroll-behavior: smooth;
       height: 100%;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
     }
 
     body {
       margin: 0;
       padding: 0;
       width: 100%;
+      max-width: 100%;
       min-height: 100vh;
       background: var(--bg-canvas);
       color: var(--ink);
@@ -404,10 +408,17 @@
     /* ===================================================================== */
     .directory-layout {
       display: grid;
-      grid-template-columns: 290px 1fr;
+      grid-template-columns: 290px minmax(0, 1fr);
       gap: 20px;
       align-items: start;
       padding-bottom: 56px;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .directory-layout > * {
+      min-width: 0;
+      max-width: 100%;
     }
 
     /* Left Sticky Filter Sidebar (NO BORDER + 6px RADIUS) */
@@ -419,6 +430,8 @@
       border-radius: 6px;
       box-shadow: none;
       padding: 20px;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .sidebar-head {
@@ -677,6 +690,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
     }
 
     .sort-arrow-btn {
@@ -703,9 +719,12 @@
       display: flex;
       align-items: center;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
       -ms-overflow-style: none;
       flex: 1;
+      min-width: 0;
+      max-width: 100%;
       gap: 0;
     }
 
@@ -851,7 +870,9 @@
       overflow: hidden;
       box-shadow: none;
       display: grid;
-      grid-template-columns: 280px 1fr 215px;
+      grid-template-columns: 280px minmax(0, 1fr) 215px;
+      width: 100%;
+      max-width: 100%;
       transition: transform 0.2s;
     }
 
@@ -1438,7 +1459,7 @@
       }
 
       .directory-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .filter-sidebar {
@@ -1446,29 +1467,61 @@
       }
 
       .tour-card {
-        grid-template-columns: 240px 1fr 195px;
+        grid-template-columns: 240px minmax(0, 1fr) 195px;
       }
 
       .footer-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       .checkout-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
     }
 
     @media (max-width: 760px) {
       .container {
-        padding: 0 16px;
+        padding: 0 12px;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .navbar,
+      .search-strip {
+        width: 100%;
+        max-width: 100%;
       }
 
       .search-strip-inner {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .filter-sidebar {
+        padding: 14px;
+      }
+
+      .sort-tab-btn {
+        padding: 7px 12px;
+        font-size: 12.5px;
+      }
+
+      .sort-tab-wrap + .sort-tab-wrap::before {
+        margin: 0 4px;
+      }
+
+      .results-head,
+      .results-toolbar {
+        flex-wrap: wrap;
+        gap: 8px;
       }
 
       .tour-card {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .card-media {
+        min-height: 200px;
+        max-height: 240px;
       }
 
       .card-pricing {
@@ -1479,15 +1532,20 @@
       }
 
       .tours-grid-wrap {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .form-grid-2 {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .footer-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .drawer-panel {
+        width: 100%;
+        max-width: 100vw;
       }
     }
   </style>
@@ -2017,10 +2075,7 @@
       const TOURS = [];
       let isLiveToursLoaded = false;
 
-      const COUPONS = {
-        YATRA15: { type: 'percent', value: 15 },
-        WELCOME500: { type: 'flat', value: 500 }
-      };
+      const COUPONS = {};
 
       /* ------------------------------------------------------------------- */
       /* 3. APPLICATION STATE                                                */

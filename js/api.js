@@ -39,6 +39,8 @@ window.resolveBysImageUrl = function (raw, fallback) {
 class ApiService {
   constructor() {
     this.token = localStorage.getItem('bys_auth_token') || null;
+    this.BASE_URL = API_BASE_URL;
+    this.baseUrl = API_BASE_URL;
   }
 
   getToken() {
@@ -230,12 +232,12 @@ class ApiService {
       if (res && res.success && Array.isArray(res.data) && res.data.length > 0) {
         res.data = res.data.map(h => ({
           ...h,
-          name: h.businessName || h.name || 'Hotel Bharat',
-          businessName: h.businessName || h.name || 'Hotel Bharat',
-          city: h.city || 'Kolkata',
-          address: h.address || h.city || 'kalna',
-          startingPrice: h.startingPrice || 510,
-          price1Day: 510,
+          name: h.businessName || h.name || 'Hotel',
+          businessName: h.businessName || h.name || 'Hotel',
+          city: h.city || '',
+          address: h.address || h.city || '',
+          startingPrice: Number(h.startingPrice || h.price1Day || 0),
+          price1Day: Number(h.price1Day || h.startingPrice || 0),
           rating: Number(h.rating) || 0,
           verified: h.verified !== undefined ? h.verified : true,
           imageUrl: window.resolveBysImageUrl(h.photoPath || h.imageUrl, 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E'),
@@ -248,10 +250,10 @@ class ApiService {
       if (fallbackRes && fallbackRes.success && Array.isArray(fallbackRes.data)) {
         fallbackRes.data = fallbackRes.data.map(h => ({
           ...h,
-          name: h.businessName || h.name || 'Hotel Bharat',
-          businessName: h.businessName || h.name || 'Hotel Bharat',
+          name: h.businessName || h.name || 'Hotel',
+          businessName: h.businessName || h.name || 'Hotel',
           imageUrl: window.resolveBysImageUrl(h.photoPath || h.imageUrl, 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E'),
-          startingPrice: h.startingPrice || 510
+          startingPrice: Number(h.startingPrice || h.price1Day || 0)
         }));
       }
       return fallbackRes;
@@ -279,16 +281,16 @@ class ApiService {
             partnerId: Number(r.partnerId || 0),
             hotelId: Number(r.partnerId || r.hotelId || 0),
             hotelName: r.hotelName || '',
-            roomNumber: r.roomNumber || 'Room 4',
-            roomType: r.roomType || 'Standard Non-AC Room',
-            price1Day: Number(r.price1Day || 510),
-            price2Day: Number(r.price2Day || 1000),
-            price3Day: Number(r.price3Day || 1400),
-            price7Day: Number(r.price7Day || 2940),
-            pricePerNight: Number(r.price1Day || 510),
-            basePrice: Number(r.price1Day || 510),
-            maxGuests: r.maxGuests || 4,
-            capacity: r.maxGuests || 4,
+            roomNumber: r.roomNumber || '',
+            roomType: r.roomType || 'Standard Room',
+            price1Day: Number(r.price1Day || r.pricePerNight || r.basePrice || 0),
+            price2Day: Number(r.price2Day || 0),
+            price3Day: Number(r.price3Day || 0),
+            price7Day: Number(r.price7Day || 0),
+            pricePerNight: Number(r.price1Day || r.pricePerNight || r.basePrice || 0),
+            basePrice: Number(r.price1Day || r.basePrice || r.pricePerNight || 0),
+            maxGuests: Number(r.maxGuests || r.capacity || 2),
+            capacity: Number(r.maxGuests || r.capacity || 2),
             imageUrl: primaryImg,
             images: imgList.length > 0 ? imgList : [primaryImg]
           };
@@ -311,15 +313,15 @@ class ApiService {
           const primaryImg = imgList[0] || t.imageUrl || 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E';
           return {
             ...t,
-            partnerId: t.partnerId || 4,
-            agencyName: t.agencyName || 'tour and travel',
-            title: t.title || 'dirjeeling family tour',
-            destination: t.destination || 'Darjeeling & Tiger Hill (West Bengal), India',
-            duration: t.durationText || t.duration || '4 Days / 3 Nights',
-            durationText: t.durationText || t.duration || '4 Days / 3 Nights',
-            pricePerPerson: Number(t.pricePerPerson || 800),
-            couplePrice: Number(t.couplePrice || 1550),
-            groupPrice: Number(t.groupPrice || 2400),
+            partnerId: Number(t.partnerId || 0),
+            agencyName: t.agencyName || '',
+            title: t.title || '',
+            destination: t.destination || '',
+            duration: t.durationText || t.duration || '',
+            durationText: t.durationText || t.duration || '',
+            pricePerPerson: Number(t.pricePerPerson || t.price || 0),
+            couplePrice: Number(t.couplePrice || 0),
+            groupPrice: Number(t.groupPrice || 0),
             rating: Number(t.rating) || 0,
             imageUrl: primaryImg,
             images: imgList.length > 0 ? imgList : [primaryImg]

@@ -9,8 +9,9 @@
   let lastBreakdown = null;
 
   function getBaseUrl() {
-    if (window.api && window.api.BASE_URL) {
-      return window.api.BASE_URL.endsWith('/') ? window.api.BASE_URL : window.api.BASE_URL + '/';
+    if (window.api && (window.api.BASE_URL || window.api.baseUrl)) {
+      const b = window.api.BASE_URL || window.api.baseUrl;
+      return b.endsWith('/') ? b : b + '/';
     }
     return DEFAULT_BACKEND;
   }

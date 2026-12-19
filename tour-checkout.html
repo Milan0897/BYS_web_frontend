@@ -1013,7 +1013,7 @@
               <span class="inline-flex items-center justify-center w-6 h-6 rounded-[3px] bg-emeraldBrand-tint text-emeraldBrand font-extrabold text-xs">%</span>
               <div>
                 <h2 class="text-[17px] font-extrabold text-sage-ink m-0">Available Offers &amp; Promo Codes</h2>
-                <p class="text-xs text-sage-muted mt-0.5 mb-0">Apply an active hotel coupon for instant savings</p>
+                <p class="text-xs text-sage-muted mt-0.5 mb-0">Apply an active tour coupon for instant savings</p>
               </div>
             </div>
             <span id="activePromoBadge"
@@ -1023,7 +1023,7 @@
           </div>
 
           <div class="flex flex-col sm:flex-row gap-2.5">
-            <input type="text" id="promoInput" placeholder="Enter promo code (e.g., SAVE20)"
+            <input type="text" id="promoInput" placeholder="Enter promo code"
               class="flex-1 h-10 uppercase tracking-wider rounded-[4px] border border-[#DCE5E0] bg-[#F9FBFA] px-3.5 text-xs sm:text-sm font-bold text-sage-ink placeholder:normal-case placeholder:tracking-normal placeholder:font-normal placeholder:text-sage-muted/65 focus:bg-white focus:border-pine focus:outline-none transition-all" />
             <button type="button" id="applyPromoBtn"
               class="h-10 px-6 rounded-[3px] bg-pine hover:bg-pine-hover text-white text-xs sm:text-sm font-bold transition-colors shrink-0 border-none cursor-pointer">
@@ -1428,8 +1428,8 @@
       const paramImage = (rawParamImage && rawParamImage !== 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E')
         ? rawParamImage
         : (storedCheckoutImage || rawParamImage || 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E');
-      const p1 = parseInt(urlParams.get('price') || urlParams.get('p1') || urlParams.get('basePrice') || '999', 10);
-        const paramGroupPrice = parseInt(urlParams.get('groupPrice') || '0', 10) || Math.round(p1 * 0.9);
+      const p1 = parseInt(urlParams.get('price') || urlParams.get('p1') || urlParams.get('basePrice') || '0', 10);
+      let paramGroupPrice = parseInt(urlParams.get('groupPrice') || '0', 10);
       const p2 = parseInt(urlParams.get('p2'), 10) || Math.round(p1 * 1.95);
       const p3 = parseInt(urlParams.get('p3'), 10) || Math.round(p1 * 2.75);
       const p7 = parseInt(urlParams.get('p7'), 10) || Math.round(p1 * 5.75);
@@ -1445,22 +1445,22 @@
       async function loadLiveRoomAdvanceFromBackend() {
         try {
           const pId = Number(urlParams.get('partnerId') || 0);
-          const cleanRoomId = (state.roomId + '').replace(/\D/g, '');
-          if (window.api && typeof window.api.getRooms === 'function') {
-            const res = await window.api.getRooms(pId > 0 ? pId : null);
+          const cleanTourId = String(paramPackageId || state.roomId || '').replace(/\D/g, '');
+          if (window.api && typeof window.api.getTours === 'function') {
+            const res = await window.api.getTours(pId > 0 ? pId : null);
             if (res && res.success && Array.isArray(res.data)) {
-              const matched = res.data.find(r => String(r.id) === String(cleanRoomId));
+              const matched = res.data.find(t => String(t.id) === String(cleanTourId));
               if (matched) {
                 const adv = Number(matched.advancePaymentAmount || matched.advanceAmount || 0);
-                if (adv > 0) {
-                  roomAdvanceAmount = adv;
-                  renderUI();
-                }
+                if (adv > 0) roomAdvanceAmount = adv;
+                const liveGroup = Number(matched.groupPrice || 0);
+                if (liveGroup > 0 && paramGroupPrice <= 0) paramGroupPrice = liveGroup;
+                renderUI();
               }
             }
           }
         } catch (e) {
-          console.warn('[BYS Checkout] Live room advance fetch note:', e);
+          console.warn('[BYS Tour Checkout] Live tour details fetch note:', e);
         }
       }
 

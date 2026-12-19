@@ -1701,7 +1701,12 @@
       }
 
       .directory-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .directory-layout > * {
+        min-width: 0;
+        max-width: 100%;
       }
 
       .filter-sidebar {
@@ -1709,29 +1714,30 @@
       }
 
       .hotel-card-list {
-        grid-template-columns: 240px 1fr 195px;
+        grid-template-columns: 240px minmax(0, 1fr) 195px;
       }
 
       .footer-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       .checkout-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
     }
 
     @media (max-width: 760px) {
       .container {
-        padding: 0 16px;
+        padding: 0 12px;
+        max-width: 100%;
       }
 
       .search-strip-inner {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .hotel-card-list {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .card-pricing {
@@ -1742,7 +1748,7 @@
       }
 
       .hotels-grid-2 {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .room-card {
@@ -1751,11 +1757,11 @@
       }
 
       .form-grid-2 {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .footer-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
     }
   </style>
