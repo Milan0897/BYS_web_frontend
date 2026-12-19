@@ -3322,17 +3322,54 @@
               }
               const mappedPackages = tours.map(function (t, idx) {
                 const pId = String(t.id || ('live-' + (idx + 1)));
-                const rawPrice = Number(t.price || t.pricePerPerson || 0);
-                const days = Number(t.durationDays || 4);
-                const nights = Math.max(1, days - 1);
-                const title = t.title || t.name || 'Tour Package';
-                const cat = t.category || 'Family';
-                const route = t.destination || t.routeItinerary || '';
-                const image = (typeof window.resolveBysImageUrl === 'function') ? window.resolveBysImageUrl(t.imageUrl || t.image, 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E') : ((t.imageUrl || t.image || '').split(/;{2,}/)[0] || 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E');
+                const cleanVal = function (v) {
+                  const s = String(v == null ? '' : v).trim();
+                  if (!s || s.toUpperCase() === 'NULL' || s.toUpperCase() === 'NO' || s.toUpperCase() === 'N/A' || s.toUpperCase() === 'NONE') return '';
+                  return s;
+                };
+                const rawPrice = Number(t.pricePerPerson || t.price || 0);
+                const rawDurText = cleanVal(t.durationText || t.duration);
+                const daysMatch = rawDurText.match(/(\d+)\s*D/i);
+                const nightsMatch = rawDurText.match(/(\d+)\s*N/i);
+                const days = daysMatch ? parseInt(daysMatch[1], 10) : (Number(t.durationDays) > 0 ? Number(t.durationDays) : 1);
+                const nights = nightsMatch ? parseInt(nightsMatch[1], 10) : Math.max(0, days - 1);
+                const title = cleanVal(t.title || t.name) || 'Tour Package';
+                const cat = cleanVal(t.category) || 'Tour Package';
+                const route = cleanVal(t.routeItinerary) || cleanVal(t.destination);
+                const dest = cleanVal(t.destination);
+                const image = (typeof window.resolveBysImageUrl === 'function')
+                  ? window.resolveBysImageUrl(t.imageUrl || t.image, 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E')
+                  : ((t.imageUrl || t.image || '').split(/;{2,}/)[0] || 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E');
                 const stdPrice = rawPrice;
-                const stdMrp = Math.round(rawPrice * 1.25);
-                const dlxPrice = Math.round(rawPrice * 1.35);
-                const dlxMrp = Math.round(rawPrice * 1.70);
+                const stdMrp = rawPrice;
+                const dlxPrice = Number(t.couplePrice || 0) > 0 ? Number(t.couplePrice) : rawPrice;
+                const dlxMrp = dlxPrice;
+                const rawDates = String(t.departureDates || t.departure_dates || '').split(',').map(function(s){return s.trim();}).filter(function(d){ if(!d) return false; if(/^\d{4}-\d{2}-\d{2}$/.test(d)){ return d >= new Date().toISOString().split('T')[0]; } return true; });
+                const firstDate = rawDates[0] || cleanVal(t.startDate) || cleanVal(t.departureDate) || state.tripDeparture || '';
+                const realSeats = (t.availableSeats !== undefined && t.availableSeats !== null) ? Number(t.availableSeats) : (Number(t.maxSeats) || 0);
+                const transportStr = cleanVal(t.transportMode || t.vehicleType);
+                const foodStr = cleanVal(t.foodDetails);
+                const incRaw = cleanVal(t.inclusions);
+                const incList = Array.isArray(t.inclusions)
+                  ? t.inclusions
+                  : (incRaw ? incRaw.split(',').map(function(s){return s.trim();}).filter(Boolean) : [transportStr, foodStr ? ('Meals: ' + foodStr) : ''].filter(Boolean));
+                const pickupStr = cleanVal(t.pickupAddress || t.pickupLocationName);
+                const hotelStr = cleanVal(t.hotelName);
+                const descStr = cleanVal(t.description);
+                const summaryText = descStr || [dest ? ('Destination: ' + dest) : '', pickupStr ? ('Pickup: ' + pickupStr) : '', transportStr ? ('Transport: ' + transportStr) : ''].filter(Boolean).join(' • ');
+                const includedItems = [];
+                if (transportStr) includedItems.push('Transport: ' + transportStr);
+                if (pickupStr) includedItems.push('Pickup: ' + pickupStr);
+                if (hotelStr) includedItems.push('Stay: ' + hotelStr + (cleanVal(t.roomDetails) ? (' (' + cleanVal(t.roomDetails) + ')') : ''));
+                if (foodStr) includedItems.push('Meals: ' + foodStr);
+                if (incRaw) includedItems.push(incRaw);
+                const itineraryItems = (Array.isArray(t.itinerary) && t.itinerary.length)
+                  ? t.itinerary
+                  : [{
+                      day: days + 'D / ' + nights + 'N',
+                      title: title,
+                      desc: [route ? ('Route: ' + route) : '', pickupStr ? ('Pickup: ' + pickupStr) : '', cleanVal(t.startDate) ? ('Start: ' + cleanVal(t.startDate) + (cleanVal(t.returnDate) ? (' • Return: ' + cleanVal(t.returnDate)) : '')) : ''].filter(Boolean).join(' | ') || 'Schedule shared by tour operator upon booking.'
+                    }];
 
                 return {
                   id: pId,
@@ -3340,44 +3377,26 @@
                   category: cat,
                   days: days,
                   duration: days + 'D / ' + nights + 'N',
-                  departureDates: String(t.departureDates || t.departure_dates || '').split(',').map(function(s){return s.trim();}).filter(function(d){ if(!d) return false; if(/^\d{4}-\d{2}-\d{2}$/.test(d)){ return d >= new Date().toISOString().split('T')[0]; } return true; }),
-                  depISO: (String(t.departureDates || t.departure_dates || '').split(',').map(function(s){return s.trim();}).filter(Boolean)[0]) || t.departureDate || t.startDate || state.tripDeparture || '2026-11-25',
-                  depLabel: t.departureDate ? formatDateLabel(t.departureDate) : formatDateLabel(state.tripDeparture),
-                  seatsLeft: t.seatsLeft || 22,
-                  route: route,
-                  summary: t.description || ('Explore ' + route + ' with confirmed transportation, hotel accommodation, meals, and local mountain guides.'),
+                  departureDates: rawDates,
+                  depISO: firstDate,
+                  depLabel: firstDate ? formatDateLabel(firstDate) : 'Date on request',
+                  seatsLeft: realSeats,
+                  route: route || dest,
+                  summary: summaryText || 'Verified tour package by ' + (cleanVal(t.agencyName) || paramAgencyName || 'Tour Operator'),
                   stdPrice: stdPrice,
                   stdMrp: stdMrp,
                   dlxPrice: dlxPrice,
                   dlxMrp: dlxMrp,
+                  groupPrice: Number(t.groupPrice || 0),
                   rating: Number(t.rating) || 0,
-                  inclusions: Array.isArray(t.inclusions) ? t.inclusions : [
-                    t.vehicleType || 'Luxury AC Volvo Bus',
-                    t.mealsIncluded ? 'All Meals Included' : 'Breakfast & Dinner',
-                    'Sightseeing & Guide',
-                    'Permits & Entry Pass'
-                  ],
-                  includedList: [
-                    nights + ' nights accommodation in verified partner hotels',
-                    t.mealsIncluded ? 'All meals (Breakfast, Lunch & Dinner) included daily' : 'Daily buffet breakfast & chef dinner',
-                    'All transfers & sightseeing via ' + (t.vehicleType || 'Luxury AC Volvo Bus'),
-                    'Local certified mountain driver, tolls, parking & interstate permits'
-                  ],
-                  excludedList: [
-                    'Airfare or train tickets to assembly point',
-                    'Personal laundry, telephone calls & mini-bar items',
-                    'Optional pony rides, boating or monument camera fees'
-                  ],
-                  cancellation: 'Free cancellation up to 7 days prior to departure (100% instant refund). 50% refund between 3–6 days prior.',
-                  itinerary: (Array.isArray(t.itinerary) && t.itinerary.length) ? t.itinerary : [
-                    { day: 'Day 1', title: 'Arrival & Scenic Mountain Drive', desc: 'Warm reception by operator escort at base terminal, uphill drive through lush tea gardens, hotel check-in and evening Mall Road walk.' },
-                    { day: 'Day 2', title: 'Signature Sunrise & Heritage Circuit', desc: 'Guided local sightseeing and destination highlights as per package schedule.' },
-                    { day: 'Day 3', title: 'Valley Excursions & Alpine Lake', desc: 'Full-day excursion to serene alpine lake viewpoints, local handicraft centers and tea tasting session.' },
-                    { day: 'Day 4', title: 'Morning Panorama & Departure Transfer', desc: 'Enjoy early mountain breakfast, purchase fresh garden-picked tea, and return transfer to railway station / airport with sweet memories.' }
-                  ],
+                  inclusions: incList,
+                  includedList: includedItems.length > 0 ? includedItems : ['Details will be confirmed by the tour operator.'],
+                  excludedList: ['Personal expenses not listed in inclusions'],
+                  cancellation: 'Cancellation terms are as per the tour operator policy.',
+                  itinerary: itineraryItems,
                   image: image,
-                  partnerId: t.partnerId || (paramAgencyId ? Number(paramAgencyId) : 4),
-                  agencyName: t.agencyName || paramAgencyName || 'tour and travel'
+                  partnerId: Number(t.partnerId || paramAgencyId || 0),
+                  agencyName: cleanVal(t.agencyName) || paramAgencyName || 'Tour Agency'
                 };
               });
 
