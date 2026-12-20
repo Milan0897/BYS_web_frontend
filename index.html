@@ -1003,7 +1003,7 @@
 
     .listing-card {
       background: #FFFFFF;
-      border: 1px solid var(--border);
+      border: 1px solid #000000;
       border-radius: 6px;
       overflow: hidden;
       box-shadow: var(--shadow-card);
@@ -1252,7 +1252,7 @@
 
     .partner-card {
       background: #FFFFFF;
-      border: 1px solid var(--border);
+      border: 1px solid #000000;
       border-radius: 6px;
       overflow: hidden;
       box-shadow: var(--shadow-card);
@@ -1292,7 +1292,7 @@
       }
 
       #popular-grid .listing-card {
-        border: 1px solid #E5E9F0;
+        border: 1px solid #000000;
         background: #FFFFFF;
         box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.08);
       }
@@ -2695,31 +2695,68 @@
         padding: 32px 0;
       }
 
+      #our-services .section-title {
+        font-size: 20px;
+        line-height: 1.2;
+      }
+
+      #our-services .section-sub {
+        font-size: 12px;
+        line-height: 1.45;
+      }
+
       .services-grid {
+        display: grid;
         grid-template-columns: minmax(0, 1fr);
         gap: 16px;
       }
 
       .service-card {
+        display: flex;
+        flex-direction: column;
+        grid-template-columns: none;
+        min-height: 0;
+        width: 100%;
+        min-width: 0;
         border-radius: 6px;
+        overflow: hidden;
       }
 
       .service-media {
-        aspect-ratio: 16 / 9;
+        width: 100%;
         height: auto;
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+        flex-shrink: 0;
+      }
+
+      .service-media img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
       }
 
       .service-body {
+        width: 100%;
+        min-width: 0;
         padding: 16px;
+        justify-content: flex-start;
       }
 
       .service-card-title {
         font-size: 18px;
+        line-height: 1.22;
       }
 
       .service-desc {
         font-size: 12px;
         margin-bottom: 12px;
+      }
+
+      .service-list {
+        margin-bottom: 14px;
+        gap: 6px;
       }
 
       .service-list li {
@@ -2769,6 +2806,7 @@
       }
 
       .listing-card {
+        border: 1px solid #000000;
         border-radius: 6px;
         min-width: 0;
       }
@@ -2808,9 +2846,61 @@
 
       .dest-card {
         aspect-ratio: 4 / 3;
+        min-height: 0 !important;
         height: auto;
+        width: 100%;
         border-radius: 6px;
         min-width: 0;
+        overflow: hidden;
+      }
+
+      .dest-count {
+        top: 8px;
+        left: 8px;
+        padding: 3px 7px;
+        font-size: 9px;
+        line-height: 1.2;
+        max-width: calc(100% - 16px);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .dest-bottom {
+        bottom: 8px;
+        left: 8px;
+        right: 8px;
+        gap: 4px;
+        align-items: flex-end;
+      }
+
+      .dest-bottom > div {
+        min-width: 0;
+        flex: 1;
+      }
+
+      .dest-city {
+        font-size: 13.5px;
+        line-height: 1.15;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .dest-sub {
+        font-size: 9.5px;
+        line-height: 1.2;
+        margin: 2px 0 0 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .dest-rating {
+        font-size: 9.5px;
+        padding: 2px 6px;
+        flex-shrink: 0;
+        white-space: nowrap;
       }
 
       /* Partner Hotels & Verified Agencies */
@@ -2822,6 +2912,7 @@
       }
 
       .partner-card {
+        border: 1px solid #000000;
         border-radius: 6px;
         min-width: 0;
       }
