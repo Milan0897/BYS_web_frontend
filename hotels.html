@@ -2063,35 +2063,48 @@
       }
 
       .hotel-card-list .card-media {
-        aspect-ratio: 16 / 10;
-        height: auto;
+        height: 150px;
+        aspect-ratio: auto;
         min-height: 0;
       }
 
+      /* Hide non-essential badges/perks on mobile for compact cards */
+      .hotel-card-list .badge-verified,
+      .hotel-card-list .badge-prop-type,
+      .hotel-card-list .amenity-pills,
+      .hotel-card-list .perk-line,
+      .hotel-card-list .urgency-tag {
+        display: none !important;
+      }
+
       .hotel-card-list .card-info {
-        padding: 12px 13px;
+        padding: 10px 12px 8px;
       }
 
       .hotel-card-list .hotel-name {
-        font-size: 16.5px;
+        font-size: 15.5px;
         line-height: 1.25;
+        margin-bottom: 2px;
+      }
+
+      .hotel-card-list .landmark-line {
+        font-size: 11px;
+        margin: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
 
       .card-pricing {
         border-left: none;
         border-top: 1px solid #DCE3DF;
-        padding: 11px 13px;
+        padding: 9px 12px;
         background: #FCFDFC;
-        align-items: flex-start;
-        justify-content: flex-start;
-        flex-direction: column;
-        gap: 6px;
+        align-items: center;
+        justify-content: space-between;
+        flex-direction: row;
+        gap: 10px;
         text-align: left;
-      }
-
-      .card-pricing .urgency-tag {
-        display: inline-block;
-        font-size: 10.5px;
       }
 
       .card-pricing > div {
@@ -2109,13 +2122,13 @@
 
       .card-pricing .btn {
         width: auto !important;
-        padding: 8px 14px;
-        font-size: 12px;
+        padding: 7px 13px;
+        font-size: 11.5px;
         white-space: nowrap;
         flex-shrink: 0;
       }
 
-      /* 2-Column Mobile Grid View */
+      /* 2-Column Compact Mobile Grid View */
       .hotels-grid-2 {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2129,23 +2142,15 @@
       }
 
       .hotel-card-grid .card-media {
-        aspect-ratio: 4 / 3;
-        height: auto;
+        height: 108px;
+        aspect-ratio: auto;
       }
 
-      .hotel-card-grid .badge-verified {
-        font-size: 8.5px;
-        padding: 2px 5px;
-        top: 6px;
-        left: 6px;
-      }
-
-      .hotel-card-grid .badge-prop-type {
-        display: inline-block;
-        font-size: 8.5px;
-        padding: 2px 5px;
-        bottom: 6px;
-        left: 6px;
+      .hotel-card-grid .badge-verified,
+      .hotel-card-grid .badge-prop-type,
+      .hotel-card-grid .amenity-pills,
+      .hotel-card-grid .landmark-line {
+        display: none !important;
       }
 
       .hotel-card-grid .heart-btn {
@@ -2156,48 +2161,29 @@
       }
 
       .hotel-card-grid .card-info {
-        padding: 9px;
+        padding: 8px 9px;
       }
 
       .hotel-card-grid .hotel-name {
-        font-size: 13px !important;
+        font-size: 12.5px !important;
         line-height: 1.25;
+        margin-bottom: 4px;
         display: -webkit-box;
         -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
         overflow: hidden;
       }
 
-      .hotel-card-grid .landmark-line {
-        font-size: 10px;
-        margin-bottom: 6px;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-
-      .hotel-card-grid .amenity-pills {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 3px;
-        margin-bottom: 6px;
-      }
-
-      .hotel-card-grid .a-pill {
-        font-size: 9px;
-        padding: 2px 5px;
-      }
-
       .hotel-card-grid .grid-footer {
         flex-direction: column;
         align-items: stretch;
-        gap: 6px;
-        padding-top: 8px;
+        gap: 5px;
+        padding-top: 6px;
       }
 
       .hotel-card-grid .grid-footer .btn {
         width: 100%;
-        padding: 7px 8px;
+        padding: 6px 8px;
         font-size: 11px;
       }
 
