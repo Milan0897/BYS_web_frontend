@@ -1818,11 +1818,9 @@
         white-space: nowrap;
       }
 
-      /* 2. Sticky Collapsible Search Strip (Zero Gap Below Navbar) */
+      /* 2. Full Search Strip (All Desktop Fields Visible on Mobile, Zero Gap) */
       .search-strip-wrap {
-        position: sticky;
-        top: 56px;
-        z-index: 60;
+        position: static;
         padding: 0;
         background: #FFFFFF;
         border-bottom: 1px solid #DCE3DF;
@@ -1832,80 +1830,64 @@
         box-shadow: none;
         border: none;
         border-radius: 0;
-        padding: 10px 0;
+        padding: 12px 0;
       }
 
       .search-strip-inner {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        gap: 8px;
-        align-items: center;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 10px 8px;
+        align-items: end;
+      }
+
+      .search-strip-inner > .s-field {
+        min-width: 0;
+        padding: 0;
+        border: none;
       }
 
       .search-suggest-field {
-        grid-column: 1 / 2;
-        min-width: 0;
-        padding: 0;
-        border: none;
-      }
-
-      .search-suggest-field .s-label {
-        display: none;
-      }
-
-      .search-strip-inner .s-input {
-        height: 38px;
-        font-size: 12.5px;
-        border-radius: 4px;
-        min-width: 0;
-        width: 100%;
-      }
-
-      .m-modify-chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-        height: 38px;
-        padding: 0 10px;
-        border-radius: 4px;
-        border: 1px solid #DCE3DF;
-        background: #ECF4F0;
-        color: #16382B;
-        font-size: 11px;
-        font-weight: 700;
-        cursor: pointer;
-        white-space: nowrap;
-        flex-shrink: 0;
-      }
-
-      /* Hidden search fields until Modify Search is tapped */
-      .search-strip-inner:not(.search-expanded) > .s-field:not(.search-suggest-field),
-      .search-strip-inner:not(.search-expanded) > div:last-child {
-        display: none;
-      }
-
-      .search-strip-inner.search-expanded > .s-field:not(.search-suggest-field) {
-        padding: 0;
-        border: none;
-      }
-
-      .search-strip-inner.search-expanded > .s-field:nth-of-type(2) {
-        grid-column: 1 / 2;
-      }
-
-      .search-strip-inner.search-expanded > .s-field:nth-of-type(3) {
-        grid-column: 2 / 3;
-      }
-
-      .search-strip-inner.search-expanded > .s-field:nth-of-type(4),
-      .search-strip-inner.search-expanded > div:last-child {
         grid-column: 1 / -1;
       }
 
-      .search-strip-inner.search-expanded .s-submit {
-        width: 100%;
-        height: 38px;
+      .search-strip-inner .s-label {
+        display: block;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        margin-bottom: 4px;
+      }
+
+      .search-strip-inner .s-input {
+        height: 39px;
         font-size: 12.5px;
+        border-radius: 4px;
+        min-width: 0;
+        width: 100%;
+        padding: 0 10px;
+      }
+
+      .m-modify-chip {
+        display: none !important;
+      }
+
+      .search-strip-inner > .s-field:nth-of-type(2) {
+        grid-column: 1 / 2;
+      }
+
+      .search-strip-inner > .s-field:nth-of-type(3) {
+        grid-column: 2 / 3;
+      }
+
+      .search-strip-inner > .s-field:nth-of-type(4),
+      .search-strip-inner > div:last-child {
+        grid-column: 1 / -1;
+      }
+
+      .search-strip-inner .s-submit {
+        width: 100%;
+        height: 40px;
+        font-size: 13px;
         border-radius: 4px;
       }
 
@@ -2100,15 +2082,16 @@
         border-top: 1px solid #DCE3DF;
         padding: 11px 13px;
         background: #FCFDFC;
-        align-items: center;
-        justify-content: space-between;
-        flex-direction: row;
-        gap: 10px;
+        align-items: flex-start;
+        justify-content: flex-start;
+        flex-direction: column;
+        gap: 6px;
         text-align: left;
       }
 
       .card-pricing .urgency-tag {
-        display: none;
+        display: inline-block;
+        font-size: 10.5px;
       }
 
       .card-pricing > div {
@@ -2158,7 +2141,11 @@
       }
 
       .hotel-card-grid .badge-prop-type {
-        display: none;
+        display: inline-block;
+        font-size: 8.5px;
+        padding: 2px 5px;
+        bottom: 6px;
+        left: 6px;
       }
 
       .hotel-card-grid .heart-btn {
@@ -2190,7 +2177,15 @@
       }
 
       .hotel-card-grid .amenity-pills {
-        display: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 3px;
+        margin-bottom: 6px;
+      }
+
+      .hotel-card-grid .a-pill {
+        font-size: 9px;
+        padding: 2px 5px;
       }
 
       .hotel-card-grid .grid-footer {
@@ -2216,12 +2211,58 @@
       }
 
       .footer {
-        padding: 24px 0 20px;
+        background: #102A20;
+        color: rgba(255, 255, 255, 0.85);
+        padding: 30px 0 24px;
       }
 
       .footer-grid {
-        grid-template-columns: minmax(0, 1fr);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         gap: 18px;
+        margin: 0;
+      }
+
+      .footer-grid > div:first-child,
+      .footer-grid > div:last-child {
+        grid-column: 1 / -1;
+      }
+
+      .footer-grid > div:nth-child(2),
+      .footer-grid > div:nth-child(3),
+      .footer-grid > div:last-child {
+        padding-top: 14px;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .footer-title {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #FFFFFF;
+        margin: 0 0 10px;
+      }
+
+      .footer-links {
+        gap: 7px;
+        font-size: 12px;
+      }
+
+      .footer-links button {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.82);
+        text-align: left;
+      }
+
+      .footer-bottom {
+        margin-top: 18px;
+        padding-top: 14px;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 4px;
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.72);
       }
     }
   </style>
