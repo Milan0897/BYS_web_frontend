@@ -2369,6 +2369,7 @@
     }
   </style>
   <script src="js/input-filters.js"></script>
+  <link rel="stylesheet" href="css/button-theme.css?v=1">
 </head>
 
 <body>
@@ -3239,6 +3240,9 @@
               const initials = (a.businessName || a.name || 'TA').split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase();
               const photo = a.photoPath && a.photoPath.trim() ? a.photoPath : 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E';
 
+              const ratedPkgs = mappedPackages.filter(function (p) { return Number(p.reviews || p.reviewCount || 0) > 0 && Number(p.rating || 0) > 0; });
+              const avgAgRating = ratedPkgs.length > 0 ? (ratedPkgs.reduce(function (s, p) { return s + Number(p.rating); }, 0) / ratedPkgs.length) : 0;
+              const totalAgReviews = ratedPkgs.reduce(function (s, p) { return s + Number(p.reviews || p.reviewCount || 0); }, 0);
               return {
                 id: 'agency-' + a.id,
                 backendId: a.id,
@@ -3246,8 +3250,8 @@
                 initials: initials || 'TA',
                 region: a.city || 'India',
                 regionsText: (a.city || 'India'),
-                rating: Number(a.rating) || 0,
-                expYears: 5,
+                rating: avgAgRating,
+                reviews: totalAgReviews,
                 pkgCount: mappedPackages.length,
                 startingPrice: minPrice,
                 image: photo,
@@ -3816,7 +3820,7 @@
             '<img src="' + h.image + '" alt="' + h.name + '" loading="lazy" onerror="this.style.display=\'none\'" />' +
             '<div class="partner-scrim"></div>' +
             '<span class="verified-badge"><span class="star-gold">✓</span> Verified Hotel</span>' +
-            '<span class="rating-chip"><span class="star-gold">★</span> ' + (h.rating > 0 ? Number(h.rating).toFixed(1) : 'New') + '</span>' +
+            '<span class="rating-chip">' + ((h.reviews > 0 && h.rating > 0) ? ('<span class="star-gold">★</span> ' + Number(h.rating).toFixed(1) + ' (' + h.reviews + ')') : 'New') + '</span>' +
             '</div>' +
             '<div class="partner-body">' +
             '<div class="listing-loc">' + h.city + ', ' + h.state + '</div>' +
@@ -3871,7 +3875,7 @@
             '</div>' +
             '<div class="partner-body">' +
             '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:6px;color:#111827;">' +
-            '<strong>' + (a.rating > 0 ? ('<span class="star-gold">★</span> ' + Number(a.rating).toFixed(1)) : '• New Agency') + '</strong>' +
+            '<strong>' + ((a.reviews > 0 && a.rating > 0) ? ('<span class="star-gold">★</span> ' + Number(a.rating).toFixed(1) + ' (' + a.reviews + ')') : '• New Agency') + '</strong>' +
             '<span style="color:#111827;font-weight:700;background:var(--pine-tint);padding:3px 10px;border-radius:99px;">' + (a.pkgCount > 0 ? (a.pkgCount + ' Packages') : 'Verified Operator') + '</span>' +
             '</div>' +
             '<div class="chip-row">' +

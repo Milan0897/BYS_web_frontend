@@ -1550,6 +1550,7 @@
     }
   </style>
   <script src="js/input-filters.js"></script>
+  <link rel="stylesheet" href="css/button-theme.css?v=1">
 </head>
 
 <body>
@@ -3413,6 +3414,9 @@
             const agencyPhoto = (typeof window.resolveBysImageUrl === 'function')
               ? window.resolveBysImageUrl(a.photoPath || a.imageUrl || (agencyTours[0] && agencyTours[0].imageUrl), fallbackPhoto)
               : fallbackPhoto;
+            const ratedAgTours = agencyTours.filter(function (t) { return Number(t.reviewCount || t.reviewsCount || 0) > 0 && Number(t.rating || 0) > 0; });
+            const avgAgRating = ratedAgTours.length > 0 ? (ratedAgTours.reduce(function (s, t) { return s + Number(t.rating); }, 0) / ratedAgTours.length) : 0;
+            const totalAgReviews = ratedAgTours.reduce(function (s, t) { return s + Number(t.reviewCount || t.reviewsCount || 0); }, 0);
             return {
               id: 'agency-live-' + a.id,
               backendId: a.id,
@@ -3433,8 +3437,8 @@
               pricePerPerson: 0,
               couplePrice: 0,
               groupPrice: 0,
-              rating: Number(a.rating) || 0,
-              reviews: Number(a.reviewCount || a.reviewsCount) || 0,
+              rating: avgAgRating,
+              reviews: totalAgReviews,
               maxSeats: 0,
               availableSeats: 0,
               foodDetails: '',

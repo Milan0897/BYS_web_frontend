@@ -1766,6 +1766,7 @@
     }
   </style>
   <script src="js/input-filters.js"></script>
+  <link rel="stylesheet" href="css/button-theme.css?v=1">
 </head>
 
 <body>
@@ -2289,7 +2290,7 @@
           type: 'Luxury Resort & Spa',
           priceINR: 510,
           origPriceINR: 650,
-          rating: 4.8,
+          rating: 0,
           reviews: 142,
           urgency: 'Verified Partner Hotel · Instant Confirmation',
           freeCancel: true,
@@ -2893,7 +2894,7 @@
           '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>' +
           h.city + ', ' + h.state +
           '</span>' +
-          '<span class="rating-pill-inline"><span class="star-gold">★</span> ' + h.rating.toFixed(1) + ' <span style="font-weight:500;color:var(--muted);">(' + h.reviews + ')</span></span>' +
+          ((h.reviews > 0 && h.rating > 0) ? ('<span class="rating-pill-inline"><span class="star-gold">★</span> ' + h.rating.toFixed(1) + ' <span style="font-weight:500;color:var(--muted);">(' + h.reviews + ')</span></span>') : '<span class="rating-pill-inline">• New</span>') +
           '</div>' +
           '<h3 class="hotel-name" onclick="openRoomsModal(\'' + h.id + '\')">' + h.name + '</h3>' +
           '<p class="landmark-line">' + h.landmark + '</p>' +
@@ -2938,7 +2939,7 @@
           '<div>' +
           '<div class="card-loc-row">' +
           '<span class="loc-text">' + h.city + ', ' + h.state + '</span>' +
-          '<span class="rating-pill-inline"><span class="star-gold">★</span> ' + h.rating.toFixed(1) + ' (' + h.reviews + ')</span>' +
+          ((h.reviews > 0 && h.rating > 0) ? ('<span class="rating-pill-inline"><span class="star-gold">★</span> ' + h.rating.toFixed(1) + ' (' + h.reviews + ')</span>') : '<span class="rating-pill-inline">• New</span>') +
           '</div>' +
           '<h3 class="hotel-name" style="font-size:19px;" onclick="openRoomsModal(\'' + h.id + '\')">' + h.name + '</h3>' +
           '<p class="landmark-line">' + h.landmark + '</p>' +
@@ -3721,7 +3722,7 @@
               type: h.categoryType || 'Luxury Resort & Spa',
               priceINR: minPrice,
               origPriceINR: Math.round(minPrice * 1.25),
-              rating: Number(h.rating) || 0,
+              rating: Number(h.reviewCount || h.reviewsCount || 0) > 0 ? (Number(h.rating) || 0) : 0,
               reviews: Number(h.reviewCount || h.reviewsCount || 0),
               urgency: 'Verified Partner Hotel · Instant Confirmation',
               freeCancel: true,

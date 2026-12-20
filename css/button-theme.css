@@ -1,0 +1,167 @@
+/* ========================================================================= */
+/* Bharat Yatra Sathi — Global Blue Button Theme Override                    */
+/* Changes all green/pine/teal primary action buttons across all web pages   */
+/* to modern Royal Blue (#0B66E4 / hover #0952B8).                           */
+/* ========================================================================= */
+
+:root {
+  --bys-btn-blue: #0B66E4;
+  --bys-btn-blue-hover: #0952B8;
+  --bys-btn-blue-tint: #EFF6FF;
+}
+
+/* 1. Custom CSS primary buttons across index, hotels, tours, detail, login */
+.btn-pine,
+.btn-primary,
+.service-btn,
+.book-cta,
+.book-room-btn,
+.search-btn,
+.btn-search,
+.btn-auth,
+.nav-cta,
+.btn-apply,
+.btn-confirm,
+.btn-pay,
+.btn-submit,
+.auth-btn,
+.auth-btn-sms,
+.auth-btn-wa,
+.btn-submit-primary,
+#btn-nav-auth.btn-pine,
+.page-btn.active,
+.tier-chip.active,
+.rating-pill.active,
+.view-btn.active,
+.toggle-btn.active,
+.view-toggle-btn.active,
+.sort-tab-btn.active,
+.filter-chip.active,
+.chip.active,
+.cat-pill.active,
+.tab-btn.active,
+.pill-btn.active,
+button[style*="background:#16382B"],
+button[style*="background: #16382B"],
+button[style*="background-color:#16382B"],
+button[style*="background-color: #16382B"],
+button[style*="background:#0B3B2C"],
+button[style*="background: #0B3B2C"],
+button[style*="background-color:#0B3B2C"],
+button[style*="background-color: #0B3B2C"],
+button[style*="background:#0F5C5C"],
+button[style*="background: #0F5C5C"],
+button[style*="background:#059669"],
+button[style*="background:#16A34A"],
+button[style*="background:#25D366"],
+a[style*="background:#16382B"],
+a[style*="background: #16382B"],
+a[style*="background:#0B3B2C"],
+a[style*="background: #0B3B2C"] {
+  background: var(--bys-btn-blue) !important;
+  background-color: var(--bys-btn-blue) !important;
+  border-color: var(--bys-btn-blue) !important;
+  color: #FFFFFF !important;
+}
+
+.btn-pine:hover,
+.btn-primary:hover,
+.service-btn:hover,
+.book-cta:hover,
+.book-room-btn:hover,
+.search-btn:hover,
+.btn-search:hover,
+.btn-auth:hover,
+.nav-cta:hover,
+.btn-apply:hover,
+.btn-confirm:hover,
+.btn-pay:hover,
+.btn-submit:hover,
+.auth-btn:hover,
+.auth-btn-sms:hover,
+.auth-btn-wa:hover,
+.btn-submit-primary:hover,
+#btn-nav-auth.btn-pine:hover,
+.page-btn:hover {
+  background: var(--bys-btn-blue-hover) !important;
+  background-color: var(--bys-btn-blue-hover) !important;
+  border-color: var(--bys-btn-blue-hover) !important;
+  color: #FFFFFF !important;
+}
+
+/* 2. Tailwind utility green/pine/teal buttons across checkout, profile, bookings, etc. */
+button.bg-pine,
+a.bg-pine,
+button.bg-teal-600,
+a.bg-teal-600,
+button.bg-teal-700,
+a.bg-teal-700,
+button.bg-teal-800,
+a.bg-teal-800,
+button.bg-emerald-600,
+a.bg-emerald-600,
+button.bg-emerald-700,
+a.bg-emerald-700,
+button.bg-emerald-800,
+a.bg-emerald-800,
+button.bg-green-600,
+a.bg-green-600,
+button.bg-green-700,
+a.bg-green-700,
+button[class*="bg-[#16382B]"],
+a[class*="bg-[#16382B]"],
+button[class*="bg-[#0B3B2C]"],
+a[class*="bg-[#0B3B2C]"],
+button[class*="bg-[#0F291F]"],
+a[class*="bg-[#0F291F]"],
+button[class*="bg-[#0d9488]"],
+a[class*="bg-[#0d9488]"],
+button[class*="bg-[#10B981]"],
+a[class*="bg-[#10B981]"] {
+  background-color: var(--bys-btn-blue) !important;
+  border-color: var(--bys-btn-blue) !important;
+  color: #FFFFFF !important;
+}
+
+button.bg-pine:hover,
+a.bg-pine:hover,
+button.bg-teal-600:hover,
+a.bg-teal-600:hover,
+button.bg-teal-700:hover,
+a.bg-teal-700:hover,
+button.bg-teal-800:hover,
+a.bg-teal-800:hover,
+button.bg-emerald-600:hover,
+a.bg-emerald-600:hover,
+button.bg-emerald-700:hover,
+a.bg-emerald-700:hover,
+button.bg-emerald-800:hover,
+a.bg-emerald-800:hover,
+button.bg-green-600:hover,
+a.bg-green-600:hover,
+button.bg-green-700:hover,
+a.bg-green-700:hover,
+button[class*="bg-[#16382B]"]:hover,
+a[class*="bg-[#16382B]"]:hover,
+button[class*="bg-[#0B3B2C]"]:hover,
+a[class*="bg-[#0B3B2C]"]:hover,
+button[class*="bg-[#0F291F]"]:hover,
+a[class*="bg-[#0F291F]"]:hover,
+button[class*="bg-[#0d9488]"]:hover,
+a[class*="bg-[#0d9488]"]:hover,
+button[class*="bg-[#10B981]"]:hover,
+a[class*="bg-[#10B981]"]:hover {
+  background-color: var(--bys-btn-blue-hover) !important;
+  border-color: var(--bys-btn-blue-hover) !important;
+  color: #FFFFFF !important;
+}
+
+/* Soft tinted action buttons (e.g. bg-teal-50) */
+button.bg-teal-50,
+a.bg-teal-50,
+button.bg-emerald-50,
+a.bg-emerald-50 {
+  background-color: var(--bys-btn-blue-tint) !important;
+  border-color: #BFDBFE !important;
+  color: var(--bys-btn-blue) !important;
+}
