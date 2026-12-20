@@ -1059,7 +1059,7 @@
           <!-- Transparent Bill Breakdown -->
           <div class="p-5 sm:p-6 border-b border-sage-border space-y-3 text-xs sm:text-[13px]">
             <div class="flex items-center justify-between gap-3">
-              <span id="roomChargeLabel" class="text-sage-muted font-medium">Room Charges (1 Day Saver)</span>
+              <span id="roomChargeLabel" class="text-sage-muted font-medium">Tour Package Charges</span>
               <span id="roomChargeVal" class="font-bold text-sage-ink tabular-nums">—</span>
             </div>
 
@@ -1107,57 +1107,55 @@
             </div>
 
             <div class="space-y-2" role="radiogroup" aria-label="Payment Methods">
-              <!-- Option 1: UPI -->
+              <!-- Option 1: Payment Gateway (Razorpay) -->
               <label data-payment="UPI"
                 class="payment-card is-selected flex items-start gap-3 p-3 border border-sage-border bg-white cursor-pointer">
                 <input type="radio" name="paymentMethod" value="UPI" checked class="sr-only" />
                 <span class="radio-ring mt-0.5"><span class="radio-dot"></span></span>
                 <div class="flex-1 min-w-0">
                   <div class="flex flex-wrap items-center justify-between gap-1.5">
-                    <span class="text-xs sm:text-sm font-bold text-sage-ink">UPI</span>
+                    <span class="text-xs sm:text-sm font-bold text-sage-ink">Payment Gateway (Razorpay)</span>
                     <span
                       class="px-2 py-0.5 rounded-full bg-emeraldBrand-tint text-emeraldBrand text-[10px] font-bold">
-                      Instant &bull; Zero Fee
+                      Secure
                     </span>
                   </div>
-                  <p class="text-[11.5px] text-sage-muted mt-0.5 mb-0">Google Pay, PhonePe, Paytm, BHIM</p>
+                  <p class="text-[11.5px] text-sage-muted mt-0.5 mb-0">UPI, GPay, PhonePe, Cards &amp; NetBanking</p>
                 </div>
               </label>
 
-              <!-- Option 2: Credit / Debit Cards -->
+              <!-- Option 2: Hidden legacy CARD option (handled inside Razorpay) -->
               <label data-payment="CARD"
-                class="payment-card flex items-start gap-3 p-3 border border-sage-border bg-white cursor-pointer">
+                class="payment-card hidden items-start gap-3 p-3 border border-sage-border bg-white cursor-pointer">
                 <input type="radio" name="paymentMethod" value="CARD" class="sr-only" />
                 <span class="radio-ring mt-0.5"><span class="radio-dot"></span></span>
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center justify-between gap-2">
                     <span class="text-xs sm:text-sm font-bold text-sage-ink">Credit / Debit Cards</span>
-                    <span class="text-[10px] font-bold text-sage-muted tracking-wider uppercase">Visa &bull; MC &bull; RuPay</span>
                   </div>
-                  <p class="text-[11.5px] text-sage-muted mt-0.5 mb-0">All major Indian &amp; international cards</p>
                 </div>
               </label>
 
-              <!-- Option 3: Pay on Spot / At Boarding -->
+              <!-- Option 3: Pay on Spot -->
               <label data-payment="SPOT"
                 class="payment-card flex items-start gap-3 p-3 border border-sage-border bg-white cursor-pointer">
                 <input type="radio" name="paymentMethod" value="SPOT" class="sr-only" />
                 <span class="radio-ring mt-0.5"><span class="radio-dot"></span></span>
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs sm:text-sm font-bold text-sage-ink">Pay on Spot / At Boarding</span>
+                    <span class="text-xs sm:text-sm font-bold text-sage-ink">Pay on Spot</span>
                     <span
                       class="px-2 py-0.5 rounded-full bg-gold-tint border border-gold-border text-gold-dark text-[10px] font-bold">
                       Flexible
                     </span>
                   </div>
-                  <p class="text-[11.5px] text-sage-muted mt-0.5 mb-0">Pay balance directly to tour coordinator at boarding</p>
+                  <p class="text-[11.5px] text-sage-muted mt-0.5 mb-0">Pay advance (if applicable) via Razorpay; balance at boarding</p>
                 </div>
               </label>
             </div>
-            <!-- DYNAMIC INTERACTIVE PAYMENT INPUT CONTAINER (4px sharp corner) -->
+            <!-- DYNAMIC INTERACTIVE PAYMENT INPUT CONTAINER (Hidden: Razorpay popup handles all methods) -->
             <div id="dynamicPaymentDetails"
-              class="rounded-[4px] border border-sage-border bg-white p-3.5 space-y-3">
+              class="hidden rounded-[4px] border border-sage-border bg-white p-3.5 space-y-3">
               <!-- UPI Details (Active by default: UPI ID + Dynamic 3-Tier QR Code) -->
               <div id="upiPaymentBox" class="space-y-3">
                 <div class="grid grid-cols-2 gap-1.5 p-1 rounded-[4px] bg-sage-bg border border-sage-border">
@@ -2848,25 +2846,13 @@
         if (!window.api || !window.api.requireLoginOrRedirect()) return;
         if (!validateForm()) return;
 
-        if ((state.paymentMethod === 'UPI' || state.paymentMethod === 'SPOT') && upiSubMode === 'id') {
-          const upiVal = (document.getElementById('upiIdInput')?.value || '').trim();
-          if (!/^[a-zA-Z0-9._-]{2,}@[a-zA-Z0-9]{2,}$/.test(upiVal)) {
-            showToast('Please enter a valid UPI ID (e.g. mobile@ybl or name@okaxis) or switch to Scan & Pay QR.', 'error');
-            return;
-          }
-        }
-        if ((state.paymentMethod === 'UPI' || state.paymentMethod === 'SPOT') && upiSubMode === 'qr' && !lockedQrBooking) {
-          await generateLiveUpiQr();
-          if (!lockedQrBooking) return;
-        }
-
         saveGuestProfile();
         state.isProcessing = true;
 
         els.confirmBookingBtn.disabled = true;
         els.mobileConfirmBtn.disabled = true;
-        const shortRoom = state.roomType || 'Room';
-        els.confirmBtnText.textContent = 'Securing ' + shortRoom + ' with Live Backend...';
+        const shortRoom = state.roomType || 'Tour';
+        els.confirmBtnText.textContent = 'Securing ' + shortRoom + ' & Opening Razorpay...';
         els.mobileConfirmText.textContent = 'Connecting...';
         els.confirmBtnArrow.classList.add('hidden');
 
@@ -2923,42 +2909,46 @@
         };
 
         try {
-          if ((state.paymentMethod === 'UPI' || state.paymentMethod === 'SPOT') && upiSubMode === 'id') {
-            const lockRes = await window.api.lockRoom(backendPayload);
-            if (!lockRes || !lockRes.success) {
-              throw new Error((lockRes && lockRes.message) || 'Room could not be locked for these dates.');
-            }
-          } else if (state.paymentMethod === 'CARD') {
-            const lockRes = await window.api.lockRoom(backendPayload);
-            if (!lockRes || !lockRes.success) {
-              throw new Error((lockRes && lockRes.message) || 'Room could not be locked for these dates.');
-            }
+          const needsRazorpay = !isSpot || (spotBreakdown.reqAdvance > 0);
+          const payableNow = isSpot ? spotBreakdown.reqAdvance : fare.grandTotal;
+          backendPayload.paymentMethod = isSpot ? 'PAY_ON_SPOT' : 'RAZORPAY';
+
+          const lockRes = await window.api.lockRoom(backendPayload);
+          if (!lockRes || !lockRes.success) {
+            throw new Error((lockRes && lockRes.message) || 'Tour seats could not be locked for these dates.');
+          }
+
+          if (needsRazorpay && payableNow > 0) {
             const orderRes = await window.api.createPaymentOrder({
-              amount: fare.grandTotal,
+              amount: payableNow,
               userId: userId,
               bookingId: (lockRes.data && lockRes.data.id) ? lockRes.data.id : 0,
-              paymentType: 'HOTEL_BOOKING'
+              paymentType: 'TOUR_BOOKING'
             });
             if (!orderRes || !orderRes.success || !orderRes.data) {
               throw new Error((orderRes && orderRes.message) || 'Unable to initialize Razorpay order.');
             }
             if (typeof Razorpay === 'undefined' || !orderRes.data.orderId) {
-              throw new Error('Payment gateway (Razorpay) could not be initialized. Please refresh or choose UPI.');
+              throw new Error('Payment gateway (Razorpay) could not be initialized. Please refresh and try again.');
             }
             await new Promise((resolve, reject) => {
               const rzp = new Razorpay({
                 key: orderRes.data.keyId,
-                amount: Math.round(fare.grandTotal * 100),
+                amount: Math.round(payableNow * 100),
                 currency: 'INR',
                 name: orderRes.data.merchantName || 'Bharat Yatra Sathi',
-                description: state.hotelName + ' — ' + state.roomType,
+                description: (isSpot ? 'Spot Advance: ' : 'Tour Booking: ') + state.hotelName + ' — ' + state.roomType,
                 order_id: orderRes.data.orderId,
                 prefill: { name: primaryName, email: els.guestEmail.value.trim(), contact: els.guestMobile.value.trim() },
                 handler: async function (resp) {
                   const vRes = await window.api.verifyPayment({
                     orderId: resp.razorpay_order_id,
                     paymentId: resp.razorpay_payment_id,
-                    signature: resp.razorpay_signature
+                    signature: resp.razorpay_signature,
+                    userId: userId,
+                    bookingId: (lockRes.data && lockRes.data.id) ? lockRes.data.id : 0,
+                    paymentType: 'TOUR_BOOKING',
+                    amount: payableNow
                   });
                   if (vRes && vRes.success) {
                     backendPayload.transactionId = resp.razorpay_payment_id;
@@ -2978,11 +2968,11 @@
             throw new Error((apiRes && apiRes.message) || 'Booking could not be confirmed on server.');
           }
           if (apiRes.data.id) {
-            bookingId = 'BYS-HB-2026' + apiRes.data.id;
+            bookingId = 'BYS-TR-2026' + apiRes.data.id;
           } else if (apiRes.data.bookingId) {
             bookingId = apiRes.data.bookingId;
           } else {
-            bookingId = 'BYS-HB-' + Date.now();
+            bookingId = 'BYS-TR-' + Date.now();
           }
         } catch (apiErr) {
           state.isProcessing = false;
