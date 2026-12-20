@@ -2510,9 +2510,9 @@
 
         if (totalPages <= 1) {
           pButtons.innerHTML = '';
-          pInfo.textContent = 'Showing all ' + filtered.length + ' tour packages';
+          pInfo.textContent = 'Showing all ' + filtered.length + (filtered.length === 1 ? ' verified tour agency' : ' verified tour agencies');
         } else {
-          pInfo.textContent = 'Page ' + state.page + ' of ' + totalPages + ' · ' + filtered.length + ' Total Tours';
+          pInfo.textContent = 'Page ' + state.page + ' of ' + totalPages + ' · ' + filtered.length + ' Verified Tour Agencies';
           let btnHtml = '';
           for (let p = 1; p <= totalPages; p++) {
             const active = p === state.page && !state.showAll ? 'active' : '';
@@ -2553,10 +2553,10 @@
             '</div>' +
             '</div>' +
             '<div class="card-pricing">' +
-            '<span class="urgency-tag">Verified Operator</span>' +
+            '<span class="urgency-tag">' + (t.packageCount > 0 ? (t.packageCount + (t.packageCount === 1 ? ' Active Package' : ' Active Packages')) : 'Verified Operator') + '</span>' +
             '<div style="width:100%;">' +
-            '<span class="price-sub" style="margin-bottom:10px;">Packages managed by agency</span>' +
-            '<button type="button" class="btn btn-pine btn-rect" style="width:100%;" onclick="window.location.href=\'' + agencyUrl + '\'">View Agency →</button>' +
+            '<span class="price-sub" style="margin-bottom:10px;">Registered Tour Operator</span>' +
+            '<button type="button" class="btn btn-pine btn-rect" style="width:100%;" onclick="window.location.href=\'' + agencyUrl + '\'">View Packages →</button>' +
             '</div>' +
             '</div>' +
             '</article>'
@@ -2647,8 +2647,8 @@
             '<p class="card-route" style="margin-bottom:8px;">' + (t.destination || '') + '</p>' +
             '</div>' +
             '<div class="card-pricing">' +
-            '<div><span class="price-sub" style="margin-bottom:0;">Verified Tour Agency</span></div>' +
-            '<button type="button" class="btn btn-pine btn-rect" onclick="window.location.href=\'' + agencyUrl + '\'">View Agency →</button>' +
+            '<div><span class="price-sub" style="margin-bottom:0;">' + (t.packageCount > 0 ? (t.packageCount + (t.packageCount === 1 ? ' Active Package' : ' Active Packages')) : 'Verified Tour Agency') + '</span></div>' +
+            '<button type="button" class="btn btn-pine btn-rect" onclick="window.location.href=\'' + agencyUrl + '\'">View Packages →</button>' +
             '</div>' +
             '</article>'
           );
@@ -3407,98 +3407,48 @@
           });
 
           console.log('[BYS Tours] Live backend synchronized! Agencies:', liveAgencies.length, 'Tours:', liveTours.length, 'Approved Tours:', approvedLiveTours.length);
-          const mapped = approvedLiveTours.map(function (t) {
-            const agency = liveAgencies.find(function (a) { return a.id === t.partnerId; }) || {
-              businessName: t.agencyName || 'Tour Agency',
-              city: '',
-              state: ''
-            };
-
-            let incs = [];
-            if (t.inclusions && typeof t.inclusions === 'string' && t.inclusions !== 'NULL') {
-              incs = t.inclusions.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
-            }
-
-            const photo = (typeof window.resolveBysImageUrl === 'function')
-              ? window.resolveBysImageUrl(t.imageUrl || (agency && agency.photoPath), 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E')
-              : ((t.imageUrl && t.imageUrl.trim() && t.imageUrl !== 'NULL') ? t.imageUrl.split(/;{2,}/)[0].trim() : 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E');
-
+          // Match Android App flow: Show ONLY Verified Tour Agencies (no price on agency cards).
+          // Clicking "View Packages ->" opens tour-detail.html?agencyId=<id> showing that agency's packages.
+          const mapped = liveAgencies.map(function (a) {
+            const agencyTours = approvedLiveTours.filter(function (t) { return Number(t.partnerId) === Number(a.id); });
+            const fallbackPhoto = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E';
+            const agencyPhoto = (typeof window.resolveBysImageUrl === 'function')
+              ? window.resolveBysImageUrl(a.photoPath || a.imageUrl || (agencyTours[0] && agencyTours[0].imageUrl), fallbackPhoto)
+              : fallbackPhoto;
             return {
-              id: 'tour-live-' + t.id,
-              backendId: t.id,
-              partnerId: t.partnerId,
-              isAgencyOnly: false,
-              agencyName: agency.businessName || t.agencyName || 'Tour Agency',
-              title: t.title || '',
-              destination: t.destination || '',
-              city: t.city || agency.city || '',
-              state: t.state || agency.state || '',
-              category: t.category || 'Tour Package',
-              durationDays: t.durationDays || 1,
-              durationText: t.durationText || (t.durationDays ? (t.durationDays + ' Days / ' + Math.max(1, t.durationDays - 1) + ' Nights') : ''),
-              transportMode: (t.transportMode && t.transportMode !== 'NULL') ? t.transportMode : '',
-              pickupAddress: (t.pickupAddress && t.pickupAddress !== 'NULL') ? t.pickupAddress : '',
-              routeItinerary: (t.routeItinerary && t.routeItinerary !== 'NULL') ? t.routeItinerary : '',
-              pricePerPerson: Number(t.pricePerPerson || t.price || 0),
-              couplePrice: Number(t.couplePrice || 0),
-              groupPrice: Number(t.groupPrice || 0),
-              rating: Number(t.rating) || 0,
-              reviews: Number(t.reviewCount) || 0,
-              maxSeats: t.maxSeats || 0,
-              availableSeats: t.availableSeats !== undefined ? t.availableSeats : 0,
-              foodDetails: (t.foodDetails && t.foodDetails !== 'NULL') ? t.foodDetails : '',
-              hotelName: (t.hotelName && t.hotelName !== 'NULL') ? t.hotelName : '',
-              hotelAddress: (t.hotelAddress && t.hotelAddress !== 'NULL') ? t.hotelAddress : '',
-              roomDetails: (t.roomDetails && t.roomDetails !== 'NULL') ? t.roomDetails : '',
-              inclusions: incs,
-              image: photo,
-              urgency: t.availableSeats ? (t.availableSeats + ' Seats Remaining') : '',
-              rawTour: t,
-              rawAgency: agency
+              id: 'agency-live-' + a.id,
+              backendId: a.id,
+              partnerId: a.id,
+              isAgencyOnly: true,
+              packageCount: agencyTours.length,
+              agencyName: a.businessName || a.name || 'Tour Agency',
+              title: a.businessName || a.name || 'Tour Agency',
+              destination: [a.city, a.state].filter(Boolean).join(', '),
+              city: a.city || '',
+              state: a.state || '',
+              category: a.categoryType || 'Tour Operator',
+              durationDays: 0,
+              durationText: '',
+              transportMode: '',
+              pickupAddress: '',
+              routeItinerary: '',
+              pricePerPerson: 0,
+              couplePrice: 0,
+              groupPrice: 0,
+              rating: Number(a.rating) || 0,
+              reviews: Number(a.reviewCount || a.reviewsCount) || 0,
+              maxSeats: 0,
+              availableSeats: 0,
+              foodDetails: '',
+              hotelName: '',
+              hotelAddress: '',
+              roomDetails: '',
+              inclusions: [],
+              image: agencyPhoto,
+              urgency: agencyTours.length > 0 ? (agencyTours.length + (agencyTours.length === 1 ? ' Active Package' : ' Active Packages')) : 'Verified Operator',
+              rawTour: null,
+              rawAgency: a
             };
-          });
-
-          // Include approved Tour Agencies that don't have published tour packages yet (NO price, NO demo details)
-          liveAgencies.forEach(function (a) {
-            const hasPackages = mapped.some(function (m) { return m.partnerId === a.id; });
-            if (!hasPackages) {
-              const agencyPhoto = (typeof window.resolveBysImageUrl === 'function')
-                ? window.resolveBysImageUrl(a.photoPath, 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E')
-                : 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E';
-              mapped.push({
-                id: 'agency-live-' + a.id,
-                backendId: a.id,
-                partnerId: a.id,
-                isAgencyOnly: true,
-                agencyName: a.businessName || 'Tour Agency',
-                title: a.businessName || 'Tour Agency',
-                destination: (a.city || '') + (a.state ? ', ' + a.state : ''),
-                city: a.city || '',
-                state: a.state || '',
-                category: a.categoryType || 'Tour Operator',
-                durationDays: 0,
-                durationText: '',
-                transportMode: '',
-                pickupAddress: '',
-                routeItinerary: '',
-                pricePerPerson: 0,
-                couplePrice: 0,
-                groupPrice: 0,
-                rating: Number(a.rating) || 0,
-                reviews: Number(a.reviewCount) || 0,
-                maxSeats: 0,
-                availableSeats: 0,
-                foodDetails: '',
-                hotelName: '',
-                hotelAddress: '',
-                roomDetails: '',
-                inclusions: [],
-                image: agencyPhoto,
-                urgency: '',
-                rawTour: null,
-                rawAgency: a
-              });
-            }
           });
 
           // Set ONLY real live tour packages from backend!

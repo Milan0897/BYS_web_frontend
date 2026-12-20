@@ -2294,7 +2294,7 @@
 
             '<div class="pkg-details">' +
             '<div class="meta-row">' +
-            '<span class="meta-rating">' + p.rating.toFixed(1) + ' <span class="star-gold">★</span></span>' +
+            '<span class="meta-rating">' + ((p.reviews > 0 && p.rating > 0) ? (p.rating.toFixed(1) + ' <span class="star-gold">★</span>') : 'New') + '</span>' +
             '<span class="meta-dep">Departs ' + p.depLabel + '</span>' +
             '<span class="meta-seats' + (isUrgent ? ' urgent' : '') + '">' + p.seatsLeft + ' seats left</span>' +
             '</div>' +
@@ -2367,7 +2367,7 @@
 
             '<div class="pkg-details">' +
             '<div class="meta-row">' +
-            '<span class="meta-rating">' + p.rating.toFixed(1) + ' <span class="star-gold">★</span></span>' +
+            '<span class="meta-rating">' + ((p.reviews > 0 && p.rating > 0) ? (p.rating.toFixed(1) + ' <span class="star-gold">★</span>') : 'New') + '</span>' +
             '<span class="meta-dep">Departs ' + p.depLabel + '</span>' +
             '<span class="meta-seats' + (isUrgent ? ' urgent' : '') + '">' + p.seatsLeft + ' seats left</span>' +
             '</div>' +
@@ -2435,7 +2435,7 @@
 
             '<div>' +
             '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">' +
-            '<span class="meta-rating">' + p.rating.toFixed(1) + ' <span class="star-gold">★</span></span>' +
+            '<span class="meta-rating">' + ((p.reviews > 0 && p.rating > 0) ? (p.rating.toFixed(1) + ' <span class="star-gold">★</span>') : 'New') + '</span>' +
             '<span class="meta-seats' + (p.seatsLeft <= 10 ? ' urgent' : '') + '">' + p.seatsLeft + ' seats left</span>' +
             '<span class="pill-verified">Tier: ' + (tier === 'deluxe' ? 'Deluxe' : 'Standard') + '</span>' +
             '</div>' +
@@ -3389,6 +3389,7 @@
                   dlxMrp: dlxMrp,
                   groupPrice: Number(t.groupPrice || 0),
                   rating: Number(t.rating) || 0,
+                  reviews: Number(t.reviewCount || t.reviewsCount) || 0,
                   inclusions: incList,
                   includedList: includedItems.length > 0 ? includedItems : ['Details will be confirmed by the tour operator.'],
                   excludedList: ['Personal expenses not listed in inclusions'],
