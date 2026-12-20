@@ -9,18 +9,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="css/app.css">
   <style>
     :root {
-      --pine: #0B3B2C;
-      --pine-hover: #134e3b;
-      --gold: #C5A880;
-      --canvas: #F8F9F8;
-      --ink: #1C2D27;
-      --muted: #556B62;
-      --border: #DDE5E0;
+      --pine: #16382B;
+      --pine-hover: #0F291F;
+      --gold: #C8A252;
+      --canvas: #F4F6F5;
+      --ink: #12211A;
+      --muted: #5E6B64;
+      --border: #DCE3DF;
     }
 
     * {
@@ -38,65 +38,60 @@
       flex-direction: column;
     }
 
-    /* Top Navigation Bar */
+    /* Top Navigation Bar (Matches Main Website) */
     .auth-nav {
-      height: 72px;
-      padding: 0 32px;
+      width: 100%;
+      height: 68px;
+      padding: 0 24px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       border-bottom: 1px solid var(--border);
       background: #FFFFFF;
     }
 
-    .auth-brand {
+    .auth-nav-inner {
+      width: 100%;
+      max-width: 1260px;
       display: flex;
       align-items: center;
-      gap: 12px;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .auth-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0;
       text-decoration: none;
     }
 
     .auth-brand-logo {
-      height: 38px;
+      height: 24px;
       width: auto;
-      max-width: 130px;
+      max-width: 210px;
       object-fit: contain;
-    }
-
-    .auth-brand-meta {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .auth-brand-name {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--pine);
-      letter-spacing: -0.01em;
-    }
-
-    .auth-brand-sub {
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--gold);
     }
 
     .auth-nav-link {
       font-size: 13px;
       font-weight: 600;
-      color: var(--muted);
+      color: var(--ink);
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: color 0.2s;
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      background: #FFFFFF;
+      transition: all 0.2s;
     }
 
     .auth-nav-link:hover {
+      border-color: var(--pine);
       color: var(--pine);
+      background: #ECF4F0;
     }
 
     /* Main Container */
@@ -108,14 +103,14 @@
       padding: 40px 20px;
     }
 
-    /* Luxury Auth Card */
+    /* Clean Flat Auth Card (Matches Website Design System) */
     .auth-card {
       width: 100%;
       max-width: 440px;
       background: #FFFFFF;
       border: 1px solid var(--border);
-      border-radius: 20px;
-      box-shadow: 0 20px 45px rgba(11, 59, 44, 0.08);
+      border-radius: 8px;
+      box-shadow: none;
       overflow: hidden;
     }
 
@@ -135,9 +130,9 @@
     }
 
     .auth-card-title {
-      font-family: 'Playfair Display', Georgia, serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       font-size: 24px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--ink);
       margin-bottom: 6px;
     }
@@ -383,17 +378,15 @@
 
   <!-- Top Navigation Bar -->
   <nav class="auth-nav">
-    <a href="index.html" class="auth-brand">
-      <img src="assets/bys_home_logo.png" alt="BYS" style="height:28px;width:auto;object-fit:contain;margin-right:7px;flex-shrink:0;"><img src="assets/logo.png" alt="Bharat Yatra Sathi" class="auth-brand-logo"
-        onerror="this.src='assets/taskbar_icon_48.png'">
-      <div class="auth-brand-meta">
-        <span class="auth-brand-name">Bharat Yatra Sathi</span>
-        <span class="auth-brand-sub">Curated Stays &bull; Heritage Tours</span>
-      </div>
-    </a>
-    <a href="index.html" class="auth-nav-link">
-      &larr; Back to Home
-    </a>
+    <div class="auth-nav-inner">
+      <a href="index.html" class="auth-brand">
+        <img src="assets/bys_home_logo.png" alt="BYS" style="height:28px;width:auto;object-fit:contain;margin-right:7px;flex-shrink:0;"><img src="assets/logo.png" alt="Bharat Yatra Sathi" class="auth-brand-logo"
+          onerror="this.src='assets/taskbar_icon_48.png'">
+      </a>
+      <a href="index.html" class="auth-nav-link">
+        &larr; Back to Home
+      </a>
+    </div>
   </nav>
 
   <!-- Main Luxury Auth Card -->
