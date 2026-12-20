@@ -2497,23 +2497,29 @@
         /* 9. BOOKING CHECKOUT MODAL (5% TOUR GST, COUPONS, TOKEN PAYMENT)     */
         /* ------------------------------------------------------------------- */
         window.openCheckoutModal = function (pkgId) {
-          const p = PACKAGES.find(function (x) { return x.id === pkgId; });
+          const p = PACKAGES.find(function (x) { return String(x.id) === String(pkgId); });
           if (!p) return;
-          const safeImg = (typeof p.image === 'string' && !p.image.startsWith('data:') && p.image.length < 300) ? p.image : 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27%3E%3Crect width=%27400%27 height=%27260%27 fill=%27%23F1F5F9%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2394A3B8%27 font-family=%27sans-serif%27 font-size=%2716%27%3EPhoto%20Unavailable%3C/text%3E%3C/svg%3E';
-          const unitPrice = (state.tiers[p.id] === 'group' && p.groupPrice > 0) ? p.groupPrice : (p.standardPrice || p.pricePerPerson || 0);
-          const depDate = state.departureDate || p.depISO || '';
+          const agObj = (typeof window !== 'undefined' && window.CURRENT_AGENCY) ? window.CURRENT_AGENCY : null;
+          const realImg = (typeof p.image === 'string' && p.image && !p.image.startsWith('data:')) ? p.image : '';
+          try { if (realImg) sessionStorage.setItem('bys_checkout_image', realImg); } catch (e) {}
+          const safeImg = (realImg && realImg.length < 300) ? realImg : '';
+          const selectedTier = (state.tiers && state.tiers[p.id]) || 'standard';
+          const unitPrice = (selectedTier === 'deluxe' && Number(p.dlxPrice) > 0)
+            ? Number(p.dlxPrice)
+            : Number(p.stdPrice || p.standardPrice || p.pricePerPerson || 0);
+          const depDate = p.depISO || state.departureDate || '';
           const url = 'tour-checkout.html?tourId=' + encodeURIComponent(p.backendId || p.id) +
-            '&partnerId=' + encodeURIComponent(p.partnerId || (CURRENT_AGENCY && CURRENT_AGENCY.id) || 0) +
-            '&agencyName=' + encodeURIComponent((CURRENT_AGENCY && CURRENT_AGENCY.name) || p.agencyName || 'Verified Tour Agency') +
-            '&destination=' + encodeURIComponent(p.destination || (CURRENT_AGENCY && CURRENT_AGENCY.city) || 'India') +
+            '&partnerId=' + encodeURIComponent(p.partnerId || (agObj && agObj.id) || paramAgencyId || 0) +
+            '&agencyName=' + encodeURIComponent((agObj && agObj.name) || p.agencyName || paramAgencyName || 'Tour Agency') +
+            '&destination=' + encodeURIComponent(p.destination || p.route || (agObj && agObj.city) || '') +
             '&title=' + encodeURIComponent(p.title || 'Tour Package') +
             '&duration=' + encodeURIComponent(p.durationText || p.duration || '') +
-            '&image=' + encodeURIComponent(safeImg) +
-            '&price=' + Number(p.standardPrice || unitPrice || 0) +
+            (safeImg ? '&image=' + encodeURIComponent(safeImg) : '') +
+            '&price=' + unitPrice +
             '&groupPrice=' + Number(p.groupPrice || 0) +
             '&adv=' + Number(p.advancePaymentAmount || 0) +
             '&depDate=' + encodeURIComponent(depDate) +
-            '&guests=1';
+            '&guests=' + encodeURIComponent(state.tripTravelers || state.travelers || 1);
           window.location.href = url;
           return;
 
@@ -3388,6 +3394,9 @@
                   dlxPrice: dlxPrice,
                   dlxMrp: dlxMrp,
                   groupPrice: Number(t.groupPrice || 0),
+                  advancePaymentAmount: Number(t.advancePaymentAmount || 0),
+                  destination: dest,
+                  backendId: t.id,
                   rating: Number(t.rating) || 0,
                   reviews: Number(t.reviewCount || t.reviewsCount) || 0,
                   inclusions: incList,
