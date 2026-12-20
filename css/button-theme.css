@@ -165,3 +165,44 @@ a.bg-emerald-50 {
   border-color: #BFDBFE !important;
   color: var(--bys-btn-blue) !important;
 }
+
+/* 3. Home hero banner tabs & checkout buttons that were still green/pine */
+.search-tab.active,
+.hero-tab.active,
+#confirmBookingBtn,
+#mobileConfirmBtn,
+#applyPromoBtn,
+#btnGenerateQr,
+button[id*="confirmBooking"],
+button[id*="mobileConfirm"],
+button[id*="applyPromo"],
+button.bg-gradient-to-r,
+button[class*="hover:bg-pine"]:hover {
+  background: var(--bys-btn-blue) !important;
+  background-color: var(--bys-btn-blue) !important;
+  background-image: none !important;
+  border-color: var(--bys-btn-blue) !important;
+  color: #FFFFFF !important;
+}
+
+#confirmBookingBtn:hover,
+#mobileConfirmBtn:hover,
+#applyPromoBtn:hover,
+.search-tab.active:hover {
+  background: var(--bys-btn-blue-hover) !important;
+  background-color: var(--bys-btn-blue-hover) !important;
+  border-color: var(--bys-btn-blue-hover) !important;
+  color: #FFFFFF !important;
+}
+
+/* Outlined pine action buttons on checkout (e.g. + Add Guest / + Add Address) */
+button.border-pine,
+a.border-pine {
+  border-color: var(--bys-btn-blue) !important;
+  color: var(--bys-btn-blue) !important;
+}
+
+button.border-pine:hover,
+a.border-pine:hover {
+  background-color: var(--bys-btn-blue-tint) !important;
+}
