@@ -1858,14 +1858,101 @@
       .pkg-card,
       .package-card,
       #packages-container article {
+        display: flex !important;
+        flex-direction: column !important;
+        grid-template-columns: none !important;
         border: 1px solid #000000 !important;
         border-radius: 10px !important;
         overflow: hidden;
       }
 
+      /* Keep image height full & crisp on mobile */
+      .pkg-card .pkg-media,
+      #packages-container article .pkg-media {
+        width: 100% !important;
+        height: 195px !important;
+        min-height: 195px !important;
+        max-height: 195px !important;
+      }
+
       #packages-container article img {
-        max-height: 195px;
+        width: 100%;
+        height: 100%;
         object-fit: cover;
+      }
+
+      /* Hide non-essential info on mobile cards (all shown in Details view) */
+      .pkg-card .badge-category,
+      .pkg-card .meta-dep,
+      .pkg-card .meta-seats,
+      .pkg-card .pkg-route,
+      .pkg-card .pkg-desc,
+      .pkg-card .inclusions-row,
+      .pkg-card .tier-switch,
+      .pkg-card .cancel-tag,
+      .pkg-card .price-subtotal {
+        display: none !important;
+      }
+
+      .pkg-card .pkg-details {
+        padding: 10px 12px 6px !important;
+        gap: 4px !important;
+      }
+
+      .pkg-card .meta-row {
+        margin: 0 !important;
+        gap: 6px !important;
+      }
+
+      .pkg-card .pkg-title {
+        font-size: 15px !important;
+        line-height: 1.25 !important;
+        margin: 0 !important;
+      }
+
+      .pkg-card .details-bottom-row {
+        padding-top: 2px !important;
+        margin: 0 !important;
+        justify-content: flex-start !important;
+      }
+
+      .pkg-card .itinerary-btn {
+        font-size: 11.5px !important;
+        padding: 0 !important;
+      }
+
+      .pkg-card .pkg-pricing {
+        border-left: none !important;
+        border-top: 1px dashed #E2EAE6 !important;
+        padding: 9px 12px !important;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 10px !important;
+        text-align: left !important;
+      }
+
+      .pkg-card .pricing-top {
+        display: inline-flex !important;
+        margin: 0 0 2px !important;
+      }
+
+      .pkg-card .price-now {
+        font-size: 18px !important;
+        line-height: 1.05 !important;
+      }
+
+      .pkg-card .price-per-label {
+        font-size: 10px !important;
+      }
+
+      .pkg-card .book-cta {
+        width: auto !important;
+        padding: 8px 14px !important;
+        font-size: 12px !important;
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
       }
 
       /* Dark-Pine 2-Col Mobile Footer */
