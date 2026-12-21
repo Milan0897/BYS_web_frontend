@@ -738,7 +738,7 @@
   </style>
   <script src="js/api.js"></script>
   <script src="js/gst-client.js"></script>
-  <script src="js/input-filters.js"></script>
+  <script src="js/input-filters.js?v=2"></script>
   <link rel="stylesheet" href="css/button-theme.css?v=2">
 </head>
 
@@ -1194,7 +1194,8 @@
           </div>
 
           <div class="flex flex-col sm:flex-row gap-2.5">
-            <input type="text" id="promoInput" placeholder="Enter promo code (e.g., SAVE20)"
+            <input type="text" id="promoInput" autocomplete="off" spellcheck="false" placeholder="Enter promo code"
+              style="user-select:text;-webkit-user-select:text;pointer-events:auto;"
               class="flex-1 h-10 uppercase tracking-wider rounded-[4px] border border-[#DCE5E0] bg-[#F9FBFA] px-3.5 text-xs sm:text-sm font-bold text-sage-ink placeholder:normal-case placeholder:tracking-normal placeholder:font-normal placeholder:text-sage-muted/65 focus:bg-white focus:border-pine focus:outline-none transition-all" />
             <button type="button" id="applyPromoBtn"
               class="h-10 px-6 rounded-[3px] bg-pine hover:bg-pine-hover text-white text-xs sm:text-sm font-bold transition-colors shrink-0 border-none cursor-pointer">
@@ -2617,16 +2618,20 @@
       }
 
       async function applyPromoCode(rawCode) {
-        const code = (rawCode || '').trim().toUpperCase();
+        const code = (rawCode || '').trim().toUpperCase().replace(/\s+/g, '');
         if (!code) {
           showToast('Please enter a promo code first.', 'warning');
           return;
         }
 
+        const currentFare = typeof calculateFare === 'function' ? calculateFare() : null;
         const pack = SAVER_PACKAGES[state.days];
-        const roomCharge = pack ? pack.price : state.days * BASE_RATE_PER_DAY;
-        const pId = Number(urlParams.get('partnerId') || 3);
+        const roomCharge = (currentFare && currentFare.roomCharge > 0)
+          ? Number(currentFare.roomCharge)
+          : (pack ? Number(pack.price) : Number(state.days * BASE_RATE_PER_DAY));
+        const pId = Number(urlParams.get('partnerId') || (state.hotel && state.hotel.partnerId) || 0);
 
+        // Try backend validation first; fall back to live loaded coupons on auth/network issues
         try {
           if (window.api && typeof window.api.validateCoupon === 'function') {
             const res = await window.api.validateCoupon(code, roomCharge, pId);
@@ -2641,28 +2646,36 @@
               renderAvailableCoupons();
               showToast(`Coupon ${code} applied! Saved ${formatINR(discAmount)}.`, 'success');
               return;
-            } else if (res && !res.success && res.message && !res.message.toLowerCase().includes('fetch') && !res.message.toLowerCase().includes('network')) {
-              showToast(res.message, 'warning');
-              return;
+            } else if (res && !res.success && res.message) {
+              const msgLow = res.message.toLowerCase();
+              const isAuthOrNet = msgLow.includes('authentication') || msgLow.includes('token') || msgLow.includes('unauthorized')
+                || msgLow.includes('fetch') || msgLow.includes('network') || msgLow.includes('access denied');
+              if (!isAuthOrNet) {
+                showToast(res.message, 'warning');
+                return;
+              }
             }
           }
         } catch (err) {
           console.warn('Backend validate coupon error:', err);
         }
 
-        const match = activeLoadedCoupons.find(c => c.couponCode.toUpperCase() === code);
+        const match = (activeLoadedCoupons || []).find(c => String(c.couponCode || '').trim().toUpperCase() === code);
         if (match) {
-          if (match.minBookingAmount > 0 && roomCharge < Number(match.minBookingAmount)) {
-            showToast(`${code} requires minimum room charges of ₹${Math.round(match.minBookingAmount)}.`, 'warning');
+          const minAmt = Number(match.minBookingAmount || 0);
+          if (minAmt > 0 && roomCharge < minAmt) {
+            showToast(`${code} requires minimum booking amount of ₹${Math.round(minAmt)} (current: ₹${Math.round(roomCharge)}).`, 'warning');
             return;
           }
           let savings = 0;
-          if (match.discountType === 'PERCENTAGE') {
-            savings = Math.round(roomCharge * (Number(match.discountValue) / 100));
-            if (match.maxDiscountLimit > 0) savings = Math.min(savings, Number(match.maxDiscountLimit));
+          if (String(match.discountType || '').toUpperCase() === 'PERCENTAGE') {
+            savings = Math.round(roomCharge * (Number(match.discountValue || 0) / 100));
+            const maxLim = Number(match.maxDiscountLimit || 0);
+            if (maxLim > 0) savings = Math.min(savings, maxLim);
           } else {
-            savings = Number(match.discountValue);
+            savings = Number(match.discountValue || 0);
           }
+          savings = Math.min(savings, roomCharge);
           state.promoCode = code;
           state.customDiscount = savings;
           els.promoInput.value = code;

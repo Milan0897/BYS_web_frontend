@@ -21,42 +21,47 @@
     const cls = (typeof el.className === 'string' ? el.className : '').toLowerCase();
     const ph = (el.getAttribute('placeholder') || '').toLowerCase();
     const key = id + ' ' + name + ' ' + cls;
+    const fieldKey = id + ' ' + name;
 
     // 1. OTP inputs (digits only, max 6)
-    if (key.includes('otp')) {
+    if (/(^|[-_\s])otp($|[-_\s])/.test(fieldKey) || fieldKey.includes('otpcode') || fieldKey.includes('otp_code')) {
       return { regex: /[^0-9]/g, max: 6, inputMode: 'numeric' };
     }
-    // 2. UPI ID must allow letters, numbers, @, ., -, _
-    if (key.includes('upi') || ph.includes('@ybl') || ph.includes('@okaxis')) {
+    // 2. Promo / Coupon code inputs (alphanumeric, hyphen, underscore only)
+    if (fieldKey.includes('promo') || fieldKey.includes('coupon')) {
+      return null;
+    }
+    // 3. UPI ID must allow letters, numbers, @, ., -, _
+    if (fieldKey.includes('upi') || ph.includes('@ybl') || ph.includes('@okaxis')) {
       return { regex: /\s/g, max: 100 };
     }
-    // 3. Email inputs (no spaces)
-    if (type === 'email' || key.includes('email')) {
+    // 4. Email inputs (no spaces)
+    if (type === 'email' || fieldKey.includes('email')) {
       return { regex: /\s/g, max: 120 };
     }
-    // 4. CVV
-    if (key.includes('cvv') || key.includes('cvc')) {
+    // 5. CVV
+    if (fieldKey.includes('cvv') || fieldKey.includes('cvc')) {
       return { regex: /[^0-9]/g, max: 4, inputMode: 'numeric' };
     }
-    // 5. Card number
-    if (key.includes('cardnumber') || key.includes('card-number') || key.includes('card_number')) {
+    // 6. Card number
+    if (fieldKey.includes('cardnumber') || fieldKey.includes('card-number') || fieldKey.includes('card_number')) {
       return { regex: /[^0-9 ]/g, max: 19, inputMode: 'numeric' };
     }
-    // 6. PIN / Pincode / Postal code (digits only, max 6)
-    if (key.includes('pincode') || key.includes('pin-code') || key.includes('pin_code') || key.includes('postal') || /(^|\s|[-_])pin($|\s|[-_])/.test(key) || ph.includes('pin code') || ph.includes('6-digit')) {
+    // 7. PIN / Pincode / Postal code (digits only, max 6)
+    if (fieldKey.includes('pincode') || fieldKey.includes('pin-code') || fieldKey.includes('pin_code') || fieldKey.includes('postal') || /(^|\s|[-_])pin($|\s|[-_])/.test(fieldKey) || ph.includes('pin code') || ph.includes('6-digit')) {
       return { regex: /[^0-9]/g, max: 6, inputMode: 'numeric' };
     }
-    // 7. Mobile / Phone inputs (digits only, max 10)
-    if (type === 'tel' || key.includes('mobile') || key.includes('phone') || key.includes('contact')) {
+    // 8. Mobile / Phone inputs (digits only, max 10)
+    if (type === 'tel' || fieldKey.includes('mobile') || fieldKey.includes('phone') || fieldKey.includes('contact')) {
       return { regex: /[^0-9]/g, max: 10, inputMode: 'numeric' };
     }
-    // 8. Age inputs (digits only, max 3)
-    if (key.includes('age') && !key.includes('package') && !key.includes('message') && !key.includes('image') && !key.includes('stage') && !key.includes('page')) {
+    // 9. Age inputs ONLY (strict word match on id/name/placeholder — never match Tailwind 'sage')
+    if (/(^|[-_\s])age($|[-_\s])/.test(fieldKey) || /^age\b/.test(ph.trim()) || cls.includes('guest-age')) {
       return { regex: /[^0-9]/g, max: 3, inputMode: 'numeric' };
     }
-    // 9. Traveler / Guest / Full / Owner Name fields (letters, spaces, ., ')
-    if ((key.includes('guest-name') || key.includes('guestname') || key.includes('fullname') || key.includes('full-name') || key.includes('ownername') || key.includes('travelername') || key.includes('traveler-name') || key.includes('profile-name'))
-        && !key.includes('hotel') && !key.includes('room') && !key.includes('agency') && !key.includes('tour') && !key.includes('city') && !key.includes('file')) {
+    // 10. Traveler / Guest / Full / Owner Name fields (letters, spaces, ., ')
+    if ((key.includes('guest-name') || key.includes('guestname') || fieldKey.includes('fullname') || fieldKey.includes('full-name') || fieldKey.includes('ownername') || fieldKey.includes('travelername') || fieldKey.includes('traveler-name') || fieldKey.includes('profile-name'))
+        && !fieldKey.includes('hotel') && !fieldKey.includes('room') && !fieldKey.includes('agency') && !fieldKey.includes('tour') && !fieldKey.includes('city') && !fieldKey.includes('file')) {
       return { regex: /[^a-zA-Z\s.']/g, max: 60 };
     }
     return null;
