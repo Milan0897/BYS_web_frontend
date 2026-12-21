@@ -565,6 +565,176 @@
         display: none !important;
       }
     }
+
+    /* ===================================================================== */
+    /* MOBILE-ONLY POLISH (<= 760px) — Desktop (> 760px) untouched           */
+    /* ===================================================================== */
+    @media (max-width: 760px) {
+      html, body {
+        max-width: 100%;
+        overflow-x: hidden;
+        background: #F8FAF9;
+      }
+
+      body {
+        padding-bottom: 82px !important;
+      }
+
+      .luxury-container {
+        width: 100%;
+        max-width: 100%;
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      /* 1. Sticky Compact Mobile Navbar (58px, single line) */
+      .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 60;
+        height: 58px;
+        background: #FFFFFF;
+        border-bottom: 1px solid #E2EAE6;
+        box-shadow: 0 2px 8px rgba(15, 41, 31, 0.08);
+      }
+
+      .navbar-inner {
+        height: 58px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        flex-wrap: nowrap;
+        overflow: hidden;
+      }
+
+      .brand {
+        flex: 1 1 auto;
+        min-width: 0;
+        display: inline-flex;
+        align-items: center;
+        overflow: hidden;
+        gap: 0;
+      }
+
+      .brand img:first-child {
+        height: 24px !important;
+        width: auto !important;
+        max-width: 28px !important;
+        margin-right: 5px !important;
+        flex-shrink: 0;
+      }
+
+      .brand img:last-child {
+        height: 20px !important;
+        width: auto !important;
+        max-width: 120px !important;
+        object-fit: contain;
+        flex-shrink: 1;
+        min-width: 0;
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+        flex-wrap: nowrap;
+      }
+
+      .nav-pill {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border-radius: 9999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .mobile-menu-btn {
+        width: 32px;
+        height: 32px;
+        border-radius: 9999px;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .mobile-nav-drawer {
+        top: 58px;
+      }
+
+      /* 2. Sharp Clean Mobile Cards & Compact Spacing */
+      .luxury-card {
+        border-radius: 5px !important;
+        box-shadow: 0 6px 20px -6px rgba(22, 56, 43, 0.08), 0 1px 4px rgba(22, 56, 43, 0.04);
+      }
+
+      .saver-card {
+        border-radius: 4px !important;
+        min-height: 92px;
+        padding: 11px !important;
+      }
+
+      .payment-card {
+        border-radius: 4px !important;
+        padding: 11px 12px !important;
+      }
+
+      .btn-luxury-pine {
+        border-radius: 4px !important;
+      }
+
+      /* 3. Sticky Bottom Mobile Checkout Bar */
+      .mobile-sticky-bar {
+        display: flex !important;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 45;
+        padding: 10px 14px;
+        background: #FFFFFF;
+        border-top: 1px solid #E2EAE6;
+        box-shadow: 0 -6px 20px rgba(22, 56, 43, 0.12);
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      #mobileGrandTotal {
+        font-size: 20px !important;
+      }
+
+      #mobileConfirmBtn {
+        height: 40px !important;
+        max-width: 195px !important;
+        font-size: 12.5px !important;
+        padding: 0 14px !important;
+        border-radius: 4px !important;
+      }
+
+      /* 4. Toast positioning on mobile */
+      #toastContainer {
+        top: 68px;
+        left: 14px;
+        right: 14px;
+      }
+
+      /* 5. Compact Dark-Pine Mobile Footer */
+      footer {
+        padding-top: 30px !important;
+        padding-bottom: 24px !important;
+        margin-top: 20px !important;
+      }
+
+      footer .grid {
+        gap: 18px !important;
+      }
+    }
   </style>
   <script src="js/api.js"></script>
   <script src="js/gst-client.js"></script>
