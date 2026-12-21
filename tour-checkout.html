@@ -565,6 +565,175 @@
         display: none !important;
       }
     }
+    /* ===================================================================== */
+    /* MOBILE-ONLY POLISH (<= 760px) — Desktop (> 760px) untouched           */
+    /* ===================================================================== */
+    @media (max-width: 760px) {
+      html, body {
+        max-width: 100%;
+        overflow-x: hidden;
+        background: #F8FAF9;
+      }
+
+      body {
+        padding-bottom: 82px !important;
+      }
+
+      .luxury-container {
+        width: 100%;
+        max-width: 100%;
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 60;
+        height: 58px;
+        background: #FFFFFF;
+        border-bottom: 1px solid #E2EAE6;
+        box-shadow: 0 2px 8px rgba(15, 41, 31, 0.08);
+      }
+
+      .navbar-inner {
+        height: 58px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        flex-wrap: nowrap;
+        overflow: hidden;
+      }
+
+      .brand {
+        flex: 1 1 auto;
+        min-width: 0;
+        display: inline-flex;
+        align-items: center;
+        overflow: hidden;
+      }
+
+      .brand img:first-child {
+        height: 24px !important;
+        max-width: 28px !important;
+        margin-right: 5px !important;
+        flex-shrink: 0;
+      }
+
+      .brand img:last-child {
+        height: 20px !important;
+        max-width: 120px !important;
+        object-fit: contain;
+      }
+
+      .nav-actions {
+        gap: 6px;
+        flex-shrink: 0;
+        flex-wrap: nowrap;
+      }
+
+      .nav-pill,
+      .mobile-menu-btn {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border-radius: 9999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .mobile-nav-drawer {
+        top: 58px;
+      }
+
+      .luxury-card {
+        border-radius: 5px !important;
+      }
+
+      .saver-card,
+      .payment-card,
+      .btn-luxury-pine {
+        border-radius: 4px !important;
+      }
+
+      .mobile-sticky-bar {
+        display: flex !important;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 45;
+        padding: 10px 14px;
+        background: #FFFFFF;
+        border-top: 1px solid #E2EAE6;
+        box-shadow: 0 -6px 20px rgba(22, 56, 43, 0.12);
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      #mobileGrandTotal {
+        font-size: 20px !important;
+      }
+
+      #mobileConfirmBtn {
+        height: 40px !important;
+        max-width: 195px !important;
+        font-size: 12.5px !important;
+        padding: 0 14px !important;
+      }
+
+      /* Dark-Pine 2-Col Mobile Footer */
+      footer {
+        padding-top: 30px !important;
+        padding-bottom: 24px !important;
+        margin-top: 20px !important;
+      }
+
+      footer .grid {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+        gap: 0 18px !important;
+        padding-bottom: 0 !important;
+        border-bottom: none !important;
+      }
+
+      footer .grid > div:first-child {
+        grid-column: 1 / -1;
+        padding-bottom: 16px;
+      }
+
+      footer .grid > div:nth-child(2),
+      footer .grid > div:nth-child(3) {
+        padding: 16px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      footer .grid > div:last-child {
+        grid-column: 1 / -1;
+        padding: 16px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      footer h4 {
+        font-size: 12.5px !important;
+        margin-bottom: 10px !important;
+      }
+
+      footer ul {
+        font-size: 12px !important;
+      }
+
+      footer > .luxury-container > div:last-child {
+        padding-top: 14px !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        text-align: center;
+        font-size: 11px !important;
+      }
+    }
   </style>
   <script src="js/api.js?v=2"></script>
   <script src="js/gst-client.js"></script>
@@ -3345,9 +3514,8 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-white/15">
         <div>
           <a href="index.html" class="brand flex items-center mb-3.5 no-underline">
-            <img src="assets/logo_footer.png" alt="Bharat Yatra Sathi"
-              class="h-9 w-auto max-w-[210px] object-contain bg-transparent border-none shadow-none"
-              onerror="this.src='assets/logo.png'">
+            <img src="assets/bys_home_logo.png" alt="Bharat Yatra Sathi"
+              style="height:38px;width:auto;max-width:120px;object-fit:contain;background:#FFFFFF;padding:4px 8px;border-radius:8px;">
           </a>
           <p class="text-[13px] text-white/85 leading-relaxed m-0">
             Curated partner hotels, Himalayan lodges, royal havelis, and coastal villas across India with direct
