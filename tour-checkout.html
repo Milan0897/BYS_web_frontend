@@ -923,31 +923,33 @@
               <div class="flex items-center justify-between gap-2 mb-1">
                 <label for="checkInDate"
                   class="text-[10.5px] font-bold uppercase tracking-wider text-sage-secondary">Departure Date</label>
-                <span class="px-2 py-0.5 rounded-[3px] bg-pine-light text-pine text-[10.5px] font-bold">Scheduled</span>
+                <span id="depDateBadge" class="px-2 py-0.5 rounded-[3px] bg-pine-light text-pine text-[10.5px] font-bold">Scheduled</span>
               </div>
               <input type="date" id="checkInDate"
                 class="w-full h-9 bg-transparent text-[14px] font-bold text-sage-ink focus:outline-none cursor-pointer tabular-nums" />
+              <div id="tourDepDatesChips" class="hidden flex-wrap gap-1.5 mt-2"></div>
               <p id="checkInReadable" class="text-xs font-medium text-sage-muted mt-1 m-0">—</p>
             </div>
 
-            <!-- Boarding / Duration Summary (Hidden Check-Out Box kept for DOM compatibility) -->
+            <!-- Auto-Calculated Locked Return Date Box -->
             <div
-              class="rounded-[4px] border border-[#DCE5E0] bg-[#F9FBFA] p-3.5 focus-within:bg-white focus-within:border-pine transition-all">
+              class="rounded-[4px] border border-[#DCE5E0] bg-[#F1F5F3] p-3.5 transition-all">
               <div class="flex items-center justify-between gap-2 mb-1">
                 <label for="checkOutDate"
-                  class="text-[10.5px] font-bold uppercase tracking-wider text-sage-secondary">Return / Duration</label>
-                <span class="px-2 py-0.5 rounded-[3px] bg-pine-light text-pine text-[10.5px] font-bold">Scheduled</span>
+                  class="text-[10.5px] font-bold uppercase tracking-wider text-sage-secondary">Return Date (Auto)</label>
+                <span id="retDateBadge" class="px-2 py-0.5 rounded-[3px] bg-slate-200 text-slate-700 text-[10.5px] font-bold">🔒 Locked</span>
               </div>
-              <input type="date" id="checkOutDate"
-                class="w-full h-9 bg-transparent text-[14px] font-bold text-sage-ink focus:outline-none cursor-pointer tabular-nums" />
+              <input type="date" id="checkOutDate" readonly disabled
+                class="w-full h-9 bg-transparent text-[14px] font-bold text-slate-600 focus:outline-none cursor-not-allowed tabular-nums" />
               <p id="checkOutReadable" class="text-xs font-medium text-sage-muted mt-1 m-0">—</p>
             </div>
           </div>
 
           <!-- 2-Column Stepper Row (4px sharp corners) -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <!-- Room Duration Stepper -->
+          <div class="grid grid-cols-1 gap-3.5">
+            <!-- Room Duration Stepper (hidden for fixed-duration tours, kept in DOM for compatibility) -->
             <div
+              style="display:none;"
               class="rounded-[4px] border border-[#DCE5E0] bg-[#F9FBFA] p-3.5 flex items-center justify-between gap-3">
               <div>
                 <p class="text-[10.5px] font-bold uppercase tracking-wider text-sage-secondary m-0">Room Duration</p>
@@ -2367,15 +2369,137 @@
         renderSavedAddresses();
       }
 
+      const tourDurationDays = Math.max(1, parseInt(urlParams.get('durationDays') || urlParams.get('duration') || '1', 10) || 1);
+      let liveTourDurationDays = tourDurationDays;
+      let tourAllowedDates = [];
+      let tourScheduleMode = 'DAILY'; // DAILY | SINGLE | MULTIPLE
+
+      function parseTourSchedule(rawDepartureDates, fallbackStartDate) {
+        const raw = String(rawDepartureDates || '').trim();
+        if (raw.toUpperCase().includes('DAILY')) {
+          tourAllowedDates = [];
+          tourScheduleMode = 'DAILY';
+          return;
+        }
+        const set = new Set();
+        raw.split(/[,;|\s]+/).forEach(tok => {
+          const t = tok.trim();
+          if (/^\d{4}-\d{2}-\d{2}$/.test(t)) set.add(t);
+        });
+        if (set.size === 0 && /^\d{4}-\d{2}-\d{2}$/.test(String(fallbackStartDate || '').trim())) {
+          set.add(String(fallbackStartDate).trim());
+        }
+        tourAllowedDates = Array.from(set).sort();
+        if (tourAllowedDates.length === 1) tourScheduleMode = 'SINGLE';
+        else if (tourAllowedDates.length >= 2) tourScheduleMode = 'MULTIPLE';
+        else tourScheduleMode = 'DAILY';
+      }
+
+      function applyTourScheduleUI() {
+        const depBadge = document.getElementById('depDateBadge');
+        const chipBox = document.getElementById('tourDepDatesChips');
+        const retInput = els.checkOutDate;
+        const depInput = els.checkInDate;
+
+        // Return date is ALWAYS auto-calculated & locked
+        if (retInput) {
+          retInput.readOnly = true;
+          retInput.disabled = true;
+        }
+
+        if (tourScheduleMode === 'SINGLE') {
+          const fixedIso = tourAllowedDates[0];
+          state.checkIn = parseISODate(fixedIso);
+          if (depInput) {
+            depInput.value = fixedIso;
+            depInput.readOnly = true;
+            depInput.disabled = true;
+            depInput.classList.add('cursor-not-allowed', 'text-slate-600');
+          }
+          if (depBadge) {
+            depBadge.textContent = '🔒 Fixed Date';
+            depBadge.className = 'px-2 py-0.5 rounded-[3px] bg-slate-200 text-slate-700 text-[10.5px] font-bold';
+          }
+          if (chipBox) chipBox.classList.add('hidden');
+        } else if (tourScheduleMode === 'MULTIPLE') {
+          const curIso = toISODate(state.checkIn);
+          if (!tourAllowedDates.includes(curIso)) {
+            state.checkIn = parseISODate(tourAllowedDates[0]);
+          }
+          if (depInput) {
+            depInput.readOnly = true;
+            depInput.disabled = true;
+            depInput.classList.add('hidden');
+          }
+          if (depBadge) {
+            depBadge.textContent = 'Choose Date';
+            depBadge.className = 'px-2 py-0.5 rounded-[3px] bg-blue-50 text-blue-700 text-[10.5px] font-bold';
+          }
+          if (chipBox) {
+            chipBox.classList.remove('hidden');
+            chipBox.classList.add('flex');
+            const selIso = toISODate(state.checkIn);
+            chipBox.innerHTML = tourAllowedDates.map(dIso => {
+              const active = dIso === selIso;
+              return `<button type="button" data-dep="${dIso}" class="px-2.5 py-1.5 rounded-[4px] border text-[11px] font-bold cursor-pointer ${active ? 'bg-pine text-white border-pine' : 'bg-white text-sage-ink border-sage-border hover:border-pine'}">${dIso}</button>`;
+            }).join('');
+            chipBox.querySelectorAll('button[data-dep]').forEach(btn => {
+              btn.addEventListener('click', () => {
+                state.checkIn = parseISODate(btn.dataset.dep);
+                applyTourScheduleUI();
+                renderUI();
+              });
+            });
+          }
+        } else {
+          // DAILY — customer can freely choose any future departure date
+          if (depInput) {
+            depInput.classList.remove('hidden', 'cursor-not-allowed', 'text-slate-600');
+            depInput.readOnly = false;
+            depInput.disabled = false;
+          }
+          if (depBadge) {
+            depBadge.textContent = 'Daily • Pick Date';
+            depBadge.className = 'px-2 py-0.5 rounded-[3px] bg-emerald-50 text-emerald-700 text-[10.5px] font-bold';
+          }
+          if (chipBox) chipBox.classList.add('hidden');
+        }
+      }
+
+      parseTourSchedule(urlParams.get('depDates') || '', urlParams.get('depDate') || '');
+
+      async function loadLiveTourScheduleFromBackend() {
+        try {
+          const pId = Number(urlParams.get('partnerId') || urlParams.get('agencyId') || 0);
+          const cleanTourId = String(urlParams.get('tourId') || '').replace(/\D/g, '');
+          if (window.api && typeof window.api.getTours === 'function') {
+            const res = await window.api.getTours(pId > 0 ? pId : null);
+            const list = (res && res.success && Array.isArray(res.data)) ? res.data : [];
+            const matched = list.find(t => String(t.id) === cleanTourId);
+            if (matched) {
+              const dur = Number(matched.durationDays || 0);
+              if (dur > 0) liveTourDurationDays = dur;
+              parseTourSchedule(matched.departureDates || '', matched.startDate || '');
+              applyTourScheduleUI();
+              renderUI();
+            }
+          }
+        } catch (e) {
+          console.warn('[BYS Tour Checkout] Schedule fetch note:', e);
+        }
+      }
+
       function renderUI() {
         const today = new Date();
         today.setHours(0, 0, 0, 0);
-        const checkOut = addDays(state.checkIn, state.days);
+        // Auto-calculate locked return date from departure date + tour duration days
+        const checkOut = addDays(state.checkIn, Math.max(0, liveTourDurationDays - 1));
 
         els.checkInDate.min = toISODate(today);
         els.checkInDate.value = toISODate(state.checkIn);
-        els.checkOutDate.min = toISODate(addDays(state.checkIn, 1));
         els.checkOutDate.value = toISODate(checkOut);
+        els.checkOutDate.readOnly = true;
+        els.checkOutDate.disabled = true;
 
         els.checkInReadable.textContent = formatReadableDate(state.checkIn);
         els.checkOutReadable.textContent = formatReadableDate(checkOut);
@@ -3290,6 +3414,10 @@
          11. EVENT LISTENERS
       ------------------------------------------------------------------- */
       els.checkInDate.addEventListener('change', (e) => {
+        if (tourScheduleMode === 'SINGLE' || tourScheduleMode === 'MULTIPLE') {
+          applyTourScheduleUI();
+          return;
+        }
         if (!e.target.value) return;
         const today = new Date();
         today.setHours(0, 0, 0, 0);
@@ -3299,13 +3427,10 @@
         verifyLiveRoomAvailability();
       });
 
-      els.checkOutDate.addEventListener('change', (e) => {
-        if (!e.target.value) return;
-        const selectedOut = parseISODate(e.target.value);
-        const diffDays = Math.round((selectedOut - state.checkIn) / (1000 * 60 * 60 * 24));
-        state.days = Math.min(14, Math.max(1, diffDays));
+      els.checkOutDate.addEventListener('change', () => {
+        // Return date is always auto-calculated & locked for tours
         renderUI();
-        verifyLiveRoomAvailability();
+        showToast('Return date is auto-calculated from tour duration and cannot be changed.', 'warning');
       });
 
       els.decreaseNights.addEventListener('click', () => {
@@ -3488,7 +3613,9 @@
       }
       document.title = 'Review & Booking — ' + state.hotelName + ' | Bharat Yatra Sathi';
 
+      applyTourScheduleUI();
       renderUI();
+      loadLiveTourScheduleFromBackend();
       fetchActiveBookingsAndCheck();
       loadHotelCoupons();
       loadLiveRoomAdvanceFromBackend();

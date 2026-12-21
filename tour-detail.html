@@ -2915,6 +2915,8 @@
             '&groupPrice=' + Number(p.groupPrice || 0) +
             '&adv=' + Number(p.advancePaymentAmount || 0) +
             '&depDate=' + encodeURIComponent(depDate) +
+            '&depDates=' + encodeURIComponent(p.departureDates || p.depISO || depDate || '') +
+            '&durationDays=' + encodeURIComponent(p.durationDays || (parseInt(String(p.duration || '1'), 10) || 1)) +
             '&guests=' + encodeURIComponent(state.tripTravelers || state.travelers || 1) +
             (window.__selectedAgencyCoupon ? ('&coupon=' + encodeURIComponent(window.__selectedAgencyCoupon)) : '');
           window.location.href = url;
