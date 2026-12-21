@@ -1881,17 +1881,28 @@
         object-fit: cover;
       }
 
-      /* Hide non-essential info on mobile cards (all shown in Details view) */
-      .pkg-card .badge-category,
-      .pkg-card .meta-dep,
-      .pkg-card .meta-seats,
-      .pkg-card .pkg-route,
+      /* Hide only bulky info on mobile cards (all shown in Details view) */
       .pkg-card .pkg-desc,
       .pkg-card .inclusions-row,
       .pkg-card .tier-switch,
       .pkg-card .cancel-tag,
       .pkg-card .price-subtotal {
         display: none !important;
+      }
+
+      .pkg-card .meta-row {
+        flex-wrap: wrap;
+        font-size: 10.5px !important;
+        margin: 0 !important;
+        gap: 6px !important;
+      }
+
+      .pkg-card .pkg-route {
+        font-size: 11px !important;
+        margin: 2px 0 0 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
       }
 
       .pkg-card .pkg-details {
