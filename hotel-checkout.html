@@ -2178,7 +2178,30 @@
 
         let discount = 0;
         if (state.promoCode) {
-          if (state.customDiscount !== undefined && state.customDiscount !== null) {
+          const _liveMatch = (typeof activeLoadedCoupons !== 'undefined' && Array.isArray(activeLoadedCoupons))
+            ? activeLoadedCoupons.find(c => String(c.couponCode || '').trim().toUpperCase() === state.promoCode)
+            : null;
+          if (_liveMatch) {
+            const _minAmt = Number(_liveMatch.minBookingAmount || 0);
+            if (_minAmt > 0 && roomCharge < _minAmt) {
+              const removedCode = state.promoCode;
+              state.promoCode = null;
+              state.customDiscount = null;
+              if (els.promoInput) els.promoInput.value = '';
+              showToast(`${removedCode} removed: minimum booking amount is ₹${Math.round(_minAmt)}.`, 'warning');
+            } else {
+              let _sav = 0;
+              if (String(_liveMatch.discountType || '').toUpperCase() === 'PERCENTAGE') {
+                _sav = Math.round(roomCharge * (Number(_liveMatch.discountValue || 0) / 100));
+                const _maxLim = Number(_liveMatch.maxDiscountLimit || 0);
+                if (_maxLim > 0) _sav = Math.min(_sav, _maxLim);
+              } else {
+                _sav = Number(_liveMatch.discountValue || 0);
+              }
+              discount = Math.min(roomCharge, _sav);
+              state.customDiscount = discount;
+            }
+          } else if (state.customDiscount !== undefined && state.customDiscount !== null) {
             discount = Math.min(roomCharge, state.customDiscount);
           } else if (PROMO_CODES[state.promoCode]) {
             const check = PROMO_CODES[state.promoCode].validate(roomCharge, state.days);
@@ -2592,7 +2615,8 @@
             ? (cp.discountValue + '% OFF')
             : ('Flat ₹' + Math.round(cp.discountValue) + ' OFF');
           const isApp = state.promoCode === cp.couponCode;
-          const desc = cp.description || `${badge} Special Offer`;
+          const minTxt = Number(cp.minBookingAmount || 0) > 0 ? ` • Min ₹${Math.round(cp.minBookingAmount)}` : '';
+          const desc = (cp.description || `${badge} Special Offer`) + minTxt;
           return `
           <button
             type="button"

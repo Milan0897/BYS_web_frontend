@@ -488,10 +488,10 @@ class ApiService {
     return { success: true, data: [] };
   }
 
-  async validateCoupon(code, amount, partnerId = 3) {
+  async validateCoupon(code, amount, partnerId = 0) {
     return this.request('/coupons/validate', {
       method: 'POST',
-      body: JSON.stringify({ couponCode: code, bookingAmount: amount, partnerId: partnerId })
+      body: JSON.stringify({ couponCode: code, bookingAmount: Number(amount) || 0, partnerId: Number(partnerId) || 0 })
     });
   }
 
