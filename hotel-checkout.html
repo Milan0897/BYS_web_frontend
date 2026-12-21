@@ -724,7 +724,7 @@
         right: 14px;
       }
 
-      /* 5. Compact Dark-Pine Mobile Footer */
+      /* 5. Compact Dark-Pine Mobile Footer (matching index/hotels/hotel-detail) */
       footer {
         padding-top: 30px !important;
         padding-bottom: 24px !important;
@@ -732,7 +732,44 @@
       }
 
       footer .grid {
-        gap: 18px !important;
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+        gap: 0 18px !important;
+        padding-bottom: 0 !important;
+        border-bottom: none !important;
+      }
+
+      footer .grid > div:first-child {
+        grid-column: 1 / -1;
+        padding-bottom: 16px;
+      }
+
+      footer .grid > div:nth-child(2),
+      footer .grid > div:nth-child(3) {
+        padding: 16px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      footer .grid > div:last-child {
+        grid-column: 1 / -1;
+        padding: 16px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      footer h4 {
+        font-size: 12.5px !important;
+        margin-bottom: 10px !important;
+      }
+
+      footer ul {
+        font-size: 12px !important;
+      }
+
+      footer > .luxury-container > div:last-child {
+        padding-top: 14px !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        text-align: center;
+        font-size: 11px !important;
       }
     }
   </style>
@@ -1195,10 +1232,10 @@
 
           <div class="flex flex-col sm:flex-row gap-2.5">
             <input type="text" id="promoInput" autocomplete="off" spellcheck="false" placeholder="Enter promo code"
-              style="user-select:text;-webkit-user-select:text;pointer-events:auto;"
-              class="flex-1 h-10 uppercase tracking-wider rounded-[4px] border border-[#DCE5E0] bg-[#F9FBFA] px-3.5 text-xs sm:text-sm font-bold text-sage-ink placeholder:normal-case placeholder:tracking-normal placeholder:font-normal placeholder:text-sage-muted/65 focus:bg-white focus:border-pine focus:outline-none transition-all" />
+              style="user-select:text;-webkit-user-select:text;pointer-events:auto;min-height:44px;"
+              class="w-full sm:flex-1 h-11 min-h-[44px] uppercase tracking-wider rounded-[4px] border border-[#DCE5E0] bg-[#F9FBFA] px-3.5 text-xs sm:text-sm font-bold text-sage-ink placeholder:normal-case placeholder:tracking-normal placeholder:font-normal placeholder:text-sage-muted/65 focus:bg-white focus:border-pine focus:outline-none transition-all" />
             <button type="button" id="applyPromoBtn"
-              class="h-10 px-6 rounded-[3px] bg-pine hover:bg-pine-hover text-white text-xs sm:text-sm font-bold transition-colors shrink-0 border-none cursor-pointer">
+              class="h-11 min-h-[44px] px-6 rounded-[3px] bg-pine hover:bg-pine-hover text-white text-xs sm:text-sm font-bold transition-colors shrink-0 border-none cursor-pointer">
               Apply
             </button>
           </div>
@@ -3515,9 +3552,8 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-white/15">
         <div>
           <a href="index.html" class="brand flex items-center mb-3.5 no-underline">
-            <img src="assets/logo_footer.png" alt="Bharat Yatra Sathi"
-              class="h-9 w-auto max-w-[210px] object-contain bg-transparent border-none shadow-none"
-              onerror="this.src='assets/logo.png'">
+            <img src="assets/bys_home_logo.png" alt="Bharat Yatra Sathi"
+              style="height:38px;width:auto;max-width:120px;object-fit:contain;background:#FFFFFF;padding:4px 8px;border-radius:8px;">
           </a>
           <p class="text-[13px] text-white/85 leading-relaxed m-0">
             Curated partner hotels, Himalayan lodges, royal havelis, and coastal villas across India with direct
