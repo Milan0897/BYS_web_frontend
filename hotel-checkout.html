@@ -736,7 +736,7 @@
       }
     }
   </style>
-  <script src="js/api.js"></script>
+  <script src="js/api.js?v=2"></script>
   <script src="js/gst-client.js"></script>
   <script src="js/input-filters.js?v=2"></script>
   <link rel="stylesheet" href="css/button-theme.css?v=2">
@@ -2178,12 +2178,15 @@
 
         let discount = 0;
         if (state.promoCode) {
+          const _srvGstPre = (window.bysGstClient && window.bysGstClient.getLastBreakdown) ? window.bysGstClient.getLastBreakdown() : null;
+          const _gstMatchPre = Boolean(_srvGstPre && Number(_srvGstPre.grandTotal) > 0 && Math.abs(Number(_srvGstPre.taxableValue || 0) - Number(roomCharge || 0)) < 0.5);
+          const _eligibleTotal = _gstMatchPre ? Math.max(roomCharge, Math.round(Number(_srvGstPre.grandTotal))) : roomCharge;
           const _liveMatch = (typeof activeLoadedCoupons !== 'undefined' && Array.isArray(activeLoadedCoupons))
             ? activeLoadedCoupons.find(c => String(c.couponCode || '').trim().toUpperCase() === state.promoCode)
             : null;
           if (_liveMatch) {
             const _minAmt = Number(_liveMatch.minBookingAmount || 0);
-            if (_minAmt > 0 && roomCharge < _minAmt) {
+            if (_minAmt > 0 && _eligibleTotal < _minAmt) {
               const removedCode = state.promoCode;
               state.promoCode = null;
               state.customDiscount = null;
@@ -2653,15 +2656,46 @@
         const roomCharge = (currentFare && currentFare.roomCharge > 0)
           ? Number(currentFare.roomCharge)
           : (pack ? Number(pack.price) : Number(state.days * BASE_RATE_PER_DAY));
+        const _srvGstPre = (window.bysGstClient && window.bysGstClient.getLastBreakdown) ? window.bysGstClient.getLastBreakdown() : null;
+        const _gstMatchPre = Boolean(_srvGstPre && Number(_srvGstPre.grandTotal) > 0 && Math.abs(Number(_srvGstPre.taxableValue || 0) - Number(roomCharge || 0)) < 0.5);
+        const _displayedPreTotal = _gstMatchPre ? Math.round(Number(_srvGstPre.grandTotal)) : roomCharge;
+        const eligibleAmount = Math.max(roomCharge, _displayedPreTotal);
         const pId = Number(urlParams.get('partnerId') || (state.hotel && state.hotel.partnerId) || 0);
 
-        // Try backend validation first; fall back to live loaded coupons on auth/network issues
+        // Try live loaded coupon check first when available so discount is always calculated on roomCharge (never GST)
+        const match = (activeLoadedCoupons || []).find(c => String(c.couponCode || '').trim().toUpperCase() === code);
+        if (match) {
+          const minAmt = Number(match.minBookingAmount || 0);
+          if (minAmt > 0 && eligibleAmount < minAmt) {
+            showToast(`${code} requires minimum booking amount of ₹${Math.round(minAmt)} (current total: ₹${Math.round(eligibleAmount)}).`, 'warning');
+            return;
+          }
+          let savings = 0;
+          if (String(match.discountType || '').toUpperCase() === 'PERCENTAGE') {
+            savings = Math.round(roomCharge * (Number(match.discountValue || 0) / 100));
+            const maxLim = Number(match.maxDiscountLimit || 0);
+            if (maxLim > 0) savings = Math.min(savings, maxLim);
+          } else {
+            savings = Number(match.discountValue || 0);
+          }
+          savings = Math.min(savings, roomCharge);
+          state.promoCode = code;
+          state.customDiscount = savings;
+          els.promoInput.value = code;
+
+          renderUI();
+          renderAvailableCoupons();
+          showToast(`Coupon ${code} applied! Saved ${formatINR(savings)}.`, 'success');
+          return;
+        }
+
+        // Try backend validation (supports platform seasonal offers & codes not preloaded)
         try {
           if (window.api && typeof window.api.validateCoupon === 'function') {
-            const res = await window.api.validateCoupon(code, roomCharge, pId);
+            const res = await window.api.validateCoupon(code, eligibleAmount, pId);
             if (res && res.success && res.data) {
               const d = res.data;
-              const discAmount = Number(d.discountAmount || d.discount || 0);
+              const discAmount = Math.min(roomCharge, Number(d.discountAmount || d.discount || 0));
               state.promoCode = code;
               state.customDiscount = discAmount;
               els.promoInput.value = code;
@@ -2682,32 +2716,6 @@
           }
         } catch (err) {
           console.warn('Backend validate coupon error:', err);
-        }
-
-        const match = (activeLoadedCoupons || []).find(c => String(c.couponCode || '').trim().toUpperCase() === code);
-        if (match) {
-          const minAmt = Number(match.minBookingAmount || 0);
-          if (minAmt > 0 && roomCharge < minAmt) {
-            showToast(`${code} requires minimum booking amount of ₹${Math.round(minAmt)} (current: ₹${Math.round(roomCharge)}).`, 'warning');
-            return;
-          }
-          let savings = 0;
-          if (String(match.discountType || '').toUpperCase() === 'PERCENTAGE') {
-            savings = Math.round(roomCharge * (Number(match.discountValue || 0) / 100));
-            const maxLim = Number(match.maxDiscountLimit || 0);
-            if (maxLim > 0) savings = Math.min(savings, maxLim);
-          } else {
-            savings = Number(match.discountValue || 0);
-          }
-          savings = Math.min(savings, roomCharge);
-          state.promoCode = code;
-          state.customDiscount = savings;
-          els.promoInput.value = code;
-
-          renderUI();
-          renderAvailableCoupons();
-          showToast(`Coupon ${code} applied! Saved ${formatINR(savings)}.`, 'success');
-          return;
         }
 
         if (PROMO_CODES[code]) {
