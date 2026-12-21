@@ -79,7 +79,8 @@ class ApiService {
   requireLoginOrRedirect(returnUrl = null) {
     if (this.isAuthenticated()) return true;
     if (typeof window !== 'undefined') {
-      const target = returnUrl || window.location.href;
+      const rel = (window.location.pathname.split('/').pop() || 'index.html') + window.location.search + window.location.hash;
+      const target = returnUrl || rel;
       window.location.href = 'login.html?redirect=' + encodeURIComponent(target);
     }
     return false;
@@ -158,12 +159,7 @@ class ApiService {
     const retryResult = await tryFetch(cloudBase, 45000);
     if (retryResult) return retryResult;
 
-    // 3. Fallback to local
-    if (!isLocal) {
-      const localResult = await tryFetch(localBase, 1500);
-      if (localResult) return localResult;
-    }
-
+    // Never send Bearer tokens to plaintext http://localhost:8080 from production origins
     return {
       success: false,
       message: 'Unable to reach backend server. Please check your internet connection.',

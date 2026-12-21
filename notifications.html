@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -34,71 +34,74 @@
   </header>
 
   <main class="max-w-2xl mx-auto px-4 pt-4 space-y-3" id="notificationsContainer">
-    
-    <!-- 1. Booking Confirmation Notification -->
-    <a href="bookings.html" class="app-card block p-4 bg-white border border-slate-200/80 rounded-2xl hover:border-teal-500 transition relative">
-      <div class="flex items-start gap-3.5">
-        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg flex-shrink-0">
-          🎉
-        </div>
-        <div class="flex-1 min-w-0">
-          <div class="flex items-center justify-between">
-            <h3 class="text-xs font-black text-slate-900 truncate">Booking #BYS-884920 Confirmed!</h3>
-            <span class="text-[10px] text-slate-400 font-medium">10m ago</span>
-          </div>
-          <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">
-            Your stay at Hotel Bharat Continental for Standard Non-AC Room 4 is confirmed. Check-in starts at 12:00 PM.
-          </p>
-        </div>
-        <span class="w-2 h-2 rounded-full bg-teal-600 flex-shrink-0 mt-1"></span>
-      </div>
-    </a>
-
-    <!-- 2. Host Message Notification -->
-    <a href="chat.html?bookingId=BYS-884920" class="app-card block p-4 bg-white border border-slate-200/80 rounded-2xl hover:border-teal-500 transition relative">
-      <div class="flex items-start gap-3.5">
-        <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center text-lg flex-shrink-0">
-          💬
-        </div>
-        <div class="flex-1 min-w-0">
-          <div class="flex items-center justify-between">
-            <h3 class="text-xs font-black text-slate-900 truncate">New Message from Hotel Bharat Host</h3>
-            <span class="text-[10px] text-slate-400 font-medium">2h ago</span>
-          </div>
-          <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">
-            "Namaste Milan! We have received your booking and look forward to welcoming you..."
-          </p>
-        </div>
-        <span class="w-2 h-2 rounded-full bg-teal-600 flex-shrink-0 mt-1"></span>
-      </div>
-    </a>
-
-    <!-- 3. Promotional Offer Notification -->
-    <a href="hotels.html" class="app-card block p-4 bg-white border border-slate-200/80 rounded-2xl hover:border-teal-500 transition relative">
-      <div class="flex items-start gap-3.5">
-        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg flex-shrink-0">
-          🎁
-        </div>
-        <div class="flex-1 min-w-0">
-          <div class="flex items-center justify-between">
-            <h3 class="text-xs font-black text-slate-900 truncate">Exclusive: Flat ₹500 OFF Your Next Trip</h3>
-            <span class="text-[10px] text-slate-400 font-medium">1d ago</span>
-          </div>
-          <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">
-            Apply promo coupon BYSFIRST on any hotel or tour package reservation to get an instant discount.
-          </p>
-        </div>
-      </div>
-    </a>
-
+    <div class="p-8 text-center bg-white border border-slate-200 rounded-2xl text-sm text-slate-500 font-semibold">
+      Loading notifications…
+    </div>
   </main>
 
+  <script src="js/api.js"></script>
   <script src="js/common.js"></script>
   <script>
-    function markAllAsRead() {
-      document.querySelectorAll('#notificationsContainer span.bg-teal-600').forEach(dot => dot.remove());
-      app.showToast('All notifications marked as read', 'success');
-    }
+    (function () {
+      function esc(v) {
+        return String(v == null ? '' : v)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+      async function loadNotifications() {
+        const container = document.getElementById('notificationsContainer');
+        if (!container) return;
+        const rawUser = localStorage.getItem('bys_user');
+        let userId = 0;
+        try {
+          const u = rawUser ? JSON.parse(rawUser) : null;
+          userId = Number((u && (u.id || u.userId)) || 0);
+        } catch (e) {}
+        if (!userId || !window.api || typeof window.api.getNotifications !== 'function') {
+          container.innerHTML = '<div class="p-8 text-center bg-white border border-slate-200 rounded-2xl">' +
+            '<p class="text-sm font-bold text-slate-800 m-0">No notifications yet</p>' +
+            '<p class="text-xs text-slate-500 mt-1 mb-0">Sign in to view your live booking updates and alerts.</p>' +
+            '</div>';
+          return;
+        }
+        try {
+          const res = await window.api.getNotifications(userId);
+          const list = (res && res.success && Array.isArray(res.data)) ? res.data : [];
+          if (!list.length) {
+            container.innerHTML = '<div class="p-8 text-center bg-white border border-slate-200 rounded-2xl">' +
+              '<p class="text-sm font-bold text-slate-800 m-0">No notifications yet</p>' +
+              '<p class="text-xs text-slate-500 mt-1 mb-0">Your real-time booking updates will appear here.</p>' +
+              '</div>';
+            return;
+          }
+          container.innerHTML = list.map(function (n) {
+            const unread = !n.isRead && !n.read;
+            const title = esc(n.title || 'Notification');
+            const msg = esc(n.message || n.body || '');
+            const time = esc(n.createdAt ? String(n.createdAt).slice(0, 16).replace('T', ' ') : '');
+            return '<div class="app-card block p-4 bg-white border border-slate-200/80 rounded-2xl">' +
+              '<div class="flex items-start gap-3.5">' +
+              '<div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center text-base font-bold flex-shrink-0">•</div>' +
+              '<div class="flex-1 min-w-0">' +
+              '<div class="flex items-center justify-between gap-2">' +
+              '<h3 class="text-xs font-black text-slate-900 truncate">' + title + '</h3>' +
+              '<span class="text-[10px] text-slate-400 font-medium flex-shrink-0">' + time + '</span>' +
+              '</div>' +
+              '<p class="text-xs text-slate-600 mt-0.5 leading-relaxed">' + msg + '</p>' +
+              '</div>' +
+              (unread ? '<span class="w-2 h-2 rounded-full bg-teal-600 flex-shrink-0 mt-1"></span>' : '') +
+              '</div></div>';
+          }).join('');
+        } catch (e) {
+          container.innerHTML = '<div class="p-8 text-center bg-white border border-slate-200 rounded-2xl text-xs text-slate-500">Unable to load notifications right now.</div>';
+        }
+      }
+      window.markAllAsRead = function () {
+        document.querySelectorAll('#notificationsContainer span.bg-teal-600').forEach(dot => dot.remove());
+        if (window.app && window.app.showToast) window.app.showToast('All notifications marked as read', 'success');
+      };
+      document.addEventListener('DOMContentLoaded', loadNotifications);
+    })();
   </script>
 </body>
 </html>

@@ -85,8 +85,19 @@
     return `${getBaseUrl()}gst/invoice/${invoiceId}/download`;
   }
 
+  function esc(v) {
+    return String(v == null ? '' : v)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
   async function fetchInvoicesByBooking(bookingId) {
-    const resp = await fetch(`${getBaseUrl()}gst/invoices?bookingId=${encodeURIComponent(bookingId)}`);
+    const headers = {};
+    try {
+      const tok = localStorage.getItem('bys_auth_token');
+      if (tok) headers['Authorization'] = 'Bearer ' + tok;
+    } catch (e) {}
+    const resp = await fetch(`${getBaseUrl()}gst/invoices?bookingId=${encodeURIComponent(bookingId)}`, { headers });
     const json = await resp.json();
     return (resp.ok && json && Array.isArray(json.data)) ? json.data : [];
   }
@@ -100,7 +111,7 @@
       card.style.cssText = 'margin-top:12px;padding:12px 14px;border:1px solid #bbf7d0;background:#f0fdf4;border-radius:12px;color:#0f172a;';
       containerEl.appendChild(card);
     }
-    const decl = data.invoiceDeclaration ? `<div style="font-size:11px;color:#065f46;margin-top:6px;">${data.invoiceDeclaration}</div>` : '';
+    const decl = data.invoiceDeclaration ? `<div style="font-size:11px;color:#065f46;margin-top:6px;">${esc(data.invoiceDeclaration)}</div>` : '';
     const review = data.adminReviewRequired ? `<div style="font-size:11px;color:#b45309;margin-top:4px;font-weight:600;">Note: Final tax classification pending Admin verification.</div>` : '';
     card.innerHTML = `<div style="font-size:12px;font-weight:800;color:#065f46;margin-bottom:6px;">Live GST &amp; Fare Breakdown (Backend Calculated)</div>${renderBreakdownHtml(data)}${decl}${review}`;
   }

@@ -2743,14 +2743,16 @@
           const isApp = state.promoCode === cp.couponCode;
           const minTxt = Number(cp.minBookingAmount || 0) > 0 ? ` • Min ₹${Math.round(cp.minBookingAmount)}` : '';
           const desc = (cp.description || `${badge} Special Offer`) + minTxt;
+          const safeCode = escapeHtml(cp.couponCode);
+          const safeDesc = escapeHtml(desc);
           return `
           <button
             type="button"
-            data-coupon="${cp.couponCode}"
+            data-coupon="${safeCode}"
             class="coupon-chip inline-flex items-center gap-2 px-3 py-2 border border-dashed ${isApp ? 'border-pine bg-pine-light ring-1 ring-pine' : 'border-pine/40 bg-[#F9FBFA]'} text-xs hover:border-pine hover:bg-pine-light transition-all cursor-pointer"
           >
-            <span class="font-bold text-pine tracking-wide text-xs">${cp.couponCode}</span>
-            <span class="text-sage-secondary font-medium">${desc}</span>
+            <span class="font-bold text-pine tracking-wide text-xs">${safeCode}</span>
+            <span class="text-sage-secondary font-medium">${safeDesc}</span>
           </button>
         `;
         }).join('');
