@@ -799,7 +799,7 @@
       flex-shrink: 0;
     }
 
-    .sort-tab-wrap + .sort-tab-wrap::before {
+    .sort-tab-wrap+.sort-tab-wrap::before {
       content: '';
       display: inline-block;
       width: 1px;
@@ -1704,7 +1704,7 @@
         grid-template-columns: minmax(0, 1fr);
       }
 
-      .directory-layout > * {
+      .directory-layout>* {
         min-width: 0;
         max-width: 100%;
       }
@@ -1736,7 +1736,9 @@
     }
 
     @media (max-width: 760px) {
-      html, body {
+
+      html,
+      body {
         max-width: 100%;
         overflow-x: hidden;
         background: #F4F6F5;
@@ -1795,7 +1797,7 @@
         justify-content: center;
       }
 
-      .nav-pill > span:not(.count-badge) {
+      .nav-pill>span:not(.count-badge) {
         display: none;
       }
 
@@ -1840,7 +1842,7 @@
         align-items: end;
       }
 
-      .search-strip-inner > .s-field {
+      .search-strip-inner>.s-field {
         min-width: 0;
         padding: 0;
         border: none;
@@ -1871,16 +1873,16 @@
         display: none !important;
       }
 
-      .search-strip-inner > .s-field:nth-of-type(2) {
+      .search-strip-inner>.s-field:nth-of-type(2) {
         grid-column: 1 / 2;
       }
 
-      .search-strip-inner > .s-field:nth-of-type(3) {
+      .search-strip-inner>.s-field:nth-of-type(3) {
         grid-column: 2 / 3;
       }
 
-      .search-strip-inner > .s-field:nth-of-type(4),
-      .search-strip-inner > div:last-child {
+      .search-strip-inner>.s-field:nth-of-type(4),
+      .search-strip-inner>div:last-child {
         grid-column: 1 / -1;
       }
 
@@ -2107,7 +2109,7 @@
         text-align: left;
       }
 
-      .card-pricing > div {
+      .card-pricing>div {
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -2209,14 +2211,14 @@
         margin: 0;
       }
 
-      .footer-grid > div:first-child,
-      .footer-grid > div:last-child {
+      .footer-grid>div:first-child,
+      .footer-grid>div:last-child {
         grid-column: 1 / -1;
       }
 
-      .footer-grid > div:nth-child(2),
-      .footer-grid > div:nth-child(3),
-      .footer-grid > div:last-child {
+      .footer-grid>div:nth-child(2),
+      .footer-grid>div:nth-child(3),
+      .footer-grid>div:last-child {
         padding-top: 14px;
         border-top: 1px solid rgba(255, 255, 255, 0.12);
       }
@@ -2265,7 +2267,9 @@
     <div class="container navbar-inner">
       <a href="index.html" class="brand"
         style="cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;">
-        <img src="assets/bys_home_logo.png" alt="BYS" style="height:28px;width:auto;object-fit:contain;margin-right:7px;flex-shrink:0;"><img src="assets/logo.png" alt="Bharat Yatra Sathi"
+        <img src="assets/bys_home_logo.png" alt="BYS"
+          style="height:28px;width:auto;object-fit:contain;margin-right:7px;flex-shrink:0;"><img src="assets/logo.png"
+          alt="Bharat Yatra Sathi"
           style="height:24px;width:auto;max-width:280px;object-fit:contain;border:none;border-radius:0;box-shadow:none;background:transparent;"
           onerror="this.src='assets/taskbar_icon_48.png'">
       </a>
@@ -2374,7 +2378,8 @@
         <h2 class="sidebar-title">Filter Hotels</h2>
         <div style="display:flex;align-items:center;gap:10px;">
           <button type="button" class="reset-link" onclick="resetAllFilters()">Reset All</button>
-          <button type="button" class="m-filter-close" onclick="closeMobileFilterSheet()" aria-label="Close filters">×</button>
+          <button type="button" class="m-filter-close" onclick="closeMobileFilterSheet()"
+            aria-label="Close filters">×</button>
         </div>
       </div>
 
@@ -2438,7 +2443,8 @@
 
       <div class="m-filter-sheet-footer">
         <button type="button" class="btn btn-outline" style="flex:1;" onclick="resetAllFilters()">Reset All</button>
-        <button type="button" class="btn btn-pine" style="flex:2;" onclick="closeMobileFilterSheet()">Apply Filters</button>
+        <button type="button" class="btn btn-pine" style="flex:2;" onclick="closeMobileFilterSheet()">Apply
+          Filters</button>
       </div>
     </aside>
     <div id="m-filter-backdrop" class="m-filter-backdrop" onclick="closeMobileFilterSheet()"></div>
@@ -2447,32 +2453,41 @@
     <section aria-label="Hotel Listings">
       <!-- Horizontal Sort Tab Strip (MakeMyTrip Style) -->
       <div class="sort-strip-bar" role="region" aria-label="Sort hotels">
-        <button type="button" class="sort-arrow-btn" onclick="scrollSortTabs(-180)" aria-label="Scroll sort options left">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <button type="button" class="sort-arrow-btn" onclick="scrollSortTabs(-180)"
+          aria-label="Scroll sort options left">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
             <polyline points="15 18 9 12 15 6"></polyline>
           </svg>
         </button>
 
         <div id="sort-tabs-scroll" class="sort-tabs-scroll" role="tablist">
           <div class="sort-tab-wrap">
-            <button type="button" class="sort-tab-btn active" data-sort="recommended" onclick="setSort('recommended')">Popularity</button>
+            <button type="button" class="sort-tab-btn active" data-sort="recommended"
+              onclick="setSort('recommended')">Popularity</button>
           </div>
           <div class="sort-tab-wrap">
-            <button type="button" class="sort-tab-btn" data-sort="price-asc" onclick="setSort('price-asc')">Price (Low to High)</button>
+            <button type="button" class="sort-tab-btn" data-sort="price-asc" onclick="setSort('price-asc')">Price (Low
+              to High)</button>
           </div>
           <div class="sort-tab-wrap">
-            <button type="button" class="sort-tab-btn" data-sort="price-desc" onclick="setSort('price-desc')">Price (High to Low)</button>
+            <button type="button" class="sort-tab-btn" data-sort="price-desc" onclick="setSort('price-desc')">Price
+              (High to Low)</button>
           </div>
           <div class="sort-tab-wrap">
-            <button type="button" class="sort-tab-btn" data-sort="rating-desc" onclick="setSort('rating-desc')">User Rating (Highest)</button>
+            <button type="button" class="sort-tab-btn" data-sort="rating-desc" onclick="setSort('rating-desc')">User
+              Rating (Highest)</button>
           </div>
           <div class="sort-tab-wrap">
-            <button type="button" class="sort-tab-btn" data-sort="best-rated" onclick="setSort('best-rated')">Lowest Price &amp; Best Rated</button>
+            <button type="button" class="sort-tab-btn" data-sort="best-rated" onclick="setSort('best-rated')">Lowest
+              Price &amp; Best Rated</button>
           </div>
         </div>
 
-        <button type="button" class="sort-arrow-btn" onclick="scrollSortTabs(180)" aria-label="Scroll sort options right">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <button type="button" class="sort-arrow-btn" onclick="scrollSortTabs(180)"
+          aria-label="Scroll sort options right">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
             <polyline points="9 18 15 12 9 6"></polyline>
           </svg>
         </button>
@@ -2499,27 +2514,27 @@
           </button>
 
           <div class="view-switcher" role="group" aria-label="View mode">
-          <button type="button" id="btn-view-list" class="view-btn active" onclick="setViewMode('list')"
-            title="List View" aria-label="List View">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <line x1="8" y1="6" x2="21" y2="6"></line>
-              <line x1="8" y1="12" x2="21" y2="12"></line>
-              <line x1="8" y1="18" x2="21" y2="18"></line>
-              <line x1="3" y1="6" x2="3.01" y2="6"></line>
-              <line x1="3" y1="12" x2="3.01" y2="12"></line>
-              <line x1="3" y1="18" x2="3.01" y2="18"></line>
-            </svg>
-          </button>
-          <button type="button" id="btn-view-grid" class="view-btn" onclick="setViewMode('grid')" title="Grid View"
-            aria-label="Grid View">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <rect x="3" y="3" width="7" height="7"></rect>
-              <rect x="14" y="3" width="7" height="7"></rect>
-              <rect x="14" y="14" width="7" height="7"></rect>
-              <rect x="3" y="14" width="7" height="7"></rect>
-            </svg>
-          </button>
-        </div>
+            <button type="button" id="btn-view-list" class="view-btn active" onclick="setViewMode('list')"
+              title="List View" aria-label="List View">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <line x1="8" y1="6" x2="21" y2="6"></line>
+                <line x1="8" y1="12" x2="21" y2="12"></line>
+                <line x1="8" y1="18" x2="21" y2="18"></line>
+                <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+              </svg>
+            </button>
+            <button type="button" id="btn-view-grid" class="view-btn" onclick="setViewMode('grid')" title="Grid View"
+              aria-label="Grid View">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -2546,7 +2561,8 @@
         <div>
           <a href="index.html" class="brand"
             style="margin-bottom:14px;text-decoration:none;display:flex;align-items:center;">
-            <img src="assets/bys_home_logo.png" alt="Bharat Yatra Sathi" style="height:38px;width:auto;max-width:120px;object-fit:contain;background:#FFFFFF;padding:4px 8px;border-radius:8px;">
+            <img src="assets/bys_home_logo.png" alt="Bharat Yatra Sathi"
+              style="height:38px;width:auto;max-width:120px;object-fit:contain;background:#FFFFFF;padding:4px 8px;border-radius:8px;">
           </a>
           <p style="font-size:12.5px;line-height:1.6;margin:0;color:rgba(255,255,255,0.72);">
             Curated partner hotels, Himalayan lodges, royal havelis, and coastal villas across India with direct tariffs
@@ -2624,7 +2640,8 @@
           <div id="chk-eyebrow"
             style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--pine);">
           </div>
-          <h3 id="chk-title" style="font-family:var(--font-sans);font-size:22px;font-weight:700;margin:2px 0 0 0;color:var(--ink);">
+          <h3 id="chk-title"
+            style="font-family:var(--font-sans);font-size:22px;font-weight:700;margin:2px 0 0 0;color:var(--ink);">
           </h3>
         </div>
         <button type="button" class="modal-close" onclick="closeCheckoutModal()" aria-label="Close">×</button>
@@ -2741,7 +2758,8 @@
     <aside class="drawer-panel">
       <div class="modal-head">
         <div>
-          <h3 id="drawer-title" style="font-family:var(--font-sans);font-size:20px;font-weight:700;margin:0;color:var(--ink);">My
+          <h3 id="drawer-title"
+            style="font-family:var(--font-sans);font-size:20px;font-weight:700;margin:0;color:var(--ink);">My
             Bookings</h3>
           <p id="drawer-sub" style="font-size:12px;color:var(--muted);margin:3px 0 0 0;">Your confirmed hotel
             reservations</p>

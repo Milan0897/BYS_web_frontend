@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -1966,6 +1966,15 @@
               </div>
             </section>
 
+            <!-- Compact Agency Coupon Offers Bar -->
+            <div id="cardAgencyCoupons" style="display:none;background:#FFFFFF;border:1px solid #DCE3DF;border-radius:8px;padding:8px 11px;margin-bottom:12px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                <span style="font-size:11.5px;font-weight:800;color:#111827;">% Available Offers</span>
+                <span style="font-size:9.5px;color:#64748B;font-weight:600;">Tap to copy</span>
+              </div>
+              <div id="agencyCouponsContainer" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+            </div>
+
             <!-- Tour Package Cards Container -->
             <section id="packages-container" aria-label="Tour packages catalog"></section>
           </main>
@@ -3585,6 +3594,39 @@
               if (tours[0] && tours[0].agencyName && !paramAgencyName) {
                 applyAgencyContext(tours[0].agencyName, '#BYS-A-' + (tours[0].partnerId || ''), 'Verified Tour Operator');
               }
+
+              (async function loadAgencyCoupons() {
+                const cPartnerId = Number(paramAgencyId || (tours[0] && tours[0].partnerId) || 0);
+                const cName = (tours[0] && tours[0].agencyName) || paramAgencyName || '';
+                const card = document.getElementById('cardAgencyCoupons');
+                const box = document.getElementById('agencyCouponsContainer');
+                if (!card || !box || !window.api || typeof window.api.getCoupons !== 'function') return;
+                try {
+                  const cRes = await window.api.getCoupons(cPartnerId, cName);
+                  const list = (cRes && cRes.success && Array.isArray(cRes.data)) ? cRes.data : [];
+                  if (!list.length) { card.style.display = 'none'; return; }
+                  card.style.display = 'block';
+                  box.innerHTML = list.map(function (cp) {
+                    const code = String(cp.couponCode || '').replace(/'/g, '');
+                    const badge = cp.discountType === 'PERCENTAGE'
+                      ? (cp.discountValue + '% OFF')
+                      : ('Flat ₹' + Math.round(cp.discountValue || 0) + ' OFF');
+                    const minTxt = cp.minBookingAmount > 0 ? ('Min ₹' + Math.round(cp.minBookingAmount)) : 'All packages';
+                    return (
+                      '<div onclick="navigator.clipboard&&navigator.clipboard.writeText(\'' + code + '\');if(window.showToast)showToast(\'Coupon ' + code + ' copied!\');" ' +
+                      'style="cursor:pointer;border:1px dashed #CBD5E1;border-radius:6px;padding:5px 8px;background:#F8FAFC;display:inline-flex;flex-direction:column;gap:1px;">' +
+                      '<div style="display:flex;align-items:center;gap:5px;">' +
+                      '<span style="font-size:11px;font-weight:800;color:#0284C7;">' + code + '</span>' +
+                      '<span style="font-size:9px;font-weight:700;color:#059669;background:#ECFDF5;border:1px solid #A7F3D0;padding:1px 5px;border-radius:999px;">' + badge + '</span>' +
+                      '</div>' +
+                      '<span style="font-size:9px;color:#64748B;">' + minTxt + '</span>' +
+                      '</div>'
+                    );
+                  }).join('');
+                } catch (e) {
+                  card.style.display = 'none';
+                }
+              })();
 
               renderPackages();
 

@@ -459,12 +459,14 @@ class ApiService {
     return this.request(`/bookings/room/${cleanId}/availability?checkIn=${encodeURIComponent(checkIn)}&checkOut=${encodeURIComponent(checkOut)}`);
   }
 
-  // Coupon Endpoints matching Android ApiClient.java
-  async getCouponsByPartner(partnerId = 3) {
-    return this.request(`/coupons/partner/${partnerId}`);
+  // Coupon Endpoints (public active coupons for travelers & guests)
+  async getCouponsByPartner(partnerId) {
+    if (!partnerId || Number(partnerId) <= 0) return { success: true, data: [] };
+    return this.request(`/coupons/public/partner/${encodeURIComponent(partnerId)}`);
   }
 
-  async getCouponsByHotel(hotelName = 'Hotel Bharat') {
+  async getCouponsByHotel(hotelName) {
+    if (!hotelName) return { success: true, data: [] };
     return this.request(`/coupons/hotel/${encodeURIComponent(hotelName)}`);
   }
 

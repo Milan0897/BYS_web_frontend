@@ -12,8 +12,7 @@
   <!-- Unified Modern Sans Typography: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
 
   <style>
@@ -1253,9 +1252,9 @@
     .hotel-offers-card {
       background: #FFFFFF;
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 18px;
-      margin-bottom: 18px;
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
       box-shadow: var(--shadow-card);
     }
 
@@ -1263,36 +1262,36 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      margin-bottom: 7px;
     }
 
     .hotel-offers-title-wrap {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
     }
 
     .hotel-offers-badge-icon {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 22px;
-      height: 22px;
+      width: 18px;
+      height: 18px;
       background: #ECFDF5;
       color: #059669;
       font-weight: 800;
-      font-size: 13px;
-      border-radius: 6px;
+      font-size: 11px;
+      border-radius: 4px;
     }
 
     .hotel-offers-title {
       font-weight: 800;
-      font-size: 13.5px;
+      font-size: 12px;
       color: #111827;
     }
 
     .hotel-offers-sub {
-      font-size: 11px;
+      font-size: 10px;
       color: var(--muted);
       font-weight: 600;
     }
@@ -1300,17 +1299,17 @@
     .hotel-offers-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 6px;
     }
 
     .hotel-coupon-ticket {
       background: #FFFFFF;
       border: 1px dashed #CBD5E1;
-      border-radius: 12px;
-      padding: 10px 14px;
+      border-radius: 6px;
+      padding: 5px 8px;
       display: inline-flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 2px;
       cursor: pointer;
       transition: all 0.2s ease;
     }
@@ -1770,7 +1769,7 @@
         gap: 4px;
       }
 
-      .nav-pill > span:first-of-type {
+      .nav-pill>span:first-of-type {
         display: none;
       }
 
@@ -1858,7 +1857,9 @@
     /* 11. MOBILE-ONLY POLISH (<= 760px) — Desktop (> 760px) untouched       */
     /* ===================================================================== */
     @media (max-width: 760px) {
-      html, body {
+
+      html,
+      body {
         max-width: 100%;
         overflow-x: hidden;
         background: #F8FAF9;
@@ -1935,7 +1936,7 @@
         flex-shrink: 0;
       }
 
-      .nav-pill > span:not(.count-badge) {
+      .nav-pill>span:not(.count-badge) {
         display: none;
       }
 
@@ -2270,18 +2271,18 @@
         border-bottom: none;
       }
 
-      .footer-grid > div:first-child {
+      .footer-grid>div:first-child {
         grid-column: 1 / -1;
         padding-bottom: 16px;
       }
 
-      .footer-grid > div:nth-child(2),
-      .footer-grid > div:nth-child(3) {
+      .footer-grid>div:nth-child(2),
+      .footer-grid>div:nth-child(3) {
         padding: 16px 0;
         border-top: 1px solid rgba(255, 255, 255, 0.12);
       }
 
-      .footer-grid > div:last-child {
+      .footer-grid>div:last-child {
         grid-column: 1 / -1;
         padding: 16px 0;
         border-top: 1px solid rgba(255, 255, 255, 0.12);
@@ -2321,6 +2322,7 @@
   <script src="js/input-filters.js"></script>
   <link rel="stylesheet" href="css/button-theme.css?v=2">
 </head>
+
 <body>
 
   <!-- =============================================================== -->
@@ -2329,7 +2331,9 @@
   <header class="navbar">
     <div class="container navbar-inner">
       <a href="index.html" class="brand">
-        <img src="assets/bys_home_logo.png" alt="BYS" style="height:28px;width:auto;object-fit:contain;margin-right:7px;flex-shrink:0;"><img src="assets/logo.png" alt="Bharat Yatra Sathi"
+        <img src="assets/bys_home_logo.png" alt="BYS"
+          style="height:28px;width:auto;object-fit:contain;margin-right:7px;flex-shrink:0;"><img src="assets/logo.png"
+          alt="Bharat Yatra Sathi"
           style="height:24px;width:auto;max-width:240px;object-fit:contain;border:none;border-radius:0;box-shadow:none;background:transparent;"
           onerror="this.src='assets/taskbar_icon_48.png'">
       </a>
@@ -2439,7 +2443,8 @@
           </div>
 
           <span id="nights-pill" style="display:none;" aria-hidden="true">1 Night</span>
-          <button type="button" id="btn-stay-search" class="btn btn-pine nights-pill" onclick="applyStaySearch()" style="cursor:pointer;gap:6px;">
+          <button type="button" id="btn-stay-search" class="btn btn-pine nights-pill" onclick="applyStaySearch()"
+            style="cursor:pointer;gap:6px;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -2469,23 +2474,31 @@
 
     <!-- Horizontal Filter & Sort Tab Strip -->
     <div class="sort-strip-bar">
-      <button type="button" class="strip-arrow-btn" onclick="scrollStripTabs(-180)" aria-label="Scroll left">&lsaquo;</button>
+      <button type="button" class="strip-arrow-btn" onclick="scrollStripTabs(-180)"
+        aria-label="Scroll left">&lsaquo;</button>
 
       <div id="room-strip-tabs" class="strip-tabs-scroll">
-        <button type="button" class="strip-tab-item active" data-stab="all" onclick="handleRoomStripTab('all', 'recommended', this)">All Rooms</button>
+        <button type="button" class="strip-tab-item active" data-stab="all"
+          onclick="handleRoomStripTab('all', 'recommended', this)">All Rooms</button>
         <span class="strip-divider"></span>
-        <button type="button" class="strip-tab-item" data-stab="standard" onclick="handleRoomStripTab('standard', 'recommended', this)">Standard Rooms</button>
+        <button type="button" class="strip-tab-item" data-stab="standard"
+          onclick="handleRoomStripTab('standard', 'recommended', this)">Standard Rooms</button>
         <span class="strip-divider"></span>
-        <button type="button" class="strip-tab-item" data-stab="free_cancel" onclick="handleRoomStripTab('free_cancel', 'recommended', this)">Free Cancellation</button>
+        <button type="button" class="strip-tab-item" data-stab="free_cancel"
+          onclick="handleRoomStripTab('free_cancel', 'recommended', this)">Free Cancellation</button>
         <span class="strip-divider"></span>
-        <button type="button" class="strip-tab-item" data-stab="price-asc" onclick="handleRoomStripTab('all', 'price-asc', this)">Price (Low to High)</button>
+        <button type="button" class="strip-tab-item" data-stab="price-asc"
+          onclick="handleRoomStripTab('all', 'price-asc', this)">Price (Low to High)</button>
         <span class="strip-divider"></span>
-        <button type="button" class="strip-tab-item" data-stab="price-desc" onclick="handleRoomStripTab('all', 'price-desc', this)">Price (High to Low)</button>
+        <button type="button" class="strip-tab-item" data-stab="price-desc"
+          onclick="handleRoomStripTab('all', 'price-desc', this)">Price (High to Low)</button>
         <span class="strip-divider"></span>
-        <button type="button" class="strip-tab-item" data-stab="size-desc" onclick="handleRoomStripTab('all', 'size-desc', this)">Largest Area</button>
+        <button type="button" class="strip-tab-item" data-stab="size-desc"
+          onclick="handleRoomStripTab('all', 'size-desc', this)">Largest Area</button>
       </div>
 
-      <button type="button" class="strip-arrow-btn" onclick="scrollStripTabs(180)" aria-label="Scroll right">&rsaquo;</button>
+      <button type="button" class="strip-arrow-btn" onclick="scrollStripTabs(180)"
+        aria-label="Scroll right">&rsaquo;</button>
     </div>
 
     <!-- Result Count & View Switcher Row -->
@@ -2493,8 +2506,8 @@
       <div id="result-count" class="result-count">Showing <span>0</span> of 0 rooms</div>
 
       <div class="view-toggle" role="group" aria-label="View layout">
-        <button type="button" id="btn-view-list" class="view-btn active" onclick="setViewMode('list')"
-          title="List View" aria-label="List View">
+        <button type="button" id="btn-view-list" class="view-btn active" onclick="setViewMode('list')" title="List View"
+          aria-label="List View">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <line x1="8" y1="6" x2="21" y2="6"></line>
             <line x1="8" y1="12" x2="21" y2="12"></line>
@@ -2528,7 +2541,8 @@
         <div>
           <a href="index.html" class="brand"
             style="margin-bottom:14px;text-decoration:none;display:flex;align-items:center;">
-            <img src="assets/bys_home_logo.png" alt="Bharat Yatra Sathi" style="height:38px;width:auto;max-width:120px;object-fit:contain;background:#FFFFFF;padding:4px 8px;border-radius:8px;">
+            <img src="assets/bys_home_logo.png" alt="Bharat Yatra Sathi"
+              style="height:38px;width:auto;max-width:120px;object-fit:contain;background:#FFFFFF;padding:4px 8px;border-radius:8px;">
           </a>
           <p style="font-size:13px;line-height:1.65;margin:0;color:rgba(255,255,255,0.85);">
             Curated partner hotels, Himalayan lodges, royal havelis, and coastal villas across India with direct tariffs
@@ -2588,7 +2602,8 @@
           <div id="chk-eyebrow"
             style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--pine);">
           </div>
-          <h3 id="chk-title" style="font-family:var(--font-sans);font-weight:800;font-size:21px;margin:2px 0 0 0;color:#111827;">
+          <h3 id="chk-title"
+            style="font-family:var(--font-sans);font-weight:800;font-size:21px;margin:2px 0 0 0;color:#111827;">
           </h3>
         </div>
         <button type="button" class="modal-close" onclick="closeCheckoutModal()" aria-label="Close">×</button>
@@ -2608,7 +2623,8 @@
           <div id="rd-eyebrow"
             style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--pine);line-height:1.4;display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
           </div>
-          <h3 id="rd-title" style="font-family:var(--font-sans);font-weight:800;font-size:21px;margin:2px 0 0 0;color:#111827;">
+          <h3 id="rd-title"
+            style="font-family:var(--font-sans);font-weight:800;font-size:21px;margin:2px 0 0 0;color:#111827;">
           </h3>
         </div>
         <button type="button" class="modal-close" onclick="closeRoomDetailsModal()" aria-label="Close">×</button>
@@ -2724,7 +2740,8 @@
     <aside class="drawer-panel">
       <div class="modal-head">
         <div>
-          <h3 id="drawer-title" style="font-family:var(--font-sans);font-weight:800;font-size:20px;margin:0;color:#111827;">My
+          <h3 id="drawer-title"
+            style="font-family:var(--font-sans);font-weight:800;font-size:20px;margin:0;color:#111827;">My
             Bookings</h3>
           <p id="drawer-sub" style="font-size:12px;color:var(--muted);margin:3px 0 0 0;">Your confirmed room
             reservations</p>
@@ -3480,12 +3497,12 @@
 
           return (
             '<div class="hotel-coupon-ticket' + (isSel ? ' active' : '') + '" onclick="selectHotelOffer(\'' + cp.couponCode + '\')">' +
-            '<div style="display:flex;align-items:center;gap:8px;">' +
-            '<span style="font-weight:800;font-size:12.5px;color:#0284C7;">' + cp.couponCode + '</span>' +
-            '<span style="background:#ECFDF5;border:1px solid #A7F3D0;color:#059669;font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;">' + badge + '</span>' +
-            '<button type="button" style="background:#F1F5F9;border:1px solid #CBD5E1;color:#475569;font-size:10px;font-weight:700;padding:2px 8px;border-radius:3px;cursor:pointer;" onclick="copyHotelOffer(\'' + cp.couponCode + '\', event)">Copy</button>' +
+            '<div style="display:flex;align-items:center;gap:5px;">' +
+            '<span style="font-weight:800;font-size:11px;color:#0284C7;">' + cp.couponCode + '</span>' +
+            '<span style="background:#ECFDF5;border:1px solid #A7F3D0;color:#059669;font-size:9px;font-weight:700;padding:1px 5px;border-radius:999px;">' + badge + '</span>' +
+            '<button type="button" style="background:#F1F5F9;border:1px solid #CBD5E1;color:#475569;font-size:9px;font-weight:700;padding:1px 6px;border-radius:3px;cursor:pointer;" onclick="copyHotelOffer(\'' + cp.couponCode + '\', event)">Copy</button>' +
             '</div>' +
-            '<div style="font-size:10.5px;color:#64748B;margin-top:2px;">' + sub + '</div>' +
+            '<div style="font-size:9.5px;color:#64748B;">' + sub + '</div>' +
             '</div>'
           );
         }).join('');
