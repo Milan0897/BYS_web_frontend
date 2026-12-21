@@ -2697,7 +2697,8 @@
             '&groupPrice=' + Number(p.groupPrice || 0) +
             '&adv=' + Number(p.advancePaymentAmount || 0) +
             '&depDate=' + encodeURIComponent(depDate) +
-            '&guests=' + encodeURIComponent(state.tripTravelers || state.travelers || 1);
+            '&guests=' + encodeURIComponent(state.tripTravelers || state.travelers || 1) +
+            (window.__selectedAgencyCoupon ? ('&coupon=' + encodeURIComponent(window.__selectedAgencyCoupon)) : '');
           window.location.href = url;
           return;
 
@@ -3613,7 +3614,7 @@
                       : ('Flat ₹' + Math.round(cp.discountValue || 0) + ' OFF');
                     const minTxt = cp.minBookingAmount > 0 ? ('Min ₹' + Math.round(cp.minBookingAmount)) : 'All packages';
                     return (
-                      '<div onclick="navigator.clipboard&&navigator.clipboard.writeText(\'' + code + '\');if(window.showToast)showToast(\'Coupon ' + code + ' copied!\');" ' +
+                      '<div onclick="window.__selectedAgencyCoupon=\'' + code + '\';navigator.clipboard&&navigator.clipboard.writeText(\'' + code + '\');if(window.showToast)showToast(\'Coupon ' + code + ' copied & selected!\');" ' +
                       'style="cursor:pointer;border:1px dashed #CBD5E1;border-radius:6px;padding:5px 8px;background:#F8FAFC;display:inline-flex;flex-direction:column;gap:1px;">' +
                       '<div style="display:flex;align-items:center;gap:5px;">' +
                       '<span style="font-size:11px;font-weight:800;color:#0284C7;">' + code + '</span>' +

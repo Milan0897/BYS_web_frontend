@@ -2420,8 +2420,8 @@
       async function loadHotelCoupons() {
         activeLoadedCoupons = [];
         try {
-          const pId = Number(urlParams.get('partnerId') || 0);
-          const hName = urlParams.get('hotelName') || state.hotelName || '';
+          const pId = Number(urlParams.get('partnerId') || urlParams.get('agencyId') || 0);
+          const hName = urlParams.get('agencyName') || urlParams.get('hotelName') || state.hotelName || '';
           if (window.api && typeof window.api.getCoupons === 'function') {
             const res = await window.api.getCoupons(pId, hName);
             if (res && res.success && Array.isArray(res.data)) {
