@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Disallow: /hotel-checkout.html
+Disallow: /tour-checkout.html
+Disallow: /booking-success.html
+Disallow: /bookings.html
+Disallow: /profile.html
+Disallow: /notifications.html
+Disallow: /invoice.html
+Disallow: /chat.html
+Disallow: /tracking.html
+
+Sitemap: https://bharatyatrasathi.com/sitemap.xml
