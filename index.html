@@ -4524,18 +4524,15 @@
             '<article class="partner-card">' +
             '<div class="partner-media" style="height:172px;" onclick="openAgencyPackages(\'' + a.id + '\')">' +
             '<img src="' + a.image + '" alt="' + a.name + '" loading="lazy" onerror="this.style.display=\'none\'" />' +
-            '<div class="partner-scrim"></div>' +
             '<span class="verified-badge"><span class="star-gold">✓</span> Verified Agency</span>' +
-            '<div class="agency-overlay-info">' +
-            '<div class="agency-badge-box">' + a.initials + '</div>' +
-            '<div><h3 class="agency-name">' + a.name + '</h3><p class="agency-regions">' + a.regionsText + '</p></div>' +
-            '</div>' +
             '</div>' +
             '<div class="partner-body">' +
-            '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:6px;color:#111827;">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:4px;color:#111827;">' +
             '<strong>' + ((a.reviews > 0 && a.rating > 0) ? ('<span class="star-gold">★</span> ' + Number(a.rating).toFixed(1) + ' (' + a.reviews + ')') : '• New Agency') + '</strong>' +
             '<span style="color:#111827;font-weight:700;background:var(--pine-tint);padding:3px 10px;border-radius:99px;">' + (a.pkgCount > 0 ? (a.pkgCount + ' Packages') : 'Verified Operator') + '</span>' +
             '</div>' +
+            '<h3 class="listing-title" style="margin:2px 0 2px;cursor:pointer;" onclick="openAgencyPackages(\'' + a.id + '\')">' + a.name + '</h3>' +
+            '<p style="margin:0 0 8px;font-size:12px;color:#4B5563;font-weight:500;">' + a.regionsText + '</p>' +
             '<div class="chip-row">' +
             '<span class="amenity-chip amenity-chip-gold">' + a.region + '</span>' +
             '<span class="amenity-chip">Tour Operator</span>' +
