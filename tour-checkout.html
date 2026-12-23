@@ -2409,6 +2409,8 @@
 
         if (tourScheduleMode === 'SINGLE') {
           const fixedIso = tourAllowedDates[0];
+          const _today = new Date(); _today.setHours(0, 0, 0, 0);
+          const _isExp = parseISODate(fixedIso) < _today;
           state.checkIn = parseISODate(fixedIso);
           if (depInput) {
             depInput.value = fixedIso;
@@ -2417,14 +2419,26 @@
             depInput.classList.add('cursor-not-allowed', 'text-slate-600');
           }
           if (depBadge) {
-            depBadge.textContent = '🔒 Fixed Date';
-            depBadge.className = 'px-2 py-0.5 rounded-[3px] bg-slate-200 text-slate-700 text-[10.5px] font-bold';
+            depBadge.textContent = _isExp ? '● EXPIRED' : '🔒 Fixed Date';
+            depBadge.className = _isExp
+              ? 'px-2 py-0.5 rounded-[3px] bg-red-100 text-red-700 text-[10.5px] font-bold'
+              : 'px-2 py-0.5 rounded-[3px] bg-slate-200 text-slate-700 text-[10.5px] font-bold';
           }
           if (chipBox) chipBox.classList.add('hidden');
+          if (_isExp) {
+            if (els.confirmBookingBtn) { els.confirmBookingBtn.disabled = true; els.confirmBookingBtn.style.opacity = '0.5'; }
+            if (els.mobileConfirmBtn) { els.mobileConfirmBtn.disabled = true; els.mobileConfirmBtn.style.opacity = '0.5'; }
+            showToast('This tour package has expired and cannot be booked.', 'error');
+          }
         } else if (tourScheduleMode === 'MULTIPLE') {
+          const _today = new Date(); _today.setHours(0, 0, 0, 0);
+          const _upcomingDates = tourAllowedDates.filter(dIso => parseISODate(dIso) >= _today);
+          const _allExpired = _upcomingDates.length === 0;
           const curIso = toISODate(state.checkIn);
-          if (!tourAllowedDates.includes(curIso)) {
-            state.checkIn = parseISODate(tourAllowedDates[0]);
+          if (_allExpired) {
+            state.checkIn = parseISODate(tourAllowedDates[tourAllowedDates.length - 1]);
+          } else if (!_upcomingDates.includes(curIso)) {
+            state.checkIn = parseISODate(_upcomingDates[0]);
           }
           if (depInput) {
             depInput.readOnly = true;
@@ -2432,15 +2446,21 @@
             depInput.classList.add('hidden');
           }
           if (depBadge) {
-            depBadge.textContent = 'Choose Date';
-            depBadge.className = 'px-2 py-0.5 rounded-[3px] bg-blue-50 text-blue-700 text-[10.5px] font-bold';
+            depBadge.textContent = _allExpired ? '● EXPIRED' : 'Choose Date';
+            depBadge.className = _allExpired
+              ? 'px-2 py-0.5 rounded-[3px] bg-red-100 text-red-700 text-[10.5px] font-bold'
+              : 'px-2 py-0.5 rounded-[3px] bg-blue-50 text-blue-700 text-[10.5px] font-bold';
           }
           if (chipBox) {
             chipBox.classList.remove('hidden');
             chipBox.classList.add('flex');
             const selIso = toISODate(state.checkIn);
             chipBox.innerHTML = tourAllowedDates.map(dIso => {
-              const active = dIso === selIso;
+              const isPast = parseISODate(dIso) < _today;
+              const active = !isPast && dIso === selIso;
+              if (isPast) {
+                return `<button type="button" disabled class="px-2.5 py-1.5 rounded-[4px] border border-red-200 bg-red-50 text-red-400 text-[11px] font-bold cursor-not-allowed line-through">${dIso}</button>`;
+              }
               return `<button type="button" data-dep="${dIso}" class="px-2.5 py-1.5 rounded-[4px] border text-[11px] font-bold cursor-pointer ${active ? 'bg-pine text-white border-pine' : 'bg-white text-sage-ink border-sage-border hover:border-pine'}">${dIso}</button>`;
             }).join('');
             chipBox.querySelectorAll('button[data-dep]').forEach(btn => {
@@ -2450,6 +2470,11 @@
                 renderUI();
               });
             });
+          }
+          if (_allExpired) {
+            if (els.confirmBookingBtn) { els.confirmBookingBtn.disabled = true; els.confirmBookingBtn.style.opacity = '0.5'; }
+            if (els.mobileConfirmBtn) { els.mobileConfirmBtn.disabled = true; els.mobileConfirmBtn.style.opacity = '0.5'; }
+            showToast('All departure dates for this tour package have expired.', 'error');
           }
         } else {
           // DAILY — customer can freely choose any future departure date

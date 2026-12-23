@@ -2637,6 +2637,29 @@
           return list;
         }
 
+        function isTourExpired(p) {
+          if (!p) return false;
+          const st = String(p.status || 'ACTIVE').trim().toUpperCase();
+          if (st === 'EXPIRED' || st === 'COMPLETED' || st === 'CANCELLED') return true;
+          const rawDep = String(p.departureDates || '').trim();
+          if (rawDep.toUpperCase().includes('DAILY')) return false;
+          const today = new Date();
+          today.setHours(0, 0, 0, 0);
+          const dates = [];
+          rawDep.split(/[,;|\s]+/).forEach(function (tok) {
+            const t = tok.trim();
+            if (/^\d{4}-\d{2}-\d{2}$/.test(t)) dates.push(t);
+          });
+          if (dates.length === 0 && /^\d{4}-\d{2}-\d{2}$/.test(String(p.depISO || ''))) {
+            dates.push(String(p.depISO));
+          }
+          if (dates.length === 0) return false;
+          return dates.every(function (d) {
+            const dt = new Date(d + 'T00:00:00');
+            return !isNaN(dt.getTime()) && dt < today;
+          });
+        }
+
         function renderPackages() {
           const activePill = document.getElementById('active-pkg-pill');
           if (activePill) activePill.textContent = PACKAGES.length + (PACKAGES.length === 1 ? ' Active Package' : ' Active Packages');
@@ -2674,6 +2697,7 @@
           const heartFill = saved ? '#E11D48' : 'none';
           const heartStroke = saved ? '#E11D48' : '#1E293B';
           const isUrgent = p.seatsLeft <= 10;
+          const expired = isTourExpired(p);
 
           return (
             '<article class="pkg-card">' +
@@ -2692,7 +2716,7 @@
             '<div class="meta-row">' +
             '<span class="meta-rating">' + ((p.reviews > 0 && p.rating > 0) ? (p.rating.toFixed(1) + ' <span class="star-gold">★</span>') : 'New') + '</span>' +
             '<span class="meta-dep">Departs ' + p.depLabel + '</span>' +
-            '<span class="meta-seats' + (isUrgent ? ' urgent' : '') + '">' + p.seatsLeft + ' seats left</span>' +
+            '<span class="meta-seats' + (isUrgent ? ' urgent' : '') + '">' + (expired ? '<span style="color:#DC2626;font-weight:800;">● EXPIRED</span>' : (p.seatsLeft + ' seats left')) + '</span>' +
             '</div>' +
 
             '<h2 class="pkg-title" title="' + p.title + '" onclick="openItineraryModal(\'' + p.id + '\')">' + p.title + '</h2>' +
@@ -2730,7 +2754,9 @@
             '<span class="price-subtotal">' + formatINR(subtotal) + ' for ' + adultsLabel + ' + 5% GST</span>' +
             '</div>' +
 
-            '<button type="button" class="btn btn-pine book-cta" onclick="openCheckoutModal(\'' + p.id + '\')">Book Package</button>' +
+            (expired
+              ? '<button type="button" class="btn book-cta" disabled style="background:#E2E8F0;color:#64748B;cursor:not-allowed;">Expired</button>'
+              : '<button type="button" class="btn btn-pine book-cta" onclick="openCheckoutModal(\'' + p.id + '\')">Book Package</button>') +
             '</div>' +
             '</article>'
           );
@@ -2747,6 +2773,7 @@
           const heartFill = saved ? '#E11D48' : 'none';
           const heartStroke = saved ? '#E11D48' : '#1E293B';
           const isUrgent = p.seatsLeft <= 10;
+          const expired = isTourExpired(p);
 
           return (
             '<article class="pkg-card">' +
@@ -2765,7 +2792,7 @@
             '<div class="meta-row">' +
             '<span class="meta-rating">' + ((p.reviews > 0 && p.rating > 0) ? (p.rating.toFixed(1) + ' <span class="star-gold">★</span>') : 'New') + '</span>' +
             '<span class="meta-dep">Departs ' + p.depLabel + '</span>' +
-            '<span class="meta-seats' + (isUrgent ? ' urgent' : '') + '">' + p.seatsLeft + ' seats left</span>' +
+            '<span class="meta-seats' + (isUrgent ? ' urgent' : '') + '">' + (expired ? '<span style="color:#DC2626;font-weight:800;">● EXPIRED</span>' : (p.seatsLeft + ' seats left')) + '</span>' +
             '</div>' +
 
             '<h2 class="pkg-title" title="' + p.title + '" onclick="openItineraryModal(\'' + p.id + '\')">' + p.title + '</h2>' +
@@ -2801,7 +2828,9 @@
 
             '<div class="grid-price-actions">' +
             '<button type="button" class="itinerary-btn" style="padding:4px 6px;font-size:11.5px;" onclick="openItineraryModal(\'' + p.id + '\')">Itinerary →</button>' +
-            '<button type="button" class="btn btn-pine book-cta" onclick="openCheckoutModal(\'' + p.id + '\')">Book Package</button>' +
+            (expired
+              ? '<button type="button" class="btn book-cta" disabled style="background:#E2E8F0;color:#64748B;cursor:not-allowed;">Expired</button>'
+              : '<button type="button" class="btn btn-pine book-cta" onclick="openCheckoutModal(\'' + p.id + '\')">Book Package</button>') +
             '</div>' +
             '</div>' +
             '</div>' +
@@ -2895,6 +2924,10 @@
         window.openCheckoutModal = function (pkgId) {
           const p = PACKAGES.find(function (x) { return String(x.id) === String(pkgId); });
           if (!p) return;
+          if (isTourExpired(p)) {
+            showToast('This tour package has expired and cannot be booked.', 'error');
+            return;
+          }
           const agObj = (typeof window !== 'undefined' && window.CURRENT_AGENCY) ? window.CURRENT_AGENCY : null;
           const realImg = (typeof p.image === 'string' && p.image && !p.image.startsWith('data:')) ? p.image : '';
           try { if (realImg) sessionStorage.setItem('bys_checkout_image', realImg); } catch (e) {}
