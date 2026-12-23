@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -143,14 +143,32 @@
         <span class="text-[#5E6B64] text-lg leading-none">›</span>
       </a>
 
-      <!-- Security & Privacy -->
-      <div class="flex items-center justify-between px-4 py-3.5">
+      <!-- Privacy Policy -->
+      <a href="privacy.html" class="flex items-center justify-between px-4 py-3.5 hover:bg-[#F4F6F5] transition">
         <div class="flex items-center gap-3.5">
           <svg class="w-5 h-5 text-[#16382B]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-          <span class="text-sm font-semibold text-[#12211A]">Security &amp; Privacy</span>
+          <span class="text-sm font-semibold text-[#12211A]">Privacy Policy</span>
         </div>
-        <span class="text-xs font-bold text-[#15803D]">Active</span>
-      </div>
+        <span class="text-[#5E6B64] text-lg leading-none">›</span>
+      </a>
+
+      <!-- Terms & Conditions -->
+      <a href="terms.html" class="flex items-center justify-between px-4 py-3.5 hover:bg-[#F4F6F5] transition">
+        <div class="flex items-center gap-3.5">
+          <svg class="w-5 h-5 text-[#16382B]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span class="text-sm font-semibold text-[#12211A]">Terms &amp; Conditions</span>
+        </div>
+        <span class="text-[#5E6B64] text-lg leading-none">›</span>
+      </a>
+
+      <!-- About Bharat Yatra Sathi -->
+      <button type="button" onclick="openAboutModal()" class="w-full flex items-center justify-between px-4 py-3.5 hover:bg-[#F4F6F5] transition text-left">
+        <div class="flex items-center gap-3.5">
+          <svg class="w-5 h-5 text-[#16382B]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span class="text-sm font-semibold text-[#12211A]">About Bharat Yatra Sathi</span>
+        </div>
+        <span class="text-[#5E6B64] text-lg leading-none">›</span>
+      </button>
 
       <!-- Logout (Merged into same flat list matching Android) -->
       <button type="button" onclick="confirmLogout()" class="w-full flex items-center justify-between px-4 py-3.5 hover:bg-rose-50 transition text-left">
@@ -164,6 +182,39 @@
     </section>
 
   </main>
+
+  <!-- About Bharat Yatra Sathi Modal -->
+  <div id="aboutModal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 hidden" onclick="if(event.target===this)closeAboutModal()">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 space-y-3 shadow-2xl border border-[#DCE3DF]">
+      <div class="flex items-center justify-between border-b border-[#E8ECEA] pb-2.5">
+        <div class="flex items-center gap-2">
+          <img src="assets/bys_home_logo.png" alt="BYS" class="h-6 w-auto object-contain">
+          <h3 class="text-base font-extrabold text-[#12211A]">About Bharat Yatra Sathi</h3>
+        </div>
+        <button type="button" onclick="closeAboutModal()" class="text-slate-400 hover:text-slate-600 text-lg font-bold leading-none">✕</button>
+      </div>
+      <div class="text-xs text-[#374151] leading-relaxed space-y-2">
+        <p class="font-bold text-[#12211A] m-0">Bharat Yatra Sathi (ভারত যাত্রা সাথী)</p>
+        <p class="text-[#5E6B64] font-semibold m-0">India's Trusted Verified Stays &amp; Curated Tours Platform</p>
+        <ul class="list-disc pl-4 space-y-1 m-0">
+          <li>Verified Partner Hotels, Resorts &amp; Heritage Stays</li>
+          <li>Curated Domestic Tour Packages &amp; Local Agencies</li>
+          <li>Multi-Day Stay Discounts (1, 2, 3 &amp; 7-Day Tariffs)</li>
+          <li>Live GPS Trip Tracking &amp; Instant Partner Chat</li>
+          <li>Secure UPI, Card &amp; Pay-on-Spot Checkout</li>
+          <li>Instant Digital GST Tax Invoices</li>
+        </ul>
+        <div class="pt-2 border-t border-[#E8ECEA] text-[11px] text-[#5E6B64] space-y-0.5">
+          <p class="m-0"><strong>Powered by:</strong> Esyus Technologies</p>
+          <p class="m-0"><strong>Support:</strong> support@bharatyatrasathi.com</p>
+          <p class="m-0"><strong>Portal:</strong> www.bharatyatrasathi.com</p>
+        </div>
+      </div>
+      <button type="button" onclick="closeAboutModal()" class="w-full py-2.5 rounded-lg bg-[#0B66E4] text-white text-xs font-bold">
+        Close
+      </button>
+    </div>
+  </div>
 
   <!-- Edit Profile Modal -->
   <div id="profileModal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 hidden">
@@ -208,6 +259,16 @@
 
   <script src="js/api.js"></script>
   <script src="js/common.js"></script>
+  <script>
+    function openAboutModal() {
+      var m = document.getElementById('aboutModal');
+      if (m) m.classList.remove('hidden');
+    }
+    function closeAboutModal() {
+      var m = document.getElementById('aboutModal');
+      if (m) m.classList.add('hidden');
+    }
+  </script>
   <script>
     function renderAvatar(avatarEl, photoUrl, displayName) {
       if (!avatarEl) return;
