@@ -740,51 +740,74 @@
     }
 
     /* ===================================================================== */
-    /* 6. POPULAR CATEGORIES (6-COL PASTEL TILES)                            */
+    /* 6. POPULAR CATEGORIES (SINGLE-LINE CLEAN ICON ROW MATCHING APP)       */
     /* ===================================================================== */
     .categories-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 16px;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: flex-start;
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .categories-grid::-webkit-scrollbar {
+      display: none;
     }
 
     .cat-tile {
-      border: 1px solid transparent;
-      border-radius: 6px;
-      padding: 22px 14px;
+      flex: 0 0 auto;
+      min-width: 78px;
+      border: none;
+      border-radius: 12px;
+      padding: 4px 2px;
+      background: transparent;
+      box-shadow: none;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 12px;
+      justify-content: flex-start;
+      gap: 8px;
       cursor: pointer;
-      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      transition: transform 0.16s ease;
       text-align: center;
     }
 
-    .cat-tile:hover,
-    .cat-tile.active {
-      transform: translateY(-4px);
-      border-color: var(--pine);
-      box-shadow: var(--shadow-card);
+    .cat-tile:hover {
+      transform: translateY(-2px);
+    }
+
+    .cat-tile:active {
+      transform: scale(0.95);
     }
 
     .cat-icon {
-      width: 50px;
-      height: 50px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.94);
+      width: 58px;
+      height: 58px;
+      border-radius: 12px;
+      background: #F3F5F5;
       color: #111827;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 10px rgba(22, 56, 43, 0.06);
+      box-shadow: none;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .cat-tile:first-child .cat-icon,
+    .cat-tile.active .cat-icon {
+      background: #E3ECEB;
+      color: #111827;
     }
 
     .cat-label {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       color: #111827;
+      line-height: 1.2;
+      white-space: nowrap;
     }
 
     /* ===================================================================== */
@@ -4366,14 +4389,23 @@
       /* 7. RENDER FUNCTIONS FOR ALL SECTIONS                                */
       /* ------------------------------------------------------------------- */
       function renderCategories() {
+        const shortLabels = {
+          'Hill Stations': 'Hills',
+          'Heritage Hotels': 'Heritage',
+          'Beach Resorts': 'Beaches',
+          'Spiritual Tours': 'Spiritual',
+          'Adventure Treks': 'Adventure',
+          'Family Packages': 'Family'
+        };
         document.getElementById('categories-grid').innerHTML = CATEGORIES.map(function (c) {
           const activeCls = state.popularCategory === c.id ? ' active' : '';
+          const label = shortLabels[c.id] || c.id;
           return (
-            '<button type="button" class="cat-tile' + activeCls + '" style="background:' + c.bg + ';" onclick="selectCategory(\'' + c.id + '\')">' +
+            '<button type="button" class="cat-tile' + activeCls + '" onclick="selectCategory(\'' + c.id + '\')">' +
             '<div class="cat-icon">' +
-            '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + c.svg + '</svg>' +
+            '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + c.svg + '</svg>' +
             '</div>' +
-            '<span class="cat-label">' + c.id + '</span>' +
+            '<span class="cat-label">' + label + '</span>' +
             '</button>'
           );
         }).join('');
